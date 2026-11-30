@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { BandaCifras, type Cifra } from "@/components/sitio/banda-cifras";
 import { CabeceraPagina } from "@/components/sitio/cabecera-pagina";
 import { Cierre } from "@/components/sitio/cierre";
@@ -10,6 +9,7 @@ import {
   espacioSobreMisionVision,
 } from "@/features/contenido/espacios";
 import { Titular } from "@/components/sitio/titular";
+import { ExploradorAreas } from "@/features/sitio/components/explorador-areas";
 import { LineaTiempo, type Hito } from "@/features/sitio/components/linea-tiempo";
 import { fondo, fotos } from "@/features/sitio/imagenes";
 import "./estilos.css";
@@ -17,7 +17,7 @@ import "./estilos.css";
 export const metadata: Metadata = {
   title: "Sobre nosotros",
   description:
-    "CATSA, Central Azucarera Tempisque: desde 1975 cultivando y procesando caña en Guardia de Liberia, Guanacaste, con más de 450 colaboradores permanentes.",
+    "CATSA, Central Azucarera Tempisque: desde 1975 en Guardia de Liberia, Guanacaste. Nuestras cuatro áreas (Industrial, Agrícola, Administración y Taller), historia, misión y valores.",
   alternates: { canonical: "/sobre-nosotros" },
 };
 
@@ -243,6 +243,18 @@ export default function SobreNosotrosPage() {
         </div>
       </section>
 
+      <section className="areas-sn" id="areas" aria-labelledby="areas-titulo">
+        <div className="wrap">
+          <div className="sec-top">
+            <p className="eyebrow" id="areas-titulo" data-reveal>
+              Nuestras áreas
+            </p>
+            <Titular texto="Cada grano de azúcar es el trabajo coordinado de cuatro áreas." />
+          </div>
+          <ExploradorAreas />
+        </div>
+      </section>
+
       <section className="hist">
         <div className="hist-head">
           <p className="eyebrow" data-reveal>
@@ -287,32 +299,6 @@ export default function SobreNosotrosPage() {
                 <div className="vn">{String(i + 1).padStart(2, "0")}</div>
                 <Titular como="h3" texto={v.nombre} retardo={60 * (i + 1)} />
                 <p>{v.texto}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="gq" id="guanacastequidad">
-        <div className="wrap">
-          <div className="gq-text" data-reveal>
-            <p className="eyebrow">Nuestra guanacastequidad</p>
-            <Titular texto="Lo mejor de Guanacaste es su gente y su cultura." />
-            <p>
-              Guanacaste es la tierra que nos vio nacer como empresa y que ha visto nacer a gran parte de
-              nuestra fuerza laboral. Por eso la guanacastequidad es parte esencial de nuestra cultura
-              empresarial: rescatamos y valoramos el ser guanacasteco, con sus comidas, lenguaje, canciones,
-              bailes, costumbres y tradiciones.
-            </p>
-            <p>
-              Cada año celebramos el Día de la Anexión de Guanacaste con la alegría y el folclor de la
-              provincia, y desarrollamos actividades de proyección comunal que dan valor a su cultura.
-            </p>
-          </div>
-          <div className="gq-fotos">
-            {[fotos.comida, fotos.baile, fotos.tope].map((f) => (
-              <div key={f.src} className="gq-foto" data-reveal="foto">
-                <Image src={f.src} alt={f.alt} fill sizes="(max-width: 900px) 100vw, 33vw" />
               </div>
             ))}
           </div>

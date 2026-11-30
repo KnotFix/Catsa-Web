@@ -11,5 +11,32 @@ const fecha = new Intl.DateTimeFormat("es-CR", {
  * como medianoche UTC y en Costa Rica saldría el día anterior.
  */
 export function formatearFecha(iso: string) {
-  return fecha.format(new Date(iso.length === 10 ? `${iso}T12:00:00-06:00` : iso));
+  return fecha.format(aFecha(iso));
+}
+
+const diaYMes = new Intl.DateTimeFormat("es-CR", {
+  day: "numeric",
+  month: "long",
+  timeZone: "America/Costa_Rica",
+});
+
+/** "2026-12-23" → "23 de diciembre". Para fechas cercanas, donde el año sobra. */
+export function formatearDiaYMes(iso: string) {
+  return diaYMes.format(aFecha(iso));
+}
+
+function aFecha(iso: string) {
+  return new Date(iso.length === 10 ? `${iso}T12:00:00-06:00` : iso);
+}
+
+const hoyEnCostaRica = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Costa_Rica" });
+
+/**
+ * Días que faltan para una fecha sin hora ("2026-12-05"), contados en Costa
+ * Rica: 0 es hoy y 1 es mañana. Quien la usa en el servidor debe estar en una
+ * petición (connection() o params): con Cache Components, la hora no se fija
+ * al construir.
+ */
+export function diasHasta(iso: string, ahora = new Date()) {
+  return Math.round((Date.parse(iso) - Date.parse(hoyEnCostaRica.format(ahora))) / 86_400_000);
 }

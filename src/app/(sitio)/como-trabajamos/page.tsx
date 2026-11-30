@@ -5,13 +5,14 @@ import { ConEspacio } from "@/features/contenido/components/con-espacio";
 import { espacioComoEncabezado, espacioComoCierre } from "@/features/contenido/espacios";
 import { Divisor } from "@/components/sitio/costura";
 import { Titular } from "@/components/sitio/titular";
+import { Certificaciones } from "@/features/sitio/components/certificaciones";
 import { Fases } from "@/features/sitio/components/fases";
 import "./estilos.css";
 
 export const metadata: Metadata = {
   title: "Cómo trabajamos",
   description:
-    "Las siete fases de producción de CATSA, de la cosecha de la caña al envase y despacho, con trazabilidad de principio a fin.",
+    "Las siete fases de producción de CATSA, de la cosecha al despacho, y las certificaciones que las respaldan: ISO 9001, FSSC 22000, Kosher, ISCC y Esencial Costa Rica.",
   alternates: { canonical: "/como-trabajamos" },
 };
 
@@ -43,12 +44,13 @@ export default function ComoTrabajamosPage() {
 
       <Divisor />
       <Fases />
+      <Certificaciones />
 
       <ConEspacio espacio={espacioComoCierre}>
         {(datos) => (
           <Cierre
             {...datos}
-            principal={{ titulo: "Ver certificaciones", href: "/certificaciones" }}
+            principal={{ titulo: "Solicitar certificados", href: "/contacto" }}
             secundario={{ titulo: "Ver productos", href: "/productos" }}
           />
         )}

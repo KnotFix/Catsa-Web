@@ -1,24 +1,8 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CabeceraPagina } from "@/components/sitio/cabecera-pagina";
-import { Cierre } from "@/components/sitio/cierre";
-import { ConEspacio } from "@/features/contenido/components/con-espacio";
-import {
-  espacioCertificacionesEncabezado,
-  espacioCertificacionesCierre,
-} from "@/features/contenido/espacios";
 import { Foco } from "@/components/sitio/foco";
 import { Titular } from "@/components/sitio/titular";
-import { sellos } from "@/features/sitio/imagenes";
-import "./estilos.css";
-
-export const metadata: Metadata = {
-  title: "Certificaciones",
-  description:
-    "ISO 9001, FSSC 22000, Kosher, ISCC y Esencial Costa Rica: los sellos que auditan la calidad e inocuidad de cada producto de CATSA.",
-  alternates: { canonical: "/certificaciones" },
-};
+import { sellos } from "../imagenes";
 
 // Textos y alcances tomados de Gestión de Calidad, en catsa.net.
 const TEXTOS: Record<(typeof sellos)[number]["clave"], { titulo: string; texto: string; alcance?: string }> =
@@ -54,24 +38,26 @@ const TEXTOS: Record<(typeof sellos)[number]["clave"], { titulo: string; texto: 
     },
   };
 
-export default function CertificacionesPage() {
+/**
+ * Certificaciones en Cómo trabajamos (antes eran una página aparte): un
+ * renglón por sello con quién certifica y su alcance, y debajo la política de
+ * calidad e inocuidad. Cada renglón tiene el ancla de su sello
+ * (/como-trabajamos#fssc-22000), a donde apunta la cinta del inicio.
+ */
+export function Certificaciones() {
   return (
-    <div className="pg-cert">
-      <ConEspacio espacio={espacioCertificacionesEncabezado}>
-        {(datos) => (
-          <CabeceraPagina
-            {...datos}
-            icono={
-              <>
-                <circle pathLength={1} cx="12" cy="9" r="5.5" />
-                <path pathLength={1} d="M8.4 13.4L7 21l5-2.5 5 2.5-1.4-7.6" />
-              </>
-            }
-          />
-        )}
-      </ConEspacio>
-
-      <section>
+    <>
+      <section className="certs-ct" id="certificaciones" aria-labelledby="certificaciones-titulo">
+        <div className="wrap sec-top" data-reveal>
+          <p className="lead-lab" id="certificaciones-titulo">
+            Calidad certificada
+          </p>
+          <Titular texto="Certificaciones que respaldan cada grano" />
+          <p>
+            Entes certificadores independientes auditan nuestros procesos y garantizan la calidad e inocuidad
+            de cada producto.
+          </p>
+        </div>
         <Foco className="wrap clist">
           {sellos.map((s, i) => (
             <article key={s.clave} id={s.clave} className="crow foco" data-reveal>
@@ -80,7 +66,7 @@ export default function CertificacionesPage() {
               </div>
               <div className="cb">
                 <div className="num">{String(i + 1).padStart(2, "0")}</div>
-                <Titular texto={TEXTOS[s.clave].titulo} />
+                <Titular como="h3" texto={TEXTOS[s.clave].titulo} />
                 <p>{TEXTOS[s.clave].texto}</p>
                 {TEXTOS[s.clave].alcance && (
                   <p className="alcance">
@@ -115,16 +101,6 @@ export default function CertificacionesPage() {
           </p>
         </div>
       </section>
-
-      <ConEspacio espacio={espacioCertificacionesCierre}>
-        {(datos) => (
-          <Cierre
-            {...datos}
-            principal={{ titulo: "Solicitar certificados", href: "/contacto" }}
-            secundario={{ titulo: "Ver nuestro proceso", href: "/como-trabajamos" }}
-          />
-        )}
-      </ConEspacio>
-    </div>
+    </>
   );
 }

@@ -90,19 +90,6 @@ export const espacioSobreCierre = cierre("sobre-nosotros", {
     "Somos una de las principales fuentes de empleo de Guanacaste. Conozca nuestras oportunidades laborales.",
 });
 
-export const espacioAreasEncabezado = encabezado("areas", {
-  antetitulo: "La empresa por dentro",
-  titulo: "Nuestras áreas",
-  bajada:
-    "Cuatro áreas conectadas por un mismo compromiso con la caña, desde el campo guanacasteco hasta el producto final.",
-});
-
-export const espacioAreasCierre = cierre("areas", {
-  antetitulo: "Desde 1975",
-  titulo: "Cuatro áreas, un mismo compromiso.",
-  texto: "Así convertimos la caña guanacasteca en productos de clase mundial. Conozca el recorrido completo.",
-});
-
 export const espacioComoEncabezado = encabezado("como-trabajamos", {
   antetitulo: "Nuestro proceso",
   titulo: "De la caña al azúcar",
@@ -128,20 +115,6 @@ export const espacioProductosCierre = cierre("productos", {
   antetitulo: "Cotizaciones",
   titulo: "¿Necesita alcohol, miel o información de nuestros azúcares?",
   texto: "Solicite la ficha técnica de cualquier producto o una cotización a la medida de su industria.",
-});
-
-export const espacioCertificacionesEncabezado = encabezado("certificaciones", {
-  antetitulo: "Calidad garantizada",
-  titulo: "Certificaciones que respaldan cada grano",
-  bajada:
-    "Nuestros procesos son auditados por entes certificadores independientes que garantizan la calidad e inocuidad de cada producto.",
-});
-
-export const espacioCertificacionesCierre = cierre("certificaciones", {
-  antetitulo: "Respaldo internacional",
-  titulo: "Calidad certificada en cada grano.",
-  texto:
-    "Solicite los certificados vigentes o más información sobre nuestros procesos de calidad e inocuidad.",
 });
 
 export const espacioRseEncabezado = encabezado("rse", {
@@ -189,14 +162,10 @@ const ESPACIOS: { clave: string; porDefecto: object }[] = [
   espacioSobreEncabezado,
   espacioSobreMisionVision,
   espacioSobreCierre,
-  espacioAreasEncabezado,
-  espacioAreasCierre,
   espacioComoEncabezado,
   espacioComoCierre,
   espacioProductosEncabezado,
   espacioProductosCierre,
-  espacioCertificacionesEncabezado,
-  espacioCertificacionesCierre,
   espacioRseEncabezado,
   espacioRseCierre,
   espacioNoticiasEncabezado,

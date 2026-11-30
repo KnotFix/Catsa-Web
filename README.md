@@ -78,7 +78,7 @@ no en Tailwind, para no perder detalle:
 
 - `app/(sitio)/sitio.css`: lo compartido (barra, encabezado `.ph`, costura, cierre `.cta-final`, pie, botones).
   Las variables del boceto se renombraron a `--catsa-*`: `--muted` de shadcn es otra cosa.
-- `estilos.css` junto a cada página, anidado bajo una clase raíz (`.pg-sobre`, `.pg-areas`…) para que nombres
+- `estilos.css` junto a cada página, anidado bajo una clase raíz (`.pg-sobre`, `.pg-como`…) para que nombres
   como `.grid` o `.card` no choquen entre páginas.
 - El movimiento lo pone `<Movimiento>` (`components/sitio`). Lo que entra al hacer scroll solo se esconde con
   `@media (scripting: enabled)`: sin JavaScript o con movimiento reducido, todo se ve. Los titulares por palabra
@@ -86,7 +86,9 @@ no en Tailwind, para no perder detalle:
 - Las fotos viven en `public/sitio/` (WebP) y se registran en `features/sitio/imagenes.ts`. Son las de catsa.net,
   copiadas en su mayor resolución; las de RSE y algunas de áreas son pequeñas (550 px). Cuando CATSA entregue
   fotografía propia se cambian ahí.
-- Catálogo, certificaciones, áreas y RSE son contenido fijo (alcance): se cambian en código. Los datos salen de
+- Catálogo, certificaciones, áreas y RSE son contenido fijo (alcance): se cambian en código. Áreas vive en Sobre
+  nosotros (`#areas`) y Certificaciones en Cómo trabajamos (`#certificaciones`); `/areas` y `/certificaciones`
+  redirigen ahí (D-020). Los datos salen de
   catsa.net. El catálogo (`features/sitio/productos.ts`) genera una ficha por producto en `/productos/[slug]`.
 
 ### Datos y caché

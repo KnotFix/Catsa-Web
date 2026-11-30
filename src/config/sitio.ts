@@ -33,29 +33,31 @@ export const sedes = [
 type Enlace = { titulo: string; href: Route; descripcion?: string; nuevo?: boolean };
 type Grupo = { titulo: string; enlaces: Enlace[] };
 
-/** Menú principal del boceto aprobado: "Nosotros" se despliega, el resto va directo. */
+/**
+ * Menú principal. "Nosotros" se despliega con las dos páginas institucionales
+ * (Nuestras áreas y Certificaciones son ahora secciones de ellas); el resto va
+ * directo.
+ */
 export const navegacionSitio: (Enlace | Grupo)[] = [
   {
     titulo: "Nosotros",
     enlaces: [
-      { titulo: "Sobre nosotros", href: "/sobre-nosotros", descripcion: "Quiénes somos y nuestra historia" },
-      { titulo: "Nuestras áreas", href: "/areas", descripcion: "Las áreas que forman CATSA" },
+      {
+        titulo: "Sobre nosotros",
+        href: "/sobre-nosotros",
+        descripcion: "Quiénes somos, nuestras áreas y nuestra historia",
+      },
       {
         titulo: "Cómo trabajamos",
         href: "/como-trabajamos",
-        descripcion: "Las fases de producción del azúcar",
-      },
-      {
-        titulo: "Certificaciones",
-        href: "/certificaciones",
-        descripcion: "Los sellos que respaldan cada grano",
+        descripcion: "Del campo al despacho, con calidad certificada",
       },
     ],
   },
   { titulo: "Productos", href: "/productos" },
-  { titulo: "RSE", href: "/rse" },
+  { titulo: "Comunidad", href: "/rse" },
   { titulo: "Noticias", href: "/noticias", nuevo: true },
-  { titulo: "Puestos", href: "/puestos", nuevo: true },
+  { titulo: "Trabaje con nosotros", href: "/puestos", nuevo: true },
   { titulo: "Contáctenos", href: "/contacto" },
 ];
 
@@ -67,10 +69,10 @@ export const pieSitio: Grupo[] = [
     titulo: "Empresa",
     enlaces: [
       { titulo: "Sobre nosotros", href: "/sobre-nosotros" },
-      { titulo: "Nuestras áreas", href: "/areas" },
+      { titulo: "Nuestras áreas", href: "/sobre-nosotros#areas" as Route },
       { titulo: "Cómo trabajamos", href: "/como-trabajamos" },
-      { titulo: "Certificaciones", href: "/certificaciones" },
-      { titulo: "RSE", href: "/rse" },
+      { titulo: "Certificaciones", href: "/como-trabajamos#certificaciones" as Route },
+      { titulo: "Comunidad", href: "/rse" },
     ],
   },
   {
@@ -79,13 +81,14 @@ export const pieSitio: Grupo[] = [
       { titulo: "Azúcares", href: "/productos#azucares" as Route },
       { titulo: "Alcoholes", href: "/productos#alcoholes" as Route },
       { titulo: "Miel", href: "/productos#miel" as Route },
+      { titulo: "Arroz", href: "/productos#arroz" as Route },
     ],
   },
   {
     titulo: "Más",
     enlaces: [
       { titulo: "Noticias", href: "/noticias" },
-      { titulo: "Puestos", href: "/puestos" },
+      { titulo: "Trabaje con nosotros", href: "/puestos" },
       { titulo: "Contáctenos", href: "/contacto" },
     ],
   },

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { leerPagina } from "@/components/shared/paginacion";
 import { CabeceraPagina } from "@/components/sitio/cabecera-pagina";
+import { Cierre } from "@/components/sitio/cierre";
 import { ConEspacio } from "@/features/contenido/components/con-espacio";
 import { espacioNoticiasEncabezado } from "@/features/contenido/espacios";
 import { FiltroCategorias } from "@/features/noticias/components/filtro-categorias";
@@ -39,6 +40,13 @@ export default function NoticiasPage({ searchParams }: PageProps<"/noticias">) {
           </Suspense>
         </div>
       </section>
+      <Cierre
+        antetitulo="Conozca CATSA"
+        titulo="Detrás de cada noticia, una comunidad."
+        texto="Conozca quiénes somos y cómo trabajamos, del campo al despacho."
+        principal={{ titulo: "Sobre nosotros", href: "/sobre-nosotros" }}
+        secundario={{ titulo: "Contáctenos", href: "/contacto" }}
+      />
     </>
   );
 }

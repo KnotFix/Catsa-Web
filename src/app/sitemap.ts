@@ -8,11 +8,9 @@ import { env } from "@/lib/env";
 const FIJAS = [
   "/",
   "/sobre-nosotros",
-  "/areas",
   "/como-trabajamos",
   "/productos",
   ...PRODUCTOS.filter((p) => p.ficha).map((p) => `/productos/${p.slug}`),
-  "/certificaciones",
   "/rse",
   "/contacto",
   "/noticias",

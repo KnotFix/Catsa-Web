@@ -50,7 +50,7 @@ const AREAS: Area[] = [
     temas: ["Talento", "Recursos", "Proveedores e instituciones"],
   },
   {
-    nombre: "Taller",
+    nombre: "Taller y Mantenimiento",
     etiqueta: "Soporte técnico",
     foto: foto("tractor-polvo", "Tractor de CATSA preparando un terreno", 1800, 1200),
     texto: "Mantenimiento de la maquinaria agrícola, las cosechadoras, el equipo industrial y los vehículos.",
@@ -75,7 +75,7 @@ export function PanelesAreas() {
         return (
           <Link
             key={a.nombre}
-            href="/areas"
+            href="/sobre-nosotros#areas"
             className={cn("panel", activo && "abierto")}
             aria-label={`${a.nombre}: ${a.texto}`}
             onPointerEnter={() => conMouse() && setAbierto(i)}

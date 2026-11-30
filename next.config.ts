@@ -28,6 +28,14 @@ const nextConfig: NextConfig = {
     // por defecto (protección SSRF). En producción vienen de un dominio público.
     dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
   },
+  // Nuestras áreas y Certificaciones pasaron a ser secciones de Sobre nosotros
+  // y Cómo trabajamos. Las direcciones viejas siguen llevando al mismo contenido.
+  async redirects() {
+    return [
+      { source: "/areas", destination: "/sobre-nosotros#areas", permanent: true },
+      { source: "/certificaciones", destination: "/como-trabajamos#certificaciones", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: cabecerasSeguridad }];
   },

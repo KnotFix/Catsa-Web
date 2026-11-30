@@ -5,14 +5,15 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { fotos } from "../imagenes";
 
+// Mismo orden que en el inicio: primero las de producción, después las de soporte.
 const AREAS = [
   {
-    nombre: "Administración",
-    etiqueta: "Soporte",
-    foto: fotos.administracion,
+    nombre: "Industrial",
+    etiqueta: "Producción",
+    foto: fotos.industrial,
     texto:
-      "La plataforma de soporte de toda la organización. Reclutamos al personal idóneo, administramos los recursos de la empresa y cuidamos la relación con proveedores, organizaciones e instituciones públicas.",
-    temas: ["Reclutamiento y talento", "Administración de recursos", "Proveedores e instituciones"],
+      "Molemos 7.500 toneladas de caña al día en un tándem de seis molinos. La refinería produce 3.600 bultos de 50 kg de azúcar refino al día y la destilería, 250.000 litros de alcohol.",
+    temas: ["Fabricación de azúcar", "Refinería", "Destilería", "Vapor y energía con bagazo"],
   },
   {
     nombre: "Agrícola",
@@ -28,12 +29,12 @@ const AREAS = [
     ],
   },
   {
-    nombre: "Industrial",
-    etiqueta: "Producción",
-    foto: fotos.industrial,
+    nombre: "Administración",
+    etiqueta: "Soporte",
+    foto: fotos.administracion,
     texto:
-      "Molemos 7.500 toneladas de caña al día en un tándem de seis molinos. La refinería produce 3.600 bultos de 50 kg de azúcar refino al día y la destilería, 250.000 litros de alcohol.",
-    temas: ["Fabricación de azúcar", "Refinería", "Destilería", "Vapor y energía con bagazo"],
+      "La plataforma de soporte de toda la organización. Reclutamos al personal idóneo, administramos los recursos de la empresa y cuidamos la relación con proveedores, organizaciones e instituciones públicas.",
+    temas: ["Reclutamiento y talento", "Administración de recursos", "Proveedores e instituciones"],
   },
   {
     nombre: "Taller y Mantenimiento",

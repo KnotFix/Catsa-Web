@@ -3,7 +3,7 @@ import { CabeceraPagina } from "@/components/sitio/cabecera-pagina";
 import { Cierre } from "@/components/sitio/cierre";
 import { ConEspacio } from "@/features/contenido/components/con-espacio";
 import { espacioProductosEncabezado, espacioProductosCierre } from "@/features/contenido/espacios";
-import { ExploradorProductos } from "@/features/sitio/components/explorador-productos";
+import { CatalogoProductos } from "@/features/sitio/components/catalogo-productos";
 import { openGraphSitio } from "@/features/contenido/ajustes";
 import { fotos } from "@/features/sitio/imagenes";
 import "./estilos.css";
@@ -40,7 +40,7 @@ export default function ProductosPage() {
 
       <section>
         <div className="wrap">
-          <ExploradorProductos />
+          <CatalogoProductos />
         </div>
       </section>
 
@@ -49,7 +49,7 @@ export default function ProductosPage() {
           <Cierre
             {...datos}
             principal={{ titulo: "Solicitar cotización", href: "/contacto" }}
-            secundario={{ titulo: "Ver certificaciones", href: "/certificaciones" }}
+            secundario={{ titulo: "Ver certificaciones", href: "/como-trabajamos#certificaciones" }}
           />
         )}
       </ConEspacio>

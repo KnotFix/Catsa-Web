@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Route } from "next";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,9 +11,10 @@ import {
   espacioInicioHero,
 } from "@/features/contenido/espacios";
 import { CargandoNoticias, ListaNoticias } from "@/features/noticias/components/lista-noticias";
-import { Escaparate } from "@/features/sitio/components/escaparate";
+import { CargandoPuestosInicio, PuestosInicio } from "@/features/puestos/components/puestos-inicio";
 import { PanelesAreas } from "@/features/sitio/components/paneles-areas";
 import { Portada } from "@/features/sitio/components/portada";
+import { ProductosInicio } from "@/features/sitio/components/productos-inicio";
 import { fotos, sellos } from "@/features/sitio/imagenes";
 import "./inicio.css";
 
@@ -84,7 +85,7 @@ export default function InicioPage() {
       <section className="certsec">
         <div className="head" data-reveal>
           <p className="lab">Nuestras certificaciones</p>
-          <Link href="/certificaciones">Ver todas las certificaciones →</Link>
+          <Link href="/como-trabajamos#certificaciones">Ver todas las certificaciones →</Link>
         </div>
         {/* Cinta a todo lo ancho. Cuatro vueltas para que no tenga corte ni en pantallas
             muy anchas; solo la primera se anuncia. */}
@@ -94,7 +95,7 @@ export default function InicioPage() {
               sellos.map((s) => (
                 <Link
                   key={`${s.clave}-${vuelta}`}
-                  href={`/certificaciones#${s.clave}`}
+                  href={`/como-trabajamos#${s.clave}` as Route}
                   className="sello"
                   aria-hidden={vuelta > 0 || undefined}
                   tabIndex={vuelta > 0 ? -1 : undefined}
@@ -138,7 +139,7 @@ export default function InicioPage() {
             seleccionados
           </h2>
         </div>
-        <Escaparate />
+        <ProductosInicio />
         <div className="sc-end">
           <p>Explore el catálogo completo con la ficha técnica de cada producto.</p>
           <Link className="btn btn-primary" href="/productos">
@@ -173,12 +174,9 @@ export default function InicioPage() {
                 <p className="lead-lab">{antetitulo}</p>
                 <Titular className="h2 mb-4 max-w-[20ch]" texto={titulo} />
                 <p className="mb-5 max-w-[60ch] text-[17px] leading-relaxed text-catsa-body">{texto}</p>
-                <Link
-                  href="/sobre-nosotros#guanacastequidad"
-                  className="text-[15px] font-bold text-catsa-green"
-                >
-                  Conozca nuestra guanacastequidad →
-                </Link>
+                <Suspense fallback={<CargandoPuestosInicio />}>
+                  <PuestosInicio />
+                </Suspense>
               </div>
             </section>
           );

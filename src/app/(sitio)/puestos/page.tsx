@@ -1,11 +1,15 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { CabeceraPagina } from "@/components/sitio/cabecera-pagina";
+import { Cierre } from "@/components/sitio/cierre";
+import { Skeleton } from "@/components/ui/skeleton";
 import { ConEspacio } from "@/features/contenido/components/con-espacio";
 import { espacioPuestosEncabezado } from "@/features/contenido/espacios";
-import { Skeleton } from "@/components/ui/skeleton";
+import { BeneficiosPuestos } from "@/features/puestos/components/beneficios-puestos";
 import { FiltrosPuestos } from "@/features/puestos/components/filtros-puestos";
 import { ListaPuestos } from "@/features/puestos/components/lista-puestos";
+import { PasosPostulacion } from "@/features/puestos/components/pasos-postulacion";
+import { fotoDeArea, fotos } from "@/features/sitio/imagenes";
 
 export const metadata: Metadata = {
   title: "Trabaje con nosotros",
@@ -13,14 +17,6 @@ export const metadata: Metadata = {
     "Puestos abiertos en CATSA, en Guardia de Liberia, Guanacaste: requisitos, cómo postularse y los beneficios de trabajar con nosotros.",
   alternates: { canonical: "/puestos" },
 };
-
-// Los que publica Recursos Humanos en catsa.net (Nuestro Departamento).
-const BENEFICIOS = [
-  { titulo: "Transporte", texto: "Servicio de transporte para nuestros colaboradores." },
-  { titulo: "Comedor subvencionado", texto: "Alimentación a precio subvencionado en la empresa." },
-  { titulo: "Médico de empresa", texto: "Atención médica en las instalaciones de CATSA." },
-  { titulo: "ASECATSA", texto: "Nuestra Asociación Solidarista de colaboradores." },
-];
 
 export default function PuestosPage({ searchParams }: PageProps<"/puestos">) {
   return (
@@ -38,37 +34,24 @@ export default function PuestosPage({ searchParams }: PageProps<"/puestos">) {
           />
         )}
       </ConEspacio>
-      <section className="pb-24">
+      <section className="pb-20 tablet:pb-24">
         <div className="wrap">
           {/* Las tarjetas son h3: sin este h2 el lector de pantalla salta del h1 al h3. */}
-          <h2 className="sr-only">Puestos disponibles</h2>
-          <Suspense fallback={<Skeleton className="h-64 rounded-xl" />}>
+          <h2 className="sr-only">Listado de puestos</h2>
+          <Suspense fallback={<CargandoListado />}>
             <Listado searchParams={searchParams} />
           </Suspense>
-
-          <section className="mt-20" aria-labelledby="beneficios">
-            <h2 id="beneficios" className="font-heading text-2xl font-semibold text-catsa-green">
-              Beneficios de trabajar en CATSA
-            </h2>
-            <p className="mt-2 max-w-[60ch] text-catsa-muted">
-              Somos una empresa comprometida con el bienestar de quienes trabajan con nosotros. Estos
-              beneficios son parte de lo que ofrecemos.
-            </p>
-            <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {BENEFICIOS.map((b) => (
-                <li
-                  key={b.titulo}
-                  className="rounded-2xl border border-catsa-line bg-catsa-paper p-6"
-                  data-reveal
-                >
-                  <h3 className="font-heading text-lg font-semibold text-catsa-ink">{b.titulo}</h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-catsa-muted">{b.texto}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
         </div>
       </section>
+      <BeneficiosPuestos foto={fotos.rotulo} />
+      <PasosPostulacion />
+      <Cierre
+        antetitulo="Trabaje con nosotros"
+        titulo="¿No encontró su puesto?"
+        texto="Contáctenos y cuéntenos en qué área le gustaría trabajar."
+        principal={{ titulo: "Contáctenos", href: "/contacto" }}
+        secundario={{ titulo: "Conozca CATSA", href: "/sobre-nosotros" }}
+      />
     </>
   );
 }
@@ -82,7 +65,16 @@ async function Listado({ searchParams }: Pick<PageProps<"/puestos">, "searchPara
   return (
     <>
       <FiltrosPuestos elegidos={elegidos} />
-      <ListaPuestos filtros={elegidos} />
+      <ListaPuestos filtros={elegidos} fotoDeArea={fotoDeArea} />
     </>
+  );
+}
+
+function CargandoListado() {
+  return (
+    <div className="grid gap-6 tablet:grid-cols-2">
+      <Skeleton className="h-96 rounded-2xl" />
+      <Skeleton className="h-96 rounded-2xl" />
+    </div>
   );
 }

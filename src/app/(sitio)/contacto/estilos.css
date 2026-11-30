@@ -150,10 +150,6 @@
     gap: 12px;
     flex-wrap: wrap;
   }
-  .cx-card .vacio {
-    font-size: 14px;
-    color: var(--catsa-muted);
-  }
   .mapa {
     display: inline-flex;
     align-items: center;

@@ -70,7 +70,19 @@ export default async function ContactoPage() {
                 )}
               </div>
             ) : (
-              <p className="vacio">Pronto publicaremos aquí nuestros medios de contacto.</p>
+              // Sin correo ni WhatsApp en Ajustes, los teléfonos de las sedes que
+              // publica catsa.net: la página nunca queda sin una forma de contacto.
+              <div className="acciones">
+                {sedes.map((s, i) => (
+                  <a
+                    key={s.nombre}
+                    className={i === 0 ? "btn btn-primary" : "btn btn-line"}
+                    href={telefono(s.telefono)}
+                  >
+                    {i === 0 ? "Llamar a la planta" : "Llamar a las oficinas"} · {s.telefono}
+                  </a>
+                ))}
+              </div>
             )}
             <a className="mapa mt-7" href={sitio.sugerencias} target="_blank" rel="noopener noreferrer">
               Buzón de sugerencias o quejas <span className="arw">→</span>

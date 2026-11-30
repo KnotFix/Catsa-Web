@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Contenedor } from "@/components/shared/contenedor";
+import { Cierre } from "@/components/sitio/cierre";
 import { Skeleton } from "@/components/ui/skeleton";
 import { openGraphSitio } from "@/features/contenido/ajustes";
 import { obtenerNoticia } from "@/features/noticias/api";
@@ -29,13 +30,21 @@ export async function generateMetadata({ params }: PageProps<"/noticias/[slug]">
 // La lectura en sí está en caché (obtenerNoticia), así que el costo es mínimo.
 export default function NoticiaPage({ params }: PageProps<"/noticias/[slug]">) {
   return (
-    <Contenedor className="max-w-3xl pt-32 pb-16 tablet:pt-36 tablet:pb-24">
-      <VolverANoticias className="mb-6" />
-      <Suspense fallback={<Skeleton className="h-96 w-full" />}>
-        <Articulo params={params} />
-      </Suspense>
-      <VolverANoticias className="mt-12" texto="Ver todas las noticias" />
-    </Contenedor>
+    <>
+      <Contenedor className="max-w-3xl pt-32 pb-16 tablet:pt-36 tablet:pb-24">
+        <VolverANoticias className="mb-6" />
+        <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+          <Articulo params={params} />
+        </Suspense>
+      </Contenedor>
+      <Cierre
+        antetitulo="Siga leyendo"
+        titulo="Más de lo que pasa en CATSA."
+        texto="La zafra, el ambiente, la comunidad y la empresa: todas las noticias en un solo lugar."
+        principal={{ titulo: "Ver todas las noticias", href: "/noticias" }}
+        secundario={{ titulo: "Contáctenos", href: "/contacto" }}
+      />
+    </>
   );
 }
 
@@ -46,14 +55,14 @@ async function Articulo({ params }: Pick<PageProps<"/noticias/[slug]">, "params"
   return <ArticuloNoticia noticia={noticia} />;
 }
 
-function VolverANoticias({ className, texto = "Noticias" }: { className: string; texto?: string }) {
+function VolverANoticias({ className }: { className: string }) {
   return (
     <Link
       href="/noticias"
       className={`inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-catsa-brown transition-colors ease-catsa hover:text-catsa-green ${className}`}
     >
       <ArrowLeft className="size-4" aria-hidden />
-      {texto}
+      Noticias
     </Link>
   );
 }

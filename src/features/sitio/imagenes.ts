@@ -111,6 +111,32 @@ export const fotos = {
 } as const;
 
 /**
+ * Foto de cada área de puesto, por su slug. Las áreas se crean en el panel:
+ * la que no esté aquí lleva la foto de colaboradores junto al rótulo.
+ */
+const fotosArea: Record<string, Foto> = {
+  agricola: fotos.agricola,
+  campo: fotos.agricola,
+  cosecha: fotos.agricola,
+  industrial: fotos.industrial,
+  fabrica: fotos.industrial,
+  mantenimiento: fotos.taller,
+  taller: fotos.taller,
+  "taller-de-maquinaria": fotos.taller,
+  maquinaria: fotos.maquinaria,
+  administracion: fotos.administracion,
+  administrativa: fotos.administracion,
+  refineria: fotos.refineria,
+  destileria: fotos.destileria,
+  laboratorio: fotos.laboratorio,
+  calidad: fotos.laboratorio,
+};
+
+export function fotoDeArea(slug: string): Foto {
+  return fotosArea[slug] ?? fotos.rotulo;
+}
+
+/**
  * Video de la portada ("Inicio época invierno", de CATSA). El original de 51 MB
  * se cortó antes del logo final y se recomprimió sin sonido, a 24 cuadros:
  * AV1 1920 px (4,9 MB), H.264 1920 px (6,5 MB) y H.264 1280 px para móvil (3,4 MB).
