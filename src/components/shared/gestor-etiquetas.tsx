@@ -41,6 +41,15 @@ export function GestorEtiquetas({
 }) {
   return (
     <div className="grid max-w-3xl gap-3">
+      {/* Títulos de las columnas; en el celular cada campo se apila y su nombre va en el aria-label. */}
+      <div
+        className="hidden gap-3 px-3 text-xs font-semibold text-catsa-muted tablet:grid tablet:grid-cols-[1fr_9rem_5rem_5.5rem_7rem]"
+        aria-hidden
+      >
+        <span>Nombre</span>
+        <span>Color</span>
+        <span>Orden</span>
+      </div>
       {items.map((item) => (
         <Fila key={item.id} item={item} conVisible={conVisible} guardar={guardar} eliminar={eliminar} />
       ))}
@@ -98,7 +107,7 @@ function Fila({
         e.preventDefault();
         enviar();
       }}
-      className="grid items-center gap-3 rounded-xl border bg-card p-3 tablet:grid-cols-[1fr_9rem_5rem_auto_auto]"
+      className="grid items-center gap-3 rounded-xl border bg-card p-3 tablet:grid-cols-[1fr_9rem_5rem_5.5rem_7rem]"
       aria-label={nueva ? `Nueva ${nombreSingular?.toLowerCase()}` : item.nombre}
     >
       <div className="grid gap-1">
@@ -115,7 +124,10 @@ function Fila({
       </div>
       <Select value={datos.color} onValueChange={(color) => setDatos({ ...datos, color: color as Color })}>
         <SelectTrigger aria-label="Color" className="w-full">
-          <SelectValue />
+          {/* El valor va explícito: Radix lo pinta solo después de abrir la lista una vez. */}
+          <SelectValue>
+            {datos.color && <Etiqueta color={datos.color}>{COLORES[datos.color]}</Etiqueta>}
+          </SelectValue>
         </SelectTrigger>
         <SelectContent>
           {(Object.keys(COLORES) as Color[]).map((c) => (

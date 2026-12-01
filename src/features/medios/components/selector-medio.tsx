@@ -46,7 +46,8 @@ export function SelectorMedio({
 
   return (
     <div
-      className="flex items-center gap-4 rounded-lg border bg-card p-3 aria-invalid:border-catsa-danger"
+      // min-w-0: sin esto, una descripción larga ensancha la columna del formulario en vez de cortarse.
+      className="flex min-w-0 items-center gap-4 rounded-lg border bg-card p-3 aria-invalid:border-catsa-danger"
       aria-invalid={invalido || undefined}
     >
       {valor ? (
