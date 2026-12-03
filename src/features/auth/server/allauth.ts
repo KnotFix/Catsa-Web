@@ -50,7 +50,10 @@ async function datosDelVisitante(): Promise<Record<string, string>> {
 
 async function llamar(ruta: string, opciones: Parameters<typeof apiFetch>[1] = {}) {
   try {
+    // Mismo margen que apiPanel: el login hace varias consultas (axes, sesión,
+    // 2FA) y con la base lejos pasa de los 8 s por defecto.
     return await apiFetch<RespuestaAllauth>(`${BASE}${ruta}`, {
+      timeoutMs: 20_000,
       ...opciones,
       headers: { ...(await datosDelVisitante()), ...opciones?.headers },
     });

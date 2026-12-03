@@ -1,5 +1,6 @@
 "use client";
 
+import { LogoCatsa } from "@/components/sitio/logo-catsa";
 import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { Menu } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -42,8 +43,8 @@ export function MenuMovil({ children }: { children: ReactNode }) {
           {children}
         </SheetContent>
       </Sheet>
-      <div>
-        <p className="font-heading text-base leading-tight font-bold">CATSA</p>
+      <div className="flex items-center gap-2.5">
+        <LogoCatsa tono="blanco" alto={36} />
         <p className="text-xs text-sidebar-foreground/60">Panel administrativo</p>
       </div>
     </div>

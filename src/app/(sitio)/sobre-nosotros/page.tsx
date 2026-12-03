@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Award, HeartHandshake, Lightbulb, ListChecks, ShieldCheck } from "lucide-react";
 import { BandaCifras, type Cifra } from "@/components/sitio/banda-cifras";
 import { CabeceraPagina } from "@/components/sitio/cabecera-pagina";
 import { Cierre } from "@/components/sitio/cierre";
@@ -156,14 +157,31 @@ const HITOS: Hito[] = [
 ];
 
 const VALORES = [
-  { nombre: "Respeto", texto: "Consideración y atención en las relaciones con los compañeros." },
-  { nombre: "Innovación", texto: "Buscamos permanentemente nuevas formas de resolver y crear valor." },
+  {
+    nombre: "Respeto",
+    Icono: HeartHandshake,
+    texto: "Consideración y atención en las relaciones con los compañeros.",
+  },
+  {
+    nombre: "Innovación",
+    Icono: Lightbulb,
+    texto: "Buscamos permanentemente nuevas formas de resolver y crear valor.",
+  },
   {
     nombre: "Responsabilidad",
+    Icono: ShieldCheck,
     texto: "Asumimos compromisos y los llevamos a cabo con diligencia y entrega.",
   },
-  { nombre: "Excelencia", texto: "Aspiramos a los mejores resultados, con eficiencia, desde el principio." },
-  { nombre: "Orden", texto: "Planificamos adecuadamente nuestras acciones y el uso de los recursos." },
+  {
+    nombre: "Excelencia",
+    Icono: Award,
+    texto: "Aspiramos a los mejores resultados, con eficiencia, desde el principio.",
+  },
+  {
+    nombre: "Orden",
+    Icono: ListChecks,
+    texto: "Planificamos adecuadamente nuestras acciones y el uso de los recursos.",
+  },
 ];
 
 export default function SobreNosotrosPage() {
@@ -296,7 +314,12 @@ export default function SobreNosotrosPage() {
           <div className="vgrid">
             {VALORES.map((v, i) => (
               <div key={v.nombre} className="vitem" data-reveal>
-                <div className="vn">{String(i + 1).padStart(2, "0")}</div>
+                <div className="vcab">
+                  <span className="vic" aria-hidden>
+                    <v.Icono />
+                  </span>
+                  <span className="vn">{String(i + 1).padStart(2, "0")}</span>
+                </div>
                 <Titular como="h3" texto={v.nombre} retardo={60 * (i + 1)} />
                 <p>{v.texto}</p>
               </div>

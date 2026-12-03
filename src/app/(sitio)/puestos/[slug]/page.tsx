@@ -54,9 +54,9 @@ async function Detalle({ params }: Pick<PageProps<"/puestos/[slug]">, "params">)
 
   return (
     <>
-      <DetallePuesto puesto={puesto} foto={fotoDeArea(puesto.area.slug)} />
+      <DetallePuesto puesto={puesto} />
       <BeneficiosResumen />
-      <OtrosPuestos actual={puesto.slug} area={puesto.area.slug} fotoDeArea={fotoDeArea} />
+      <OtrosPuestos actual={puesto.slug} area={puesto.area.slug} />
       {puesto.recibe_postulaciones && (
         <BarraPostular titulo={puesto.titulo} href={enlacePostulacion(puesto)} />
       )}
@@ -67,7 +67,7 @@ async function Detalle({ params }: Pick<PageProps<"/puestos/[slug]">, "params">)
 function CargandoDetalle() {
   return (
     <>
-      <Skeleton className="h-[440px] w-full rounded-none" />
+      <Skeleton className="h-[360px] w-full rounded-none" />
       <div className="mx-auto grid max-w-[1160px] gap-12 px-7 py-14 tablet:grid-cols-[minmax(0,1fr)_340px]">
         <Skeleton className="h-96" />
         <Skeleton className="h-80 rounded-2xl" />

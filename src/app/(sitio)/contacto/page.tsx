@@ -4,7 +4,7 @@ import { Cierre } from "@/components/sitio/cierre";
 import { ConEspacio } from "@/features/contenido/components/con-espacio";
 import { espacioContactoEncabezado, espacioContactoCierre } from "@/features/contenido/espacios";
 import { Titular } from "@/components/sitio/titular";
-import { sedes, sitio } from "@/config/sitio";
+import { correos, sedes, sitio } from "@/config/sitio";
 import { obtenerAjustes } from "@/features/contenido/ajustes";
 import "./estilos.css";
 
@@ -16,16 +16,19 @@ export const metadata: Metadata = {
 };
 
 const telefono = (t: string) => `tel:${t.replace(/[^\d+]/g, "")}`;
-const mapa = (lugar: string) =>
+const googleMaps = (lugar: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lugar)}`;
+const waze = (lugar: string) => `https://waze.com/ul?q=${encodeURIComponent(lugar)}&navigate=yes`;
+/** Mapa incrustado de la planta. Sin clave de API: la búsqueda pública de Google Maps. */
+const mapaPlanta = `https://www.google.com/maps?q=${encodeURIComponent(sedes[0].mapa)}&output=embed`;
 
 // Correo, WhatsApp y horario salen de Ajustes del sitio, la misma fuente del
-// pie; las dos sedes son fijas. El formulario con envío de correo espera la
+// pie; los correos por tema y las dos sedes son fijos. El formulario con envío de correo espera la
 // decisión de CATSA (pendiente 3).
 export default async function ContactoPage() {
   const ajustes = await obtenerAjustes();
-  // Sin ningún dato cargado, la columna derecha quedaría con el título solo.
-  const hayInfo = Boolean(ajustes.telefono || ajustes.correo || ajustes.horario || ajustes.direccion);
+  // El correo de Ajustes se muestra aparte solo si no es uno de los de tema.
+  const otroCorreo = correos.some((c) => c.correo === ajustes.correo) ? "" : ajustes.correo;
 
   return (
     <div className="pg-contacto">
@@ -44,7 +47,7 @@ export default async function ContactoPage() {
       </ConEspacio>
 
       <section className="band">
-        <div className={hayInfo ? "wrap cx-grid" : "wrap cx-grid solo"}>
+        <div className="wrap cx-grid">
           <div className="cx-card" data-reveal>
             <Titular texto="Escríbanos" />
             <p>
@@ -89,39 +92,45 @@ export default async function ContactoPage() {
             </a>
           </div>
 
-          {hayInfo && (
-            <div className="cx-info" data-reveal>
-              <Titular texto="Información de contacto" />
-              {ajustes.telefono && (
-                <div className="info-item">
-                  <div className="lbl">Teléfono</div>
-                  <a className="val" href={telefono(ajustes.telefono)}>
-                    {ajustes.telefono}
-                  </a>
-                </div>
-              )}
-              {ajustes.correo && (
-                <div className="info-item">
-                  <div className="lbl">Correo</div>
-                  <a className="val break-all" href={`mailto:${ajustes.correo}`}>
-                    {ajustes.correo}
-                  </a>
-                </div>
-              )}
-              {ajustes.horario && (
-                <div className="info-item">
-                  <div className="lbl">Horario</div>
-                  <div className="val">{ajustes.horario}</div>
-                </div>
-              )}
-              {ajustes.direccion && (
-                <div className="info-item">
-                  <div className="lbl">Dirección</div>
-                  <div className="val">{ajustes.direccion}</div>
-                </div>
-              )}
-            </div>
-          )}
+          <div className="cx-info" data-reveal>
+            <Titular texto="Información de contacto" />
+            {ajustes.telefono && (
+              <div className="info-item">
+                <div className="lbl">Teléfono</div>
+                <a className="val" href={telefono(ajustes.telefono)}>
+                  {ajustes.telefono}
+                </a>
+              </div>
+            )}
+            {correos.map((c) => (
+              <div key={c.correo} className="info-item">
+                <div className="lbl">{c.tema}</div>
+                <a className="val break-all" href={`mailto:${c.correo}`}>
+                  {c.correo}
+                </a>
+              </div>
+            ))}
+            {otroCorreo && (
+              <div className="info-item">
+                <div className="lbl">Correo</div>
+                <a className="val break-all" href={`mailto:${otroCorreo}`}>
+                  {otroCorreo}
+                </a>
+              </div>
+            )}
+            {ajustes.horario && (
+              <div className="info-item">
+                <div className="lbl">Horario</div>
+                <div className="val">{ajustes.horario}</div>
+              </div>
+            )}
+            {ajustes.direccion && (
+              <div className="info-item">
+                <div className="lbl">Dirección</div>
+                <div className="val">{ajustes.direccion}</div>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
@@ -140,12 +149,26 @@ export default async function ContactoPage() {
                 <a className="tel" href={telefono(s.telefono)}>
                   {s.telefono}
                 </a>
-                <a className="mapa" href={mapa(s.mapa)} target="_blank" rel="noopener noreferrer">
-                  Cómo llegar <span className="arw">→</span>
-                </a>
+                <div className="como-llegar">
+                  <span>Cómo llegar:</span>
+                  <a className="mapa" href={googleMaps(s.mapa)} target="_blank" rel="noopener noreferrer">
+                    Google Maps <span className="arw">→</span>
+                  </a>
+                  <a className="mapa" href={waze(s.mapa)} target="_blank" rel="noopener noreferrer">
+                    Waze <span className="arw">→</span>
+                  </a>
+                </div>
               </article>
             ))}
           </div>
+          <iframe
+            className="mapa-planta"
+            src={mapaPlanta}
+            title={`Mapa: ${sedes[0].mapa}`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            data-reveal
+          />
         </div>
       </section>
 

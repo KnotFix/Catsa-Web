@@ -117,7 +117,7 @@ async function Listado({ searchParams }: Pick<PageProps<"/admin/puestos">, "sear
             <TableBody>
               {results.map((p) => (
                 <TableRow key={p.id}>
-                  <TableCell className="max-w-md">
+                  <TableCell className="max-w-md whitespace-normal">
                     <Link
                       href={`/admin/puestos/${p.id}`}
                       className="font-semibold text-catsa-ink hover:text-catsa-green"

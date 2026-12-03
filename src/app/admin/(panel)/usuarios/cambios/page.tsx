@@ -117,10 +117,14 @@ async function Historial({ searchParams }: Pick<PageProps<"/admin/usuarios/cambi
                 const href = enlaceDe(c);
                 return (
                   <TableRow key={c.id}>
-                    <TableCell className="align-top whitespace-nowrap">
+                    {/* En el celular la fecha y la persona bajan de línea y le dejan
+                        el ancho a "Qué hizo". */}
+                    <TableCell className="min-w-24 align-top whitespace-normal tablet:whitespace-nowrap">
                       {hora.format(new Date(c.fecha))}
                     </TableCell>
-                    <TableCell className="align-top">{c.nombre_usuario || "Sistema"}</TableCell>
+                    <TableCell className="align-top whitespace-normal tablet:whitespace-nowrap">
+                      {c.nombre_usuario || "Sistema"}
+                    </TableCell>
                     <TableCell className="whitespace-normal">
                       <span className={cn(c.accion === "eliminar" && "font-semibold text-catsa-danger")}>
                         {c.accion_texto}

@@ -9,7 +9,9 @@ import { BeneficiosPuestos } from "@/features/puestos/components/beneficios-pues
 import { FiltrosPuestos } from "@/features/puestos/components/filtros-puestos";
 import { ListaPuestos } from "@/features/puestos/components/lista-puestos";
 import { PasosPostulacion } from "@/features/puestos/components/pasos-postulacion";
-import { fotoDeArea, fotos } from "@/features/sitio/imagenes";
+
+/** Correo de Talento Humano para currículos sin un puesto en particular. */
+const CORREO_EMPLEO = "talentohumano@catsa.net";
 
 export const metadata: Metadata = {
   title: "Trabaje con nosotros",
@@ -38,12 +40,22 @@ export default function PuestosPage({ searchParams }: PageProps<"/puestos">) {
         <div className="wrap">
           {/* Las tarjetas son h3: sin este h2 el lector de pantalla salta del h1 al h3. */}
           <h2 className="sr-only">Listado de puestos</h2>
+          <p className="mb-8 rounded-2xl bg-catsa-cream-2 px-6 py-5 text-[16.5px] leading-relaxed text-catsa-ink">
+            ¿Quiere formar parte del equipo? Envíe su currículum en formato digital a{" "}
+            <a
+              href={`mailto:${CORREO_EMPLEO}?subject=${encodeURIComponent("Currículum")}`}
+              className="font-semibold whitespace-nowrap text-catsa-green underline underline-offset-4"
+            >
+              {CORREO_EMPLEO}
+            </a>
+            . Si le interesa un puesto de la lista, use el botón de ese puesto.
+          </p>
           <Suspense fallback={<CargandoListado />}>
             <Listado searchParams={searchParams} />
           </Suspense>
         </div>
       </section>
-      <BeneficiosPuestos foto={fotos.rotulo} />
+      <BeneficiosPuestos />
       <PasosPostulacion />
       <Cierre
         antetitulo="Trabaje con nosotros"
@@ -65,16 +77,17 @@ async function Listado({ searchParams }: Pick<PageProps<"/puestos">, "searchPara
   return (
     <>
       <FiltrosPuestos elegidos={elegidos} />
-      <ListaPuestos filtros={elegidos} fotoDeArea={fotoDeArea} />
+      <ListaPuestos filtros={elegidos} />
     </>
   );
 }
 
 function CargandoListado() {
   return (
-    <div className="grid gap-6 tablet:grid-cols-2">
-      <Skeleton className="h-96 rounded-2xl" />
-      <Skeleton className="h-96 rounded-2xl" />
+    <div className="grid gap-3">
+      <Skeleton className="h-24 rounded-xl" />
+      <Skeleton className="h-24 rounded-xl" />
+      <Skeleton className="h-24 rounded-xl" />
     </div>
   );
 }

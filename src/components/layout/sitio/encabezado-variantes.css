@@ -163,9 +163,11 @@
 .nav-sitio.nav-sitio[data-variante="b"] .navbar {
   width: fit-content;
   max-width: 100%;
-  height: 58px;
+  /* 66px y 32px a la izquierda: el logo (42px) queda con 12px arriba y abajo
+     y lejos de la curva de la píldora, que antes le mordía la esquina. */
+  height: 66px;
   gap: 28px;
-  padding: 0 8px 0 24px;
+  padding: 0 10px 0 32px;
   border-radius: 999px;
   transition:
     transform 0.5s var(--catsa-ease),
@@ -513,6 +515,12 @@
   .nav-sitio.nav-sitio[data-variante="a"].open .brand small {
     color: var(--catsa-cream);
   }
+  .nav-sitio.nav-sitio[data-variante="a"].open .brand .logo-color {
+    display: none;
+  }
+  .nav-sitio.nav-sitio[data-variante="a"].open .brand .logo-blanco {
+    display: block;
+  }
   .nav-sitio.nav-sitio[data-variante="a"].open .nav-toggle span {
     background: var(--catsa-cream);
   }
@@ -525,7 +533,7 @@
   /* B: la píldora ocupa el ancho; el menú es la tarjeta de siempre. */
   .nav-sitio.nav-sitio[data-variante="b"] .navbar {
     width: auto;
-    padding: 0 20px 0 22px;
+    padding: 0 18px 0 28px;
   }
   .nav-sitio.nav-sitio[data-variante="b"] .navlinks {
     position: absolute;

@@ -12,7 +12,7 @@
     font-weight: 600;
     font-size: 14px;
     background: var(--catsa-sprout-bg);
-    border: 1px solid rgba(30, 86, 49, 0.16);
+    border: 1px solid color-mix(in srgb, var(--catsa-green) 16%, transparent);
     color: var(--catsa-green);
     padding: 8px 16px;
     border-radius: 10px;

@@ -250,9 +250,34 @@ export function EditorNoticia({
             </Button>
           )}
           {noticia.estado !== "publicada" && (
-            <Button size="sm" disabled={ocupado} onClick={publicar}>
-              {noticia.estado === "archivada" ? "Publicar de nuevo" : "Publicar"}
-            </Button>
+            // Publicar cambia el sitio en el acto y lo publicado ya no se puede eliminar: se confirma.
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button size="sm" disabled={ocupado}>
+                  {noticia.estado === "archivada" ? "Publicar de nuevo" : "Publicar"}
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>
+                    {noticia.estado === "archivada"
+                      ? "¿Publicar de nuevo esta noticia?"
+                      : "¿Publicar esta noticia?"}
+                  </AlertDialogTitle>
+                  <AlertDialogDescription>
+                    {noticia.estado === "archivada"
+                      ? "Vuelve al listado de noticias del sitio en este momento."
+                      : "Se verá en el sitio en este momento y su dirección quedará fija. Después podrá archivarla, pero no eliminarla."}
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                  <AlertDialogAction onClick={publicar}>
+                    {noticia.estado === "archivada" ? "Publicar de nuevo" : "Publicar"}
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           )}
         </div>
       </div>

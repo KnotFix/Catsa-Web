@@ -1,16 +1,10 @@
 import { connection } from "next/server";
 import { EstadoVacio } from "@/components/shared/estado-vacio";
 import { listarPuestos } from "../api";
-import type { FiltrosElegidos, FotoDeArea } from "../types";
+import type { FiltrosElegidos } from "../types";
 import { TarjetaPuesto } from "./tarjeta-puesto";
 
-export async function ListaPuestos({
-  filtros = {},
-  fotoDeArea,
-}: {
-  filtros?: FiltrosElegidos;
-  fotoDeArea: FotoDeArea;
-}) {
+export async function ListaPuestos({ filtros = {} }: { filtros?: FiltrosElegidos }) {
   // Cada tarjeta cuenta los días que faltan para el cierre: desde hoy, no desde el build.
   await connection();
   const { results } = await listarPuestos(filtros);
@@ -38,11 +32,11 @@ export async function ListaPuestos({
         {n === 1 ? "1 puesto abierto" : `${n} puestos abiertos`}
         {filtrado && " con estos filtros"}
       </p>
-      <ul className="grid gap-6 tablet:grid-cols-2">
+      <ul className="grid gap-3">
         {results.map((puesto) => (
           // Llega por streaming: <Movimiento> puede ponerle .on antes de que React hidrate.
           <li key={puesto.slug} data-reveal suppressHydrationWarning>
-            <TarjetaPuesto puesto={puesto} foto={fotoDeArea(puesto.area.slug)} />
+            <TarjetaPuesto puesto={puesto} />
           </li>
         ))}
       </ul>

@@ -34,6 +34,7 @@ export function CabeceraPagina({
 
   return (
     <section className="ph ph-fx">
+      <div className="ph-degradado" aria-hidden />
       <div className="ph-in">
         <div className="ph-copy">
           {miga && (

@@ -102,13 +102,16 @@ async function Registro({ searchParams }: Pick<PageProps<"/admin/usuarios/acceso
             <TableBody>
               {results.map((a) => (
                 <TableRow key={a.id}>
-                  <TableCell className="whitespace-nowrap">{hora.format(new Date(a.fecha))}</TableCell>
-                  <TableCell>
+                  {/* En el celular la fecha y la persona bajan de línea para que quepa todo. */}
+                  <TableCell className="min-w-24 whitespace-normal tablet:whitespace-nowrap">
+                    {hora.format(new Date(a.fecha))}
+                  </TableCell>
+                  <TableCell className="whitespace-normal tablet:whitespace-nowrap">
                     <span className={cn(a.evento === "fallido" && "font-semibold text-catsa-danger")}>
                       {eventosAcceso[a.evento]}
                     </span>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="wrap-anywhere whitespace-normal tablet:whitespace-nowrap">
                     {a.nombre ?? a.email}
                     {a.nombre && <span className="block text-xs text-catsa-muted">{a.email}</span>}
                   </TableCell>

@@ -106,7 +106,7 @@ export const espacioComoCierre = cierre("como-trabajamos", {
 
 export const espacioProductosEncabezado = encabezado("productos", {
   antetitulo: "Productos",
-  titulo: "Azúcar, alcohol, miel y arroz para el mercado nacional e internacional.",
+  titulo: "Azúcar, alcohol y miel para el mercado nacional e internacional.",
   bajada:
     "El azúcar se comercializa por medio de LAICA. Explore cada producto con su código y su ficha técnica.",
 });
@@ -140,7 +140,8 @@ export const espacioNoticiasEncabezado = encabezado("noticias", {
 export const espacioPuestosEncabezado = encabezado("puestos", {
   antetitulo: "Trabaje con nosotros",
   titulo: "Puestos disponibles",
-  bajada: "Las mismas vacantes que compartimos en redes, con toda la información en un solo lugar.",
+  bajada:
+    "En esta página encontrará las vacantes que ofrece CATSA. Si desea formar parte del equipo, envíenos su currículum en formato digital.",
 });
 
 export const espacioContactoEncabezado = encabezado("contacto", {

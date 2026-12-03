@@ -1,3 +1,4 @@
+import { LogoCatsa } from "@/components/sitio/logo-catsa";
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { navegacionPanel } from "@/config/modulos";
@@ -12,8 +13,8 @@ import { MenuUsuario } from "./menu-usuario";
 export function BarraLateral() {
   return (
     <aside className="hidden w-64 shrink-0 flex-col bg-sidebar px-4 py-6 text-sidebar-foreground tablet:flex">
-      <div className="px-3">
-        <p className="font-heading text-lg font-bold">CATSA</p>
+      <div className="flex items-center gap-3 px-3">
+        <LogoCatsa tono="blanco" alto={44} />
         <p className="text-xs text-sidebar-foreground/60">Panel administrativo</p>
       </div>
       <Modulos />

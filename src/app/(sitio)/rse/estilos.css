@@ -15,7 +15,23 @@
   }
   /* Zig-zag puentes */
   .puentes {
-    padding: 60px 0 70px;
+    padding: 0;
+  }
+  /* Una banda de color por eje, de la paleta clara del sitio. */
+  .pz-banda {
+    padding: 40px 0;
+  }
+  .pz-banda.verde {
+    background: var(--catsa-sprout-bg);
+  }
+  .pz-banda.ambar {
+    background: var(--catsa-amber-bg);
+  }
+  .pz-banda.cafe {
+    background: var(--catsa-brown-bg);
+  }
+  .pz-banda.crema {
+    background: var(--catsa-cream);
   }
   .pz {
     max-width: 1120px;
@@ -29,13 +45,18 @@
   .pz.flip .pz-visual {
     order: 2;
   }
+  /* Fotos en círculo, con el anillo punteado de Cómo trabajamos alrededor. */
   .pz-visual {
     position: relative;
-    height: 400px;
-    border-radius: 20px;
+    justify-self: center;
+    width: min(420px, 100%);
+    aspect-ratio: 1;
+    border-radius: 50%;
     overflow: hidden;
-    box-shadow: 0 24px 50px rgba(22, 63, 36, 0.16);
-    background: linear-gradient(150deg, #2a6b40, #163f24);
+    outline: 2px dashed rgba(239, 159, 39, 0.45);
+    outline-offset: 12px;
+    box-shadow: 0 24px 50px color-mix(in srgb, var(--catsa-green-d) 16%, transparent);
+    background: linear-gradient(150deg, var(--catsa-marca), var(--catsa-green-d));
   }
   .pz-img {
     position: absolute;
@@ -47,8 +68,9 @@
   .pz-visual .gh {
     position: absolute;
     z-index: 2;
-    right: 18px;
-    bottom: 6px;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
     font-family: var(--font-poppins);
     font-weight: 700;
     font-size: clamp(70px, 9vw, 120px);
@@ -57,16 +79,24 @@
     mix-blend-mode: soft-light;
   }
   .pz-text .tag {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 12px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     font-weight: 700;
     color: var(--catsa-brown);
-    background: var(--catsa-brown-bg);
+    /* Sobre el papel y no sobre la banda: en la banda café se perdería. */
+    background: var(--catsa-paper);
     padding: 6px 13px;
     border-radius: 14px;
     margin-bottom: 14px;
+  }
+  .pz-text .tag svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
   }
   .pz-text h3 {
     font-family: var(--font-poppins);
@@ -96,7 +126,7 @@
       order: 0;
     }
     .pz-visual {
-      height: 280px;
+      width: min(300px, calc(100% - 28px));
     }
   }
   @media (prefers-reduced-motion: reduce) {

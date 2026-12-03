@@ -71,7 +71,7 @@
     background: linear-gradient(var(--catsa-sprout), var(--catsa-green));
     transform: translateX(-50%);
     height: 0;
-    box-shadow: 0 0 12px rgba(159, 216, 174, 0.55);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--catsa-sprout) 55%, transparent);
   }
   .tl-item {
     position: relative;
@@ -105,7 +105,7 @@
   .tl-item.on .tl-node {
     border-color: var(--catsa-green);
     background: var(--catsa-sprout);
-    box-shadow: 0 0 0 7px rgba(159, 216, 174, 0.25);
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--catsa-sprout) 25%, transparent);
     transform: scale(1.12);
   }
   .tl-card {
@@ -226,7 +226,7 @@
     gap: 22px;
   }
   .mv .card {
-    border: 1px solid rgba(159, 216, 174, 0.28);
+    border: 1px solid color-mix(in srgb, var(--catsa-sprout) 28%, transparent);
     border-radius: 18px;
     padding: 36px;
     background: rgba(255, 255, 255, 0.04);
@@ -259,13 +259,32 @@
     border-top: 2px solid var(--catsa-brown);
     padding-top: 20px;
   }
+  .vcab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .vic {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--catsa-sprout-bg);
+    color: var(--catsa-green);
+  }
+  .vic svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.75;
+  }
   .vitem .vn {
     font-family: var(--font-poppins);
     font-weight: 700;
     font-size: 13px;
     letter-spacing: 0.06em;
     color: var(--catsa-brown);
-    margin-bottom: 10px;
   }
   .vitem h3 {
     font-family: var(--font-poppins);
@@ -421,7 +440,7 @@
     font-weight: 600;
     color: var(--catsa-green);
     background: var(--catsa-sprout-bg);
-    border: 1px solid rgba(30, 86, 49, 0.14);
+    border: 1px solid color-mix(in srgb, var(--catsa-green) 14%, transparent);
     padding: 6px 13px;
     border-radius: 14px;
   }
@@ -434,7 +453,7 @@
     border-radius: 22px;
     overflow: hidden;
     background: var(--catsa-sprout-bg);
-    box-shadow: 0 30px 66px rgba(22, 63, 36, 0.2);
+    box-shadow: 0 30px 66px color-mix(in srgb, var(--catsa-green-d) 20%, transparent);
   }
   .ar-photo img {
     position: absolute;

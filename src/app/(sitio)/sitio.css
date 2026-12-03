@@ -96,7 +96,7 @@
 }
 .btn-primary:hover {
   background: var(--catsa-green-d);
-  box-shadow: 0 10px 24px rgba(30, 86, 49, 0.28);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--catsa-green) 28%, transparent);
   transform: translateY(-2px);
 }
 .btn-ondark {
@@ -123,9 +123,9 @@
   color: var(--catsa-green-d);
 }
 .btn-sprout:hover {
-  background: #8ccb9d;
+  background: color-mix(in srgb, var(--catsa-sprout) 82%, white);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(22, 63, 36, 0.22);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--catsa-green-d) 22%, transparent);
 }
 
 /* ---------- Navbar ---------- */
@@ -168,6 +168,19 @@
   line-height: 1;
   flex-shrink: 0;
   text-decoration: none;
+}
+/* Logo: a color en la barra clara, blanco sobre la portada oscura. El alto lo
+   manda aquí el CSS (el ancho sigue a la proporción). */
+.brand img {
+  height: 42px;
+  width: auto;
+}
+.brand .logo-blanco,
+.nav-sitio.nav-hero .brand .logo-color {
+  display: none;
+}
+.nav-sitio.nav-hero .brand .logo-blanco {
+  display: block;
 }
 .brand small {
   display: block;
@@ -283,7 +296,7 @@
   position: absolute;
   top: 1px;
   right: -8px;
-  box-shadow: 0 0 0 3px rgba(159, 216, 174, 0.25);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--catsa-sprout) 25%, transparent);
 }
 /* hamburguesa */
 .nav-toggle {
@@ -429,10 +442,10 @@
     width: 100%;
   }
   .navlinks .navlink:hover {
-    background: rgba(30, 86, 49, 0.08);
+    background: color-mix(in srgb, var(--catsa-green) 8%, transparent);
   }
   .navlinks .navlink.active {
-    background: rgba(30, 86, 49, 0.1);
+    background: color-mix(in srgb, var(--catsa-green) 10%, transparent);
     border: none;
   }
   .dropdown {
@@ -470,6 +483,7 @@
    desbordaba la página; la costura de abajo sí tiene que salir del borde. */
 .ph {
   position: relative;
+  isolation: isolate;
   background: var(--catsa-paper);
   padding: 118px 0 62px;
   overflow-x: clip;
@@ -511,10 +525,30 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: radial-gradient(rgba(30, 86, 49, 0.17) 1px, transparent 1px);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--catsa-green) 17%, transparent) 1px,
+    transparent 1px
+  );
   background-size: 22px 22px;
   -webkit-mask-image: linear-gradient(105deg, transparent 26%, #000 96%);
   mask-image: linear-gradient(105deg, transparent 26%, #000 96%);
+}
+/* Degradado suave de la paleta: verde claro arriba a la derecha (detrás del
+   disco), ámbar tenue abajo a la izquierda, y al papel hacia la costura. Va en
+   su propia capa para poder entrar con la costura (ver .ph-fx .ph-degradado). */
+.ph-degradado {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 60% 80% at 85% 20%,
+      color-mix(in srgb, var(--catsa-sprout) 45%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(ellipse 50% 70% at 0% 100%, var(--catsa-amber-bg), transparent 70%),
+    linear-gradient(180deg, var(--catsa-sprout-bg), var(--catsa-paper));
 }
 .ph-in {
   position: relative;
@@ -635,7 +669,11 @@
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 50%, rgba(159, 216, 174, 0.34) 0%, rgba(159, 216, 174, 0) 66%);
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--catsa-sprout) 34%, transparent) 0%,
+    transparent 66%
+  );
 }
 .ph-art::before,
 .ph-art::after {
@@ -645,7 +683,7 @@
 }
 .ph-art::before {
   inset: 0;
-  border: 1px solid rgba(30, 86, 49, 0.13);
+  border: 1px solid color-mix(in srgb, var(--catsa-green) 13%, transparent);
 }
 .ph-art::after {
   inset: 40px;
@@ -667,9 +705,9 @@
   background: linear-gradient(158deg, #fff 6%, var(--catsa-sprout-bg) 100%);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 -2px 5px rgba(22, 63, 36, 0.07) inset,
-    0 26px 46px rgba(22, 63, 36, 0.15),
-    0 3px 8px rgba(22, 63, 36, 0.06);
+    0 -2px 5px color-mix(in srgb, var(--catsa-green-d) 7%, transparent) inset,
+    0 26px 46px color-mix(in srgb, var(--catsa-green-d) 15%, transparent),
+    0 3px 8px color-mix(in srgb, var(--catsa-green-d) 6%, transparent);
   display: grid;
   place-items: center;
   animation: phFloat 7s ease-in-out infinite;
@@ -717,7 +755,7 @@
   font-weight: 700;
   color: var(--catsa-green);
   background: var(--catsa-sprout-bg);
-  border: 1px solid rgba(30, 86, 49, 0.14);
+  border: 1px solid color-mix(in srgb, var(--catsa-green) 14%, transparent);
   padding: 9px 16px;
   border-radius: 22px;
   display: inline-flex;
@@ -729,7 +767,7 @@
   height: 8px;
   border-radius: 50%;
   background: var(--catsa-green);
-  box-shadow: 0 0 0 4px rgba(30, 86, 49, 0.15);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--catsa-green) 15%, transparent);
 }
 /* Respiro tras el encabezado. Vive solo aquí: esta regla tiene especificidad
    (0,1,1) y ganaba siempre a los padding-top que cada página declaraba con una
@@ -956,6 +994,26 @@
 
   .ph-fx .rule {
     animation-delay: 0.74s;
+  }
+  /* El degradado entra como la costura: de izquierda a derecha, con su misma
+     duración, retardo y curva mecánica. Un borde suave (la máscara) avanza
+     sobre el papel en lugar de un corte duro. */
+  .ph-fx .ph-degradado {
+    -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+    mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+    -webkit-mask-size: 250% 100%;
+    mask-size: 250% 100%;
+    animation: fxDegradado 1.5s 0.85s cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+  @keyframes fxDegradado {
+    from {
+      -webkit-mask-position: 100% 0;
+      mask-position: 100% 0;
+    }
+    to {
+      -webkit-mask-position: 0 0;
+      mask-position: 0 0;
+    }
   }
   /* La retícula se revela desde la derecha, por donde está la composición. */
   .ph-fx::before {
@@ -1309,8 +1367,8 @@
    papel—. Una clase por categoría y no dos variantes genéricas: cuando esto lo
    sirva un CMS, el color viaja del dato al CSS por --cat/--cat-bg. */
 .cat-institucional {
-  --cat: #1e5631;
-  --cat-bg: #e7f0e8;
+  --cat: var(--catsa-green);
+  --cat-bg: var(--catsa-sprout-bg);
 }
 .cat-rse {
   --cat: #7a4e23;
@@ -1485,8 +1543,8 @@
 }
 
 /* ---------- Pie ----------
-   Tierra verde oscura en la que termina la pradera del cierre. Las flores de
-   línea van al fondo, casi invisibles. */
+   Tierra verde oscura en la que termina la pradera del cierre. La caña de
+   línea va al fondo, casi invisible. */
 .pie-sitio {
   position: relative;
   isolation: isolate;
@@ -1499,7 +1557,7 @@
   position: relative;
   z-index: 1;
 }
-.flores {
+.canas {
   position: absolute;
   left: 50%;
   bottom: 0;
@@ -1511,7 +1569,7 @@
   opacity: 0.09;
   pointer-events: none;
 }
-.flores path {
+.canas path {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.15;
@@ -1523,15 +1581,15 @@
   transition: stroke-dashoffset 2.4s var(--catsa-ease);
   transition-delay: var(--d, 0ms);
 }
-.flores.on path {
+.canas.on path {
   stroke-dashoffset: 0;
 }
-.flor {
+.cana {
   transform-box: view-box;
-  animation: florMece 9s ease-in-out infinite alternate;
+  animation: canaMece 9s ease-in-out infinite alternate;
   animation-delay: calc(var(--sd, 0) * -1s);
 }
-@keyframes florMece {
+@keyframes canaMece {
   from {
     transform: rotate(-0.9deg);
   }
@@ -1540,11 +1598,11 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .flores path {
+  .canas path {
     stroke-dashoffset: 0;
     transition: none;
   }
-  .flor {
+  .cana {
     animation: none;
   }
 }
@@ -1554,11 +1612,7 @@
   gap: 32px;
 }
 .flogo {
-  font-family: var(--font-poppins);
-  font-weight: 700;
-  font-size: 22px;
-  color: var(--catsa-cream);
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 .pie-sitio p {
   font-size: 13.5px;
@@ -1625,6 +1679,33 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
+  align-items: center;
+}
+/* Redes: íconos de 44 px de área táctil, el trazo sigue al color del texto. */
+.fredes {
+  display: flex;
+  gap: 4px;
+  margin: -12px -12px -12px 0;
+}
+.fredes a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  transition: background-color 0.2s var(--catsa-ease);
+}
+.fredes a:hover {
+  background: color-mix(in srgb, var(--catsa-cream) 12%, transparent);
+}
+.fredes svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ---------- Cierre de página · pradera ----------

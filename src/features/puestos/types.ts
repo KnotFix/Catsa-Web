@@ -9,12 +9,6 @@ export type PuestoResumen = Esquemas["PuestoResumen"];
 export type Puesto = Esquemas["PuestoPublico"];
 export type FiltrosPuestos = Esquemas["FiltrosDisponibles"];
 export type FiltrosElegidos = { area?: string; ubicacion?: string };
-/**
- * Foto que acompaña a un puesto según su área. Las fotos son contenido fijo del
- * sitio (features/sitio): la página la resuelve y la pasa.
- */
-export type FotoPuesto = { src: string; alt: string };
-export type FotoDeArea = (slug: string) => FotoPuesto;
 
 // --- Panel ------------------------------------------------------------------
 

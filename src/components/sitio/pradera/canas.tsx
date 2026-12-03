@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { mrfBotany } from "./escena";
+import { mrfCana } from "./escena";
 
 /**
- * Flores de línea, muy tenues, en el fondo del pie. Se dibujan solas cuando el
- * pie llega a la pantalla y después se mecen. Con movimiento reducido quedan
- * quietas y dibujadas (sitio.css).
+ * Caña de azúcar de línea, muy tenue, en el fondo del pie. Se dibuja sola
+ * cuando el pie llega a la pantalla y después se mece. Con movimiento reducido
+ * queda quieta y dibujada (sitio.css).
  */
-export function Flores({ semilla = 3 }: { semilla?: number }) {
+export function Canas({ semilla = 3 }: { semilla?: number }) {
   const ref = useRef<SVGSVGElement>(null);
-  const flores = useMemo(() => mrfBotany(semilla, 9), [semilla]);
+  const canas = useMemo(() => mrfCana(semilla, 6), [semilla]);
 
   useEffect(() => {
     const svg = ref.current;
@@ -28,11 +28,11 @@ export function Flores({ semilla = 3 }: { semilla?: number }) {
   }, []);
 
   return (
-    <svg ref={ref} className="flores" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax meet" aria-hidden>
-      {flores.map((f, i) => (
+    <svg ref={ref} className="canas" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax meet" aria-hidden>
+      {canas.map((f, i) => (
         <g
           key={i}
-          className="flor"
+          className="cana"
           style={{ transformOrigin: `${f.x}px 420px`, "--sd": i * 1.7 } as React.CSSProperties}
         >
           <path

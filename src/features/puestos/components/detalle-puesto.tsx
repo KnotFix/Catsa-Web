@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   Briefcase,
@@ -18,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { formatearFecha } from "@/lib/formato";
 import { cn } from "@/lib/utils";
 import { enlacePostulacion } from "../postular";
-import type { FotoPuesto, Puesto } from "../types";
+import type { Puesto } from "../types";
 import { AvisoCierre } from "./aviso-cierre";
 import { CompartirPuesto } from "./compartir-puesto";
 
@@ -30,21 +29,13 @@ import { CompartirPuesto } from "./compartir-puesto";
  *
  * Cuenta los días para el cierre: quien la usa debe estar en una petición.
  */
-export function DetallePuesto({
-  puesto,
-  foto,
-  enPanel = false,
-}: {
-  puesto: Puesto;
-  foto: FotoPuesto;
-  enPanel?: boolean;
-}) {
+export function DetallePuesto({ puesto, enPanel = false }: { puesto: Puesto; enPanel?: boolean }) {
   const conRequisitos = Boolean(puesto.requisitos);
   const conOfrecemos = Boolean(puesto.ofrecemos);
 
   return (
     <article>
-      <Portada puesto={puesto} foto={foto} enPanel={enPanel} />
+      <Portada puesto={puesto} enPanel={enPanel} />
 
       <div className="mx-auto grid max-w-[1160px] gap-12 px-7 py-14 tablet:grid-cols-[minmax(0,1fr)_340px] tablet:gap-14 tablet:py-20">
         <div className="min-w-0">
@@ -90,28 +81,21 @@ export function DetallePuesto({
   );
 }
 
-/** Foto del área a todo el ancho, oscurecida abajo para que el título se lea. */
-function Portada({ puesto, foto, enPanel }: { puesto: Puesto; foto: FotoPuesto; enPanel: boolean }) {
+/** Encabezado sobrio: degradado verde de la marca, sin foto, con lo esencial del puesto. */
+function Portada({ puesto, enPanel }: { puesto: Puesto; enPanel: boolean }) {
   const entra = (segundos: number) => ({ animationDelay: `${segundos}s` });
 
   return (
-    <header className={cn("relative isolate overflow-hidden bg-catsa-foot", enPanel && "rounded-2xl")}>
-      <Image
-        src={foto.src}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="-z-10 object-cover opacity-60 motion-safe:animate-acercar"
-      />
-      <div
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-catsa-foot via-catsa-foot/75 to-catsa-foot/25"
-        aria-hidden
-      />
+    <header
+      className={cn(
+        "relative isolate overflow-hidden bg-gradient-to-br from-catsa-green via-catsa-green-d to-catsa-foot",
+        enPanel && "rounded-2xl",
+      )}
+    >
       <div
         className={cn(
           "mx-auto max-w-[1160px] px-7 pb-14 tablet:pb-20",
-          enPanel ? "pt-16" : "pt-36 tablet:pt-44",
+          enPanel ? "pt-14" : "pt-32 tablet:pt-36",
         )}
       >
         {!enPanel && (
@@ -130,7 +114,7 @@ function Portada({ puesto, foto, enPanel }: { puesto: Puesto; foto: FotoPuesto; 
           <Etiqueta color={puesto.area.color}>{puesto.area.nombre}</Etiqueta>
         </div>
         <h1
-          className="mt-4 max-w-[22ch] text-[clamp(34px,5.4vw,60px)] font-bold text-white motion-safe:animate-subir"
+          className="mt-4 max-w-[26ch] text-[clamp(30px,4.2vw,48px)] font-bold text-white motion-safe:animate-subir"
           style={entra(0.12)}
         >
           {puesto.titulo}

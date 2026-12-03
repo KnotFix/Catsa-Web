@@ -1,5 +1,5 @@
 /**
- * Motor de la pradera del cierre: colinas pintadas por píxel, neblina y flores
+ * Motor de la pradera del cierre: colinas pintadas por píxel, neblina y caña
  * de línea. Viene del componente "Meadow Rise Footer" (21st.dev, @kedhareswer),
  * sin DOM ni React para poder probarlo y reusarlo. Se conservan los nombres del
  * original (mrf…) para poder compararlo con él.
@@ -336,249 +336,115 @@ export interface MrfStem {
 
 const f1 = (v: number) => (Math.round(v * 10) / 10).toString();
 
-/** Flores de línea en una caja de 1200 × 420: tallo, hojas y una cabeza en cada una. */
-export function mrfBotany(seed: number, count: number) {
+/**
+ * Caña de azúcar de línea en una caja de 1200 × 420, en macollas de dos o
+ * tres tallos: tallo con sus nudos, hojas largas que se arquean y, en
+ * algunos, la espiga. Mismo formato que dibuja el pie (tallo y partes).
+ */
+export function mrfCana(seed: number, macollas: number) {
   const rnd = mrfRng(seed * 31 + 5);
   const out: MrfStem[] = [];
   const B = 420;
-  for (let k = 0; k < count; k++) {
-    const x = 70 + (k + 0.2 + rnd() * 0.6) * (1060 / count);
-    const hgt = 150 + rnd() * 230;
-    const lean = (rnd() - 0.5) * 110;
-    const ax = x;
-    const ay = B;
-    const bx = x + lean;
-    const by = B - hgt;
-    const cx = x + lean * 0.1 + (rnd() - 0.5) * 40;
-    const cy = B - hgt * 0.55;
-    const at = (t: number) => [
-      (1 - t) * (1 - t) * ax + 2 * (1 - t) * t * cx + t * t * bx,
-      (1 - t) * (1 - t) * ay + 2 * (1 - t) * t * cy + t * t * by,
-    ];
-    const tan = (t: number) => {
-      const dx = 2 * (1 - t) * (cx - ax) + 2 * t * (bx - cx);
-      const dy = 2 * (1 - t) * (cy - ay) + 2 * t * (by - cy);
-      const l = Math.hypot(dx, dy) || 1;
-      return [dx / l, dy / l];
-    };
-    const parts: string[] = [];
-    const leaves = 2 + Math.floor(rnd() * 3);
-    for (let j = 0; j < leaves; j++) {
-      const t = 0.14 + j * (0.55 / leaves) + rnd() * 0.05;
-      const [px, py] = at(t);
-      const [tx, ty] = tan(t);
-      const side = j % 2 ? 1 : -1;
-      const ang = 0.75 * side;
-      const dx = tx * Math.cos(ang) - ty * Math.sin(ang);
-      const dy = tx * Math.sin(ang) + ty * Math.cos(ang);
-      const len = 26 + rnd() * 30;
-      const ex = px + dx * len;
-      const ey = py + dy * len;
-      const nx = -dy * len * 0.28;
-      const ny = dx * len * 0.28;
-      const mx = (px + ex) / 2;
-      const my = (py + ey) / 2;
-      parts.push(
-        "M" +
-          f1(px) +
-          " " +
-          f1(py) +
-          "Q" +
-          f1(mx + nx) +
-          " " +
-          f1(my + ny) +
-          " " +
-          f1(ex) +
-          " " +
-          f1(ey) +
-          "Q" +
-          f1(mx - nx) +
-          " " +
-          f1(my - ny) +
-          " " +
-          f1(px) +
-          " " +
-          f1(py) +
-          "M" +
-          f1(px + dx * len * 0.15) +
-          " " +
-          f1(py + dy * len * 0.15) +
-          "L" +
-          f1(px + dx * len * 0.75) +
-          " " +
-          f1(py + dy * len * 0.75),
-      );
-    }
-    const kind = Math.floor(rnd() * 4);
-    if (kind === 0) {
-      const r = 15 + rnd() * 9;
-      const rot = rnd() * 6.28;
-      for (let p = 0; p < 6; p++) {
-        const a = rot + (p / 6) * 6.2832;
-        const ux = Math.cos(a);
-        const uy = Math.sin(a);
-        const sx = bx + ux * r * 0.22;
-        const sy = by + uy * r * 0.22;
-        const ex = bx + ux * r;
-        const ey = by + uy * r;
-        const w = r * 0.42;
+  let orden = 0;
+  for (let k = 0; k < macollas; k++) {
+    const base = 60 + (k + 0.25 + rnd() * 0.5) * (1080 / macollas);
+    const tallos = 2 + Math.floor(rnd() * 2);
+    for (let t = 0; t < tallos; t++) {
+      const x = base + (t - (tallos - 1) / 2) * (10 + rnd() * 8);
+      const alto = 210 + rnd() * 170;
+      const lean = (t - (tallos - 1) / 2) * 28 + (rnd() - 0.5) * 30;
+      const bx = x + lean;
+      const by = B - alto;
+      const cx = x + lean * 0.15;
+      const cy = B - alto * 0.5;
+      const at = (u: number) => [
+        (1 - u) * (1 - u) * x + 2 * (1 - u) * u * cx + u * u * bx,
+        (1 - u) * (1 - u) * B + 2 * (1 - u) * u * cy + u * u * by,
+      ];
+      const tan = (u: number) => {
+        const dx = 2 * (1 - u) * (cx - x) + 2 * u * (bx - cx);
+        const dy = 2 * (1 - u) * (cy - B) + 2 * u * (by - cy);
+        const l = Math.hypot(dx, dy) || 1;
+        return [dx / l, dy / l];
+      };
+      const parts: string[] = [];
+      // Nudos: una raya corta atravesada, más juntos abajo, como en la caña.
+      const nudos = 6 + Math.floor(rnd() * 3);
+      for (let j = 1; j <= nudos; j++) {
+        const u = Math.pow(j / (nudos + 1), 1.15) * 0.8;
+        const [px, py] = at(u);
+        const [tx, ty] = tan(u);
+        const w = 4.2 - u * 2;
+        parts.push(
+          "M" + f1(px + ty * w) + " " + f1(py - tx * w) + "L" + f1(px - ty * w) + " " + f1(py + tx * w),
+        );
+      }
+      // Hojas: nacen del tercio de arriba, suben y caen en arco.
+      const hojas = 3 + Math.floor(rnd() * 3);
+      for (let j = 0; j < hojas; j++) {
+        const u = 0.55 + (j / hojas) * 0.42 + rnd() * 0.03;
+        const [px, py] = at(u);
+        const lado = (j + t) % 2 ? 1 : -1;
+        const largo = 90 + rnd() * 90;
+        const ex = px + lado * largo * (0.75 + rnd() * 0.25);
+        const ey = py + largo * (0.05 + rnd() * 0.35);
+        const qx = px + lado * largo * 0.35;
+        const qy = py - largo * (0.45 + rnd() * 0.2);
+        const g = 3.2;
         parts.push(
           "M" +
-            f1(sx) +
+            f1(px) +
             " " +
-            f1(sy) +
-            "C" +
-            f1(sx + ux * r * 0.3 - uy * w) +
+            f1(py) +
+            "Q" +
+            f1(qx) +
             " " +
-            f1(sy + uy * r * 0.3 + ux * w) +
-            " " +
-            f1(ex - uy * w * 0.6) +
-            " " +
-            f1(ey + ux * w * 0.6) +
+            f1(qy - g) +
             " " +
             f1(ex) +
             " " +
             f1(ey) +
-            "C" +
-            f1(ex + uy * w * 0.6) +
+            "Q" +
+            f1(qx + lado * 2) +
             " " +
-            f1(ey - ux * w * 0.6) +
+            f1(qy + g) +
             " " +
-            f1(sx + ux * r * 0.3 + uy * w) +
+            f1(px) +
             " " +
-            f1(sy + uy * r * 0.3 - ux * w) +
-            " " +
-            f1(sx) +
-            " " +
-            f1(sy),
+            f1(py + 6),
         );
       }
-      const e = r * 0.2;
-      parts.push(
-        "M" +
-          f1(bx - e) +
-          " " +
-          f1(by) +
-          "a" +
-          f1(e) +
-          " " +
-          f1(e) +
-          " 0 1 0 " +
-          f1(e * 2) +
-          " 0a" +
-          f1(e) +
-          " " +
-          f1(e) +
-          " 0 1 0 " +
-          f1(-e * 2) +
-          " 0",
-      );
-    } else if (kind === 1) {
-      const r = 16 + rnd() * 8;
-      const n = 16;
-      let d = "";
-      for (let p = 0; p < n; p++) {
-        const a = (p / n) * 6.2832 + rnd() * 0.15;
-        const ux = Math.cos(a);
-        const uy = Math.sin(a);
-        const ex = bx + ux * r;
-        const ey = by + uy * r;
-        d += "M" + f1(bx + ux * 2) + " " + f1(by + uy * 2) + "L" + f1(ex) + " " + f1(ey);
-        d +=
-          "M" +
-          f1(ex - uy * 2.6) +
-          " " +
-          f1(ey + ux * 2.6) +
-          "L" +
-          f1(ex + uy * 2.6) +
-          " " +
-          f1(ey - ux * 2.6);
-      }
-      parts.push(d);
-    } else if (kind === 2) {
-      const [tx, ty] = tan(1);
-      for (let p = 0; p < 6; p++) {
-        const along = p * 7;
-        const px = bx - tx * along;
-        const py = by - ty * along;
-        for (const side of [-1, 1]) {
-          const ang = 0.5 * side;
-          const dx = tx * Math.cos(ang) - ty * Math.sin(ang);
-          const dy = tx * Math.sin(ang) + ty * Math.cos(ang);
-          const len = 10 - p * 0.6;
-          const ex = px + dx * len;
-          const ey = py + dy * len;
+      // Espiga en algunos tallos: unas cuantas hebras que se abren arriba.
+      if (rnd() < 0.45) {
+        const [tx, ty] = tan(1);
+        for (let h = 0; h < 5; h++) {
+          const a = (h - 2) * 0.16;
+          const dx = tx * Math.cos(a) - ty * Math.sin(a);
+          const dy = tx * Math.sin(a) + ty * Math.cos(a);
+          const l = 34 + rnd() * 18;
           parts.push(
             "M" +
-              f1(px) +
+              f1(bx) +
               " " +
-              f1(py) +
+              f1(by) +
               "Q" +
-              f1(px + dx * len * 0.5 - dy * 2.5 * side) +
+              f1(bx + dx * l * 0.5 + (h - 2) * 3) +
               " " +
-              f1(py + dy * len * 0.5 + dx * 2.5 * side) +
+              f1(by + dy * l * 0.5) +
               " " +
-              f1(ex) +
+              f1(bx + dx * l + (h - 2) * 6) +
               " " +
-              f1(ey),
+              f1(by + dy * l + 4),
           );
         }
       }
-    } else {
-      const [tx, ty] = tan(1);
-      const L = 18 + rnd() * 8;
-      const w = L * 0.42;
-      const ex = bx + tx * L;
-      const ey = by + ty * L;
-      parts.push(
-        "M" +
-          f1(bx) +
-          " " +
-          f1(by) +
-          "C" +
-          f1(bx - ty * w) +
-          " " +
-          f1(by + tx * w) +
-          " " +
-          f1(ex - ty * w * 0.5) +
-          " " +
-          f1(ey + tx * w * 0.5) +
-          " " +
-          f1(ex) +
-          " " +
-          f1(ey) +
-          "C" +
-          f1(ex + ty * w * 0.5) +
-          " " +
-          f1(ey - tx * w * 0.5) +
-          " " +
-          f1(bx + ty * w) +
-          " " +
-          f1(by - tx * w) +
-          " " +
-          f1(bx) +
-          " " +
-          f1(by),
-        "M" +
-          f1(bx - ty * 7) +
-          " " +
-          f1(by + tx * 7) +
-          "Q" +
-          f1(bx + tx * 4) +
-          " " +
-          f1(by + ty * 4) +
-          " " +
-          f1(bx + ty * 7) +
-          " " +
-          f1(by - tx * 7),
-      );
+      out.push({
+        stem: "M" + f1(x) + " " + f1(B) + "Q" + f1(cx) + " " + f1(cy) + " " + f1(bx) + " " + f1(by),
+        parts,
+        x,
+        order: (orden++ % 4) * 0.35 + rnd() * 0.3,
+      });
     }
-    out.push({
-      stem: "M" + f1(ax) + " " + f1(ay) + "Q" + f1(cx) + " " + f1(cy) + " " + f1(bx) + " " + f1(by),
-      parts,
-      x: ax,
-      order: k / Math.max(1, count - 1),
-    });
   }
   return out;
 }

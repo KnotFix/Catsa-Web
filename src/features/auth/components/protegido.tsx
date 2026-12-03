@@ -25,7 +25,7 @@ export function CargandoPagina() {
   return (
     <div className="grid gap-4" aria-busy="true" aria-label="Cargando">
       <Skeleton className="h-8 w-64" />
-      <Skeleton className="h-4 w-96" />
+      <Skeleton className="h-4 w-full max-w-96" />
       <Skeleton className="h-48 w-full" />
     </div>
   );

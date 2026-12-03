@@ -12,6 +12,16 @@ export const sitio = {
     "https://docs.google.com/forms/d/e/1FAIpQLSczcOhSYTT9ZRketIhdPWG9WmeeF4_nn0O1XqOG5M9Y0vdMwg/viewform",
 } as const;
 
+/**
+ * Correos por tema que pidió Comunicación. Son fijos, como las sedes: el
+ * correo de Ajustes sigue siendo el del pie y el del botón principal.
+ */
+export const correos = [
+  { tema: "Información general y comercial", correo: "info@catsa.net" },
+  { tema: "Comunicación y prensa", correo: "comunicacion@catsa.net" },
+  { tema: "Empleo", correo: "talentohumano@catsa.net" },
+] as const;
+
 /** Las dos sedes que publica catsa.net. */
 export const sedes = [
   {
@@ -81,7 +91,6 @@ export const pieSitio: Grupo[] = [
       { titulo: "Azúcares", href: "/productos#azucares" as Route },
       { titulo: "Alcoholes", href: "/productos#alcoholes" as Route },
       { titulo: "Miel", href: "/productos#miel" as Route },
-      { titulo: "Arroz", href: "/productos#arroz" as Route },
     ],
   },
   {

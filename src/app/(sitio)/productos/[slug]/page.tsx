@@ -10,7 +10,7 @@ import { anclaDe, PRODUCTOS, productoPorSlug, type Organoleptica } from "@/featu
 import "./estilos.css";
 
 /**
- * Una ficha por producto con especificaciones publicadas (el arroz no tiene).
+ * Una ficha por producto con especificaciones publicadas.
  * Con Cache Components no existe dynamicParams: lo que no está en la lista
  * termina en notFound().
  */
@@ -74,7 +74,6 @@ const ICONO_CATEGORIA = {
       <path pathLength={1} d="M12 13v8" />
     </>
   ),
-  Arroz: <path pathLength={1} d="M12 21V9M12 9c0-3 2-5 5-6-1 3-2 5-5 6zM12 13c0-3-2-5-5-6 1 3 2 5 5 6z" />,
 };
 
 export default async function FichaProductoPage({ params }: PageProps<"/productos/[slug]">) {

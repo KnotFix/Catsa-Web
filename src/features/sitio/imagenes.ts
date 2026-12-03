@@ -68,18 +68,18 @@ export const fotos = {
     600,
   ),
   miel: foto("productos/miel", "Miel de caña", 1000, 600),
-  arroz: foto("productos/arroz", "Arroz en grano", 1000, 600),
-  arrozCampos: foto(
-    "productos/arroz-campos",
-    "Vista aérea de los campos de rotación arroz y caña",
-    1200,
-    793,
-  ),
 
   // Responsabilidad social
-  salud: foto("rse/salud", "Edificio de la ASADA de El Paso Tempisque", 550, 270),
+  // Las cuatro de los programas son de la entrega de CATSA (no hay fotos de cada
+  // programa): agua para salud, equipo en el campo, un colaborador y el río.
+  salud: foto("rse/laguna-armadillo", "Laguna Armadillo rodeada de bosque seco", 900, 1120),
   saludAsada: foto("rse/salud-asada", "Placa del terreno de la ASADA financiado por CATSA", 320, 240),
-  educacion: foto("rse/educacion", "Estudiantes de escuelas vecinas en una actividad de CATSA", 550, 355),
+  educacion: foto(
+    "rse/equipo-campo",
+    "Colaboradores de CATSA conversando en un lote recién preparado",
+    900,
+    1120,
+  ),
   educacionLibros: foto(
     "rse/educacion-libros",
     "Estudiantes con sus libros del programa Libros para Todos",
@@ -87,17 +87,22 @@ export const fotos = {
     366,
   ),
   desarrolloComunal: foto(
-    "rse/desarrollo-comunal",
-    "Ermita de Nuestro Señor de la Agonía en Liberia",
-    550,
-    270,
+    "rse/colaborador-bicicleta",
+    "Colaborador de CATSA con su bicicleta a la orilla de un cañal",
+    900,
+    1120,
   ),
-  reforestacion: foto("rse/reforestacion", "Voluntarios sembrando árboles", 550, 270),
+  reforestacion: foto("rse/rio-colorado", "El río Colorado entre el bosque, junto a los cañales", 900, 1120),
   voluntariado: foto("rse/voluntariado", "Grupo de voluntarios de Gente CATSA", 550, 270),
 
   // Ambiente
   rio: foto("ambiente/rio-tempisque", "El río Tempisque", 1200, 700),
-  jabiru: foto("ambiente/jabiru", "Galán sin ventura (Jabiru mycteria) en su nido", 1200, 700),
+  jabiru: foto(
+    "ambiente/jabiru-cana",
+    "Galán sin ventura (Jabiru mycteria) en un lote cosechado, con las carretas de caña detrás",
+    1200,
+    700,
+  ),
   ciguena: foto("ambiente/ciguena", "Garzón (Mycteria americana)", 1200, 700),
   cocodrilo: foto("ambiente/cocodrilo", "Cocodrilo (Crocodylus acutus)", 1200, 700),
   pizote: foto("ambiente/pizote", "Pizote (Nasua narica)", 1200, 700),
@@ -137,15 +142,18 @@ export function fotoDeArea(slug: string): Foto {
 }
 
 /**
- * Video de la portada ("Inicio época invierno", de CATSA). El original de 51 MB
- * se cortó antes del logo final y se recomprimió sin sonido, a 24 cuadros:
- * AV1 1920 px (4,9 MB), H.264 1920 px (6,5 MB) y H.264 1280 px para móvil (3,4 MB).
+ * Video de la portada ("CATSA Atardecer", de CATSA): la laguna con el sol
+ * reflejado y el ingenio a contraluz. Del original de 44 s se tomaron los
+ * primeros 34 (antes de las aves en el tendido), sin las franjas negras y sin
+ * sonido, a 24 cuadros: AV1 1920 px (5,3 MB), H.264 1920 px (7 MB) y H.264
+ * 1280 px para móvil (2,7 MB). El anterior ("Inicio época invierno") sigue en
+ * public/sitio/video/portada-*.
  */
 export const video = {
-  av1: "/sitio/video/portada-1920.av1.mp4",
-  grande: "/sitio/video/portada-1920.mp4",
-  movil: "/sitio/video/portada-1280.mp4",
-  poster: foto("video/portada", "", 1920, 1080),
+  av1: "/sitio/video/atardecer-1920.av1.mp4",
+  grande: "/sitio/video/atardecer-1920.mp4",
+  movil: "/sitio/video/atardecer-1280.mp4",
+  poster: foto("video/atardecer", "", 1920, 912),
 } as const;
 
 // ancho y alto: los del archivo. Sin ellos, Next pedía todos a 120 px de ancho y

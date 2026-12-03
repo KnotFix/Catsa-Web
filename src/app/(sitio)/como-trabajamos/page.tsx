@@ -3,7 +3,6 @@ import { CabeceraPagina } from "@/components/sitio/cabecera-pagina";
 import { Cierre } from "@/components/sitio/cierre";
 import { ConEspacio } from "@/features/contenido/components/con-espacio";
 import { espacioComoEncabezado, espacioComoCierre } from "@/features/contenido/espacios";
-import { Divisor } from "@/components/sitio/costura";
 import { Titular } from "@/components/sitio/titular";
 import { Certificaciones } from "@/features/sitio/components/certificaciones";
 import { Fases } from "@/features/sitio/components/fases";
@@ -42,7 +41,6 @@ export default function ComoTrabajamosPage() {
         </div>
       </section>
 
-      <Divisor />
       <Fases />
       <Certificaciones />
 

@@ -13,7 +13,6 @@ const CATEGORIAS: { nombre: Categoria; texto: string }[] = [
     nombre: "Miel",
     texto: "La miel final del proceso, para la alimentación de ganado y la producción de alcohol.",
   },
-  { nombre: "Arroz", texto: "El cultivo que rotamos con la caña en nuestras fincas." },
 ];
 
 /**

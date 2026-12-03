@@ -10,7 +10,7 @@ import { fotos, type Foto } from "./imagenes";
  * LB-2402, el código que lleva la dirección de su página.
  */
 
-export type Categoria = "Azúcares" | "Alcoholes" | "Miel" | "Arroz";
+export type Categoria = "Azúcares" | "Alcoholes" | "Miel";
 
 export type Certificacion = "ISO 9001" | "FSSC 22000" | "Kosher";
 
@@ -534,16 +534,6 @@ export const PRODUCTOS: Producto[] = [
       ],
       presentacion: ["Se despacha a granel en cisternas, en transportes adecuados para tal fin."],
     },
-  },
-  {
-    slug: "arroz",
-    categoria: "Arroz",
-    nombre: "Arroz",
-    foto: fotos.arroz,
-    descripcion:
-      "Desde hace más de diez años rotamos arroz anegado y caña de azúcar en al menos 500 hectáreas por año. La caña gana hasta un 30 % de rendimiento en su primera cosecha y ambos cultivos necesitan menos agroquímicos.",
-    etiquetas: ["Rotación arroz – caña", "500 ha por año"],
-    certificaciones: [],
   },
 ];
 

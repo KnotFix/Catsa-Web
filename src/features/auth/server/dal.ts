@@ -21,7 +21,7 @@ export const obtenerUsuario = cache(async (): Promise<Usuario> => {
   if (!token) redirect("/admin/login");
 
   try {
-    return await apiFetch<Usuario>("/api/cuentas/yo/", { token });
+    return await apiFetch<Usuario>("/api/cuentas/yo/", { token, timeoutMs: 20_000 });
   } catch (error) {
     if (error instanceof ApiError && (error.noAutorizado || error.status === 403)) {
       redirect("/admin/login");

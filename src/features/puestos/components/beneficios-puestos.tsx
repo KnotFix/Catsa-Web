@@ -1,34 +1,17 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Titular } from "@/components/sitio/titular";
 import { BENEFICIOS } from "../beneficios";
-import type { FotoPuesto } from "../types";
 
-/**
- * Beneficios en /puestos: franja verde claro con una foto de colaboradores a
- * un lado y los cuatro beneficios con su icono al otro.
- */
-export function BeneficiosPuestos({ foto }: { foto: FotoPuesto }) {
+/** Beneficios en /puestos: franja verde claro con los cuatro beneficios y su icono. */
+export function BeneficiosPuestos() {
   return (
     <section
       id="beneficios"
       aria-label="Beneficios de trabajar en CATSA"
       className="bg-catsa-sprout-bg py-20 tablet:py-24"
     >
-      <div className="wrap grid items-center gap-10 tablet:grid-cols-[5fr_7fr] tablet:gap-14">
-        <div
-          data-reveal="foto"
-          className="relative aspect-[3/2] overflow-hidden rounded-2xl tablet:aspect-[4/5]"
-        >
-          <Image
-            src={foto.src}
-            alt={foto.alt}
-            fill
-            sizes="(max-width: 900px) 100vw, 460px"
-            className="object-cover"
-          />
-        </div>
+      <div className="wrap">
         <div>
           <div data-reveal>
             <p className="lead-lab">Beneficios</p>
@@ -41,7 +24,7 @@ export function BeneficiosPuestos({ foto }: { foto: FotoPuesto }) {
               beneficios son parte de lo que ofrecemos.
             </p>
           </div>
-          <ul className="mt-8 grid gap-4 movil:grid-cols-2">
+          <ul className="mt-8 grid gap-4 movil:grid-cols-2 nav:grid-cols-4">
             {BENEFICIOS.map(({ titulo, texto, icono: Icono }) => (
               <li
                 key={titulo}

@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "rea
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LogoCatsa } from "@/components/sitio/logo-catsa";
 import { esGrupo, navegacionSitio, sitio } from "@/config/sitio";
 import { fotos, type Foto } from "@/features/sitio/imagenes";
 import { cn } from "@/lib/utils";
@@ -164,9 +165,10 @@ function Barra({ ruta }: { ruta: string | null }) {
         )}
       >
         <div className="navbar">
-          <Link href="/" className="brand">
-            {sitio.nombre}
-            <small>Central Azucarera Tempisque</small>
+          {/* Dos versiones del logo: la blanca solo sobre la portada oscura (sitio.css). */}
+          <Link href="/" className="brand" aria-label={`${sitio.nombre}, inicio`}>
+            <LogoCatsa alto={48} className="logo-color" />
+            <LogoCatsa tono="blanco" alto={48} className="logo-blanco" />
           </Link>
           <button
             ref={boton}

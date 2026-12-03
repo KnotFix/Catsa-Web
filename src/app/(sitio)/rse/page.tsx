@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BookOpen, HeartPulse, Trees, Users } from "lucide-react";
 import Image from "next/image";
 import { CabeceraPagina } from "@/components/sitio/cabecera-pagina";
 import { Cierre } from "@/components/sitio/cierre";
@@ -19,6 +20,8 @@ export const metadata: Metadata = {
 const PUENTES = [
   {
     programa: "Programa de Salud",
+    Icono: HeartPulse,
+    tono: "verde",
     titulo: "Puente al bienestar",
     texto:
       "Apoyamos a las comunidades en iniciativas para el bienestar y la salud de la población. Elegimos cada proyecto por su impacto, la población beneficiada y el aporte de la propia comunidad.",
@@ -27,6 +30,8 @@ const PUENTES = [
   },
   {
     programa: "Programa de Educación",
+    Icono: BookOpen,
+    tono: "ambar",
     titulo: "Puente al futuro",
     texto:
       "Contribuimos a formar a las nuevas generaciones guanacastecas. Con Grupo Nación y su programa Libros para Todos hemos entregado más de 7.000 libros de texto a estudiantes de Guardia, El Paso, Palmira, Los Jocotes y La Villita.",
@@ -40,6 +45,8 @@ const PUENTES = [
   },
   {
     programa: "Programa de Desarrollo Comunal",
+    Icono: Users,
+    tono: "cafe",
     titulo: "Puente de apoyo",
     texto:
       "Facilitamos proyectos de infraestructura, cultura y valores guanacastecos, actividades deportivas y recreativas, y seguridad vial. Los elegimos por el interés de la comunidad y el impacto en su bienestar.",
@@ -51,6 +58,8 @@ const PUENTES = [
   },
   {
     programa: "Programa de Reforestación y Voluntariado",
+    Icono: Trees,
+    tono: "crema",
     titulo: "Puentes de unión",
     texto:
       "Sembramos especies nativas y preciosas a la orilla del río Tempisque junto a las comunidades y los niños de las escuelas vecinas. Lo lidera un colaborador agrícola, amante del ambiente y la historia.",
@@ -90,22 +99,28 @@ export default function RsePage() {
 
       <section className="puentes">
         {PUENTES.map((p, i) => (
-          <div key={p.titulo} className={cn("pz", i % 2 === 1 && "flip")}>
-            <div className="pz-visual">
-              <div className="pz-img" data-px="54" style={fondo(p.foto)} />
-              <div className="gh" aria-hidden>
-                {String(i + 1).padStart(2, "0")}
+          // Cada eje en su propia banda de color: al bajar, el fondo cambia con el programa.
+          <div key={p.titulo} className={`pz-banda ${p.tono}`}>
+            <div className={cn("pz", i % 2 === 1 && "flip")}>
+              <div className="pz-visual">
+                <div className="pz-img" data-px="54" style={fondo(p.foto)} />
+                <div className="gh" aria-hidden>
+                  {String(i + 1).padStart(2, "0")}
+                </div>
               </div>
-            </div>
-            <div className="pz-text" data-reveal>
-              <span className="tag">{p.programa}</span>
-              <Titular como="h3" texto={p.titulo} />
-              <p>{p.texto}</p>
-              <ul className="logros">
-                {p.logros.map((l) => (
-                  <li key={l}>{l}</li>
-                ))}
-              </ul>
+              <div className="pz-text" data-reveal>
+                <span className="tag">
+                  <p.Icono aria-hidden />
+                  {p.programa}
+                </span>
+                <Titular como="h3" texto={p.titulo} />
+                <p>{p.texto}</p>
+                <ul className="logros">
+                  {p.logros.map((l) => (
+                    <li key={l}>{l}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         ))}

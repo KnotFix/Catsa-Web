@@ -5,7 +5,6 @@ import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { DetallePuesto } from "@/features/puestos/components/detalle-puesto";
 import { vistaPreviaPuesto } from "@/features/puestos/server/panel";
-import { fotoDeArea } from "@/features/sitio/imagenes";
 import { ApiError } from "@/lib/api/errores";
 
 export const metadata: Metadata = { title: "Vista previa" };
@@ -35,7 +34,7 @@ async function VistaPrevia({ params }: Pick<PageProps<"/admin/puestos/[id]/vista
         Vista previa: así se verá en el sitio con lo último que se guardó.
       </p>
       <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl bg-catsa-paper shadow-sm">
-        <DetallePuesto puesto={puesto} foto={fotoDeArea(puesto.area.slug)} enPanel />
+        <DetallePuesto puesto={puesto} enPanel />
       </div>
     </>
   );
