@@ -6,7 +6,7 @@
 | Repo        | Catsa-Web                         |
 | Entregable  | Rediseño de las páginas del sitio |
 | Responsable | KnotFix                           |
-| Actualizada | 2026-11-27                        |
+| Actualizada | 2026-12-03                        |
 | Depende de  | —                                 |
 
 ## Qué es
@@ -49,6 +49,21 @@ Revisión completa del diseño del sitio y del panel, anunciada para después de
   - Productos del inicio: la foto del escaparate se desliza dentro del marco con el scroll y tiene un halo desenfocado detrás. Se probó y se descartó una banda de foto con parallax antes del título porque al cliente no le gustó.
   - Sala de prensa del inicio: espacio arriba, noticia destacada grande y dos en fila. Las noticias sin portada llevan una foto de CATSA de respaldo.
   - Cierre de todas las páginas y pie: adaptación del componente "Meadow Rise Footer" (21st.dev): cielo crema y seis colinas de caña pintadas en canvas que suben entre neblina, luz que sigue al puntero y colores de los tokens `--catsa-*`. El texto del cierre sigue editable desde el panel. El pie lleva flores de línea tenues y una hojita al pasar por los enlaces.
+- 2026-11-29: Trabaje con nosotros más vistoso (`1cdf8f3`, ya en `dev`):
+  - Tarjetas de puesto con foto del área y aviso de cierre, beneficios con íconos, pasos para postularse y ficha del puesto con portada, columna lateral y botón de compartir.
+  - Productos en el inicio.
+  - Áreas pasó a ser sección de Sobre nosotros (`#areas`) y Certificaciones de Cómo trabajamos (`#certificaciones`); `/areas` y `/certificaciones` redirigen ahí (decisión D-020 de la bitácora del cliente).
+  - Cierre con pradera en noticias y puestos.
+- 2026-12-01: Panel (`600bcbe`, ya en `dev`): la imagen elegida en el selector de medios ya no ensancha el formulario cuando tiene una descripción larga; Categorías y Áreas muestran el color de cada una y el título de sus columnas.
+- 2026-12-03: Ronda de ajustes pedidos por el cliente (`5818349`, ya en `dev`):
+  - Logo oficial del Libro de marca (PNG de 960 px, color y blanco) en `public/sitio/logo/` y componente `logo-catsa.tsx`; ícono del navegador y de inicio en el teléfono con el triángulo de la marca. Se quitaron el SVG trazado desde catsa.net y `favicon.ico`. Barra del sitio más alta (66 px) para que el logo no se corte.
+  - Verdes del Libro de marca en `globals.css`: `--catsa-green` #007a3b (Pantone 347 C oscurecido para contraste AA), `--catsa-green-d` #004d27, nuevo `--catsa-marca` #009a4d (347 C exacto, solo superficies sin texto), `--catsa-sprout` #94c83d, `--catsa-sprout-bg` #eef5e3 y `--catsa-foot` #0a3a1f. Las 24 copias sueltas del verde anterior (rgba en los CSS) pasaron a `color-mix` sobre los tokens.
+  - Video de la portada cambiado a "CATSA Atardecer" (34 s, sin franjas negras ni sonido; AV1 5,3 MB, H.264 7 MB y 2,7 MB para móvil, en `public/sitio/video/atardecer-*`). El anterior (`portada-*`) sigue en el repo para poder volver.
+  - Comunidad (`/rse`): fotos nuevas de la entrega de CATSA (laguna Armadillo, equipo en el campo, colaborador con bicicleta, río Colorado) y nueva foto del jabirú.
+  - Cómo trabajamos: se quitó el separador bajo el encabezado. En escritorio, a la izquierda y fija, una ruta en zigzag une las siete fases y se dibuja con el scroll; cada estación dibuja su ícono al llegar y en cada tramo aparecen adornos de la etapa (hojas, gotas, vapor, cristales, destellos, burbujas). Solo esa mitad cambia de color según la fase; el texto queda sobre blanco. En móvil, una línea baja por las insignias de cada fase. Respeta movimiento reducido.
+  - Puestos más sobrios y puntos del Excel de revisión del cliente.
+  - Panel: el login y la sesión esperan hasta 20 s a la API (antes 8 s; con la base en Neon fallaba con "No pudimos conectar con el servidor"). Tablas de Accesos y Cambios ya no se cortan en móvil; formulario de acceso con ancho máximo.
+  - Responsive revisado en todo el sitio y el panel.
 
 ## Artefactos
 
@@ -57,9 +72,14 @@ Revisión completa del diseño del sitio y del panel, anunciada para después de
 - Commit `63df259` (hallazgos 10 a 12): `features/medios/components/imagen-subida.tsx` (nuevo), `tarjeta-noticia`, `articulo-noticia`, `bloques-noticia`, `vista-medio`, `app/(sitio)/noticias/[slug]/page.tsx`.
 - Commit `40e59c3` (teclado): `components/layout/sitio/encabezado.tsx`, `sitio.css`, `features/sitio/components/explorador-productos.tsx`, `menu-movil.tsx`, `app/admin/(panel)/layout.tsx`.
 - Commit `dbe8820` (optimización visual con medios de CATSA): `public/sitio/video/` (videos del hero), `src/features/sitio/components/portada.tsx`, `src/features/sitio/components/paneles-areas.tsx`, `src/features/noticias/respaldo.ts`, `src/components/sitio/pradera/` (`escena.ts`, `cielo-pradera.tsx`, `flores.tsx`), `src/components/sitio/cierre.tsx`, `pie.tsx`, componente `<Foco>` y clase `.foco` en `sitio.css`.
+- Commit `1cdf8f3` (Trabaje con nosotros, productos en el inicio, redirecciones de `/areas` y `/certificaciones`). Archivos exactos no informados en el parte.
+- Commit `600bcbe` (panel: selector de medios, Categorías y Áreas). Archivos exactos no informados en el parte.
+- Commit `5818349` (ajustes del cliente): `public/sitio/logo/`, `src/components/sitio/logo-catsa.tsx`, `src/app/icon.png`, `src/app/apple-icon.png`, `src/app/globals.css`, `public/sitio/video/atardecer-*`, `src/features/sitio/components/fases.tsx`, `src/app/(sitio)/como-trabajamos/estilos.css`, `src/features/auth/server/allauth.ts`, `src/features/auth/server/dal.ts`.
 
 ## Notas
 
+- 2026-12-03: Pendiente de CATSA: el logo en vector (SVG, AI o EPS) y si tiene licencia web de la tipografía Gotham que pide el Libro de marca; mientras tanto se mantiene Poppins. Están como pendientes 11 y 12 en la bitácora técnica del cliente (versión 0.7, decisión D-021 y DD-011).
+- 2026-12-03: Las fotos de Comunidad (`/rse`) son de reemplazo temático, no muestran los programas mismos; conviene pedir a CATSA fotos de los programas.
 - 2026-11-19: Las pruebas de teclado fueron con teclado simulado en Chrome headless, no con un lector de pantalla real (NVDA o VoiceOver). Queda sin verificar con uno.
 - 2026-11-19: Detalle menor sin corregir: cada editor de texto (Tiptap) suma 8 paradas de Tab por su barra de formato. Se podría dejar un solo punto de parada por barra, recorrido con flechas.
 - 2026-11-19: Falsos positivos de las herramientas automáticas, no son defectos:
