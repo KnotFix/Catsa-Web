@@ -2,6 +2,7 @@ import type { Metadata, Route } from "next";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { CanaLateral } from "@/components/sitio/cana-lateral";
 import { Cierre } from "@/components/sitio/cierre";
 import { Titular } from "@/components/sitio/titular";
 import { ConEspacio } from "@/features/contenido/components/con-espacio";
@@ -10,7 +11,8 @@ import {
   espacioInicioGuanacastequidad,
   espacioInicioHero,
 } from "@/features/contenido/espacios";
-import { CargandoNoticias, ListaNoticias } from "@/features/noticias/components/lista-noticias";
+import { CargandoNoticias } from "@/features/noticias/components/lista-noticias";
+import { NoticiasInicio } from "@/features/noticias/components/noticias-inicio";
 import { CargandoPuestosInicio, PuestosInicio } from "@/features/puestos/components/puestos-inicio";
 import { PanelesAreas } from "@/features/sitio/components/paneles-areas";
 import { Portada } from "@/features/sitio/components/portada";
@@ -134,6 +136,11 @@ export default function InicioPage() {
       </section>
 
       <section className="showcase">
+        <CanaLateral lado="izq" />
+        <CanaLateral lado="der" />
+        {/* Las mismas matas, tenues, detrás de la fila de productos. */}
+        <CanaLateral lado="der" className="cana-fondo cana-fondo-1" />
+        <CanaLateral lado="izq" className="cana-fondo cana-fondo-2" />
         <div className="wrap sc-head" data-reveal>
           <div>
             <p className="lead-lab">Lo que cultivamos en Guanacaste</p>
@@ -159,27 +166,36 @@ export default function InicioPage() {
               };
           return (
             <section className="split-sec">
-              <div data-reveal="foto" className="overflow-hidden rounded-[14px]">
+              <div data-reveal="foto" className="gq-foto">
                 <Image
                   src={imagen.src}
                   alt={imagen.alt}
                   width={imagen.ancho}
                   height={imagen.alto}
-                  sizes="(max-width: 900px) 100vw, 560px"
+                  sizes="(max-width: 900px) 100vw, 640px"
                 />
               </div>
               <div data-reveal>
                 <p className="lead-lab">{antetitulo}</p>
-                <Titular className="h2 mb-4 max-w-[20ch]" texto={titulo} />
-                <p className="mb-5 max-w-[60ch] text-[17px] leading-relaxed text-catsa-body">{texto}</p>
-                <Suspense fallback={<CargandoPuestosInicio />}>
-                  <PuestosInicio />
-                </Suspense>
+                <Titular className="h2 mb-5 max-w-[18ch]" texto={titulo} />
+                <p className="gq-texto">{texto}</p>
+                <Link href="/sobre-nosotros" className="area-toque text-[15px] font-bold text-catsa-green">
+                  Conozca nuestra historia →
+                </Link>
               </div>
             </section>
           );
         }}
       </ConEspacio>
+
+      {/* Empleo aparte de la historia: cada bloque dice una sola cosa. */}
+      <section className="empleo">
+        <div className="empleo-bloque" data-reveal>
+          <Suspense fallback={<CargandoPuestosInicio />}>
+            <PuestosInicio />
+          </Suspense>
+        </div>
+      </section>
 
       <section className="rse-inicio">
         <div className="wrap">
@@ -217,22 +233,10 @@ export default function InicioPage() {
         </div>
       </section>
 
-      <section className="noticias-inicio">
-        <div className="wrap">
-          <div data-reveal className="mb-9 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="lead-lab">Sala de prensa</p>
-              <Titular className="h2 mb-0" texto="Lo último de CATSA" />
-            </div>
-            <Link href="/noticias" className="area-toque text-[15px] font-bold text-catsa-green">
-              Ver todas las noticias →
-            </Link>
-          </div>
-          <Suspense fallback={<CargandoNoticias />}>
-            <ListaNoticias limite={3} destacar />
-          </Suspense>
-        </div>
-      </section>
+      {/* Sin noticias publicadas, la sección no aparece. */}
+      <Suspense fallback={<CargandoNoticiasInicio />}>
+        <NoticiasInicio />
+      </Suspense>
 
       <ConEspacio espacio={espacioInicioCierre}>
         {(datos) => (
@@ -244,5 +248,15 @@ export default function InicioPage() {
         )}
       </ConEspacio>
     </div>
+  );
+}
+
+function CargandoNoticiasInicio() {
+  return (
+    <section className="noticias-inicio">
+      <div className="wrap">
+        <CargandoNoticias />
+      </div>
+    </section>
   );
 }

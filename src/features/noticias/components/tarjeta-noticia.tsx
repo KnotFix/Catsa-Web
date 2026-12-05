@@ -12,6 +12,7 @@ import type { NoticiaResumen } from "../types";
  * - "columna": foto arriba y texto abajo (listado y grillas).
  * - "destacada": la primera de la portada, más grande.
  * - "fila": foto a la izquierda y texto a la derecha (las que acompañan a la destacada).
+ * - "ancha": la portada cuando hay una sola noticia; foto y texto lado a lado.
  * Sin portada en el panel, lleva una foto de CATSA (respaldo.ts).
  */
 export function TarjetaNoticia({
@@ -19,16 +20,20 @@ export function TarjetaNoticia({
   forma = "columna",
 }: {
   noticia: NoticiaResumen;
-  forma?: "columna" | "destacada" | "fila";
+  forma?: "columna" | "destacada" | "fila" | "ancha";
 }) {
   const fila = forma === "fila";
-  const destacada = forma === "destacada";
+  const ancha = forma === "ancha";
+  // La ancha se escribe como la destacada; solo cambia cómo se reparten foto y texto.
+  const destacada = forma === "destacada" || ancha;
   const respaldo = fotoDeRespaldo(noticia.slug);
-  const tamanos = destacada
-    ? "(min-width: 900px) 58vw, 100vw"
-    : fila
-      ? "(min-width: 900px) 18vw, 40vw"
-      : "(min-width: 900px) 33vw, 100vw";
+  const tamanos = ancha
+    ? "(min-width: 900px) 640px, 100vw"
+    : destacada
+      ? "(min-width: 900px) 58vw, 100vw"
+      : fila
+        ? "(min-width: 900px) 18vw, 40vw"
+        : "(min-width: 900px) 33vw, 100vw";
 
   return (
     <article
@@ -36,11 +41,15 @@ export function TarjetaNoticia({
         "group h-full overflow-hidden rounded-2xl border bg-card transition-[box-shadow,border-color] duration-300 ease-catsa hover:border-catsa-green/30 hover:shadow-lg",
       )}
     >
-      <Link href={`/noticias/${noticia.slug}`} className={cn("flex h-full", fila ? "flex-row" : "flex-col")}>
+      <Link
+        href={`/noticias/${noticia.slug}`}
+        className={cn("flex h-full", fila ? "flex-row" : ancha ? "flex-col tablet:flex-row" : "flex-col")}
+      >
         <div
           className={cn(
             "relative shrink-0 overflow-hidden bg-catsa-cream-2",
-            destacada && "aspect-[16/9]",
+            forma === "destacada" && "aspect-[16/9]",
+            ancha && "aspect-[16/10] tablet:aspect-auto tablet:min-h-[360px] tablet:w-[56%]",
             fila && "min-h-full w-[38%]",
             forma === "columna" && "aspect-[16/10]",
           )}
@@ -63,7 +72,13 @@ export function TarjetaNoticia({
             />
           )}
         </div>
-        <div className={cn("flex flex-1 flex-col", destacada ? "p-6 tablet:p-8" : "p-5")}>
+        <div
+          className={cn(
+            "flex flex-1 flex-col",
+            destacada ? "p-6 tablet:p-8" : "p-5",
+            ancha && "tablet:justify-center tablet:p-10",
+          )}
+        >
           <div className="flex flex-wrap items-center gap-3">
             {noticia.categoria && (
               <Etiqueta color={noticia.categoria.color}>{noticia.categoria.nombre}</Etiqueta>
@@ -94,7 +109,7 @@ export function TarjetaNoticia({
               {noticia.resumen}
             </p>
           )}
-          <span className="mt-auto pt-4 text-sm font-bold text-catsa-green">
+          <span className={cn("pt-4 text-sm font-bold text-catsa-green", ancha ? "tablet:mt-2" : "mt-auto")}>
             Leer noticia{" "}
             <span
               aria-hidden

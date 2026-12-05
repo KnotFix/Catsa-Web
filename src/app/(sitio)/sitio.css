@@ -2201,3 +2201,72 @@
   position: absolute;
   inset: -12px -4px;
 }
+
+/* Lista sin nada que mostrar (<SinContenido>): título a la izquierda, qué hacer
+   y adónde ir a la derecha, entre una línea gruesa y una fina. */
+.sin-contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 16px 48px;
+  padding: 32px 0 36px;
+  border-top: 2px solid var(--catsa-ink);
+  border-bottom: 1px solid var(--catsa-line);
+}
+.sc-titulo {
+  margin: 0;
+  font-family: var(--font-poppins);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--catsa-ink);
+  text-wrap: balance;
+}
+.sc-texto {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--catsa-body);
+}
+.sc-texto a {
+  font-weight: 600;
+  color: var(--catsa-green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sc-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-enlaces a {
+  display: inline-block;
+  padding: 6px 0;
+  font-family: var(--font-poppins);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--catsa-green);
+  text-decoration: none;
+}
+.sc-enlaces a span {
+  display: inline-block;
+  transition: translate 0.3s var(--catsa-ease);
+}
+.sc-enlaces a:hover span {
+  translate: 4px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-enlaces a span {
+    transition: none;
+  }
+}
+@media (max-width: 900px) {
+  .sin-contenido {
+    grid-template-columns: 1fr;
+    padding: 24px 0 28px;
+  }
+}

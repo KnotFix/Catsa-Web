@@ -4,7 +4,7 @@ import { ApiError } from "@/lib/api/errores";
 import { etiquetas } from "@/lib/api/etiquetas";
 import { apiFetch } from "@/lib/api/http";
 import { conRespaldo } from "@/lib/api/respaldo";
-import { paginaVacia, type Pagina } from "@/lib/api/tipos";
+import { paginaFallida, type Pagina } from "@/lib/api/tipos";
 import type { Categoria, Noticia, NoticiaResumen } from "./types";
 
 // Lecturas públicas: en caché hasta que Django avise que algo cambió
@@ -20,7 +20,7 @@ export async function listarNoticias({
   const consulta = new URLSearchParams({ page: String(pagina), ...(categoria && { categoria }) });
   return conRespaldo(
     () => apiFetch<Pagina<NoticiaResumen>>(`/api/noticias/?${consulta}`),
-    paginaVacia<NoticiaResumen>(),
+    paginaFallida<NoticiaResumen>(),
   );
 }
 

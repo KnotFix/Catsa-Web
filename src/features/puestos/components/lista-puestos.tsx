@@ -1,8 +1,9 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { EstadoVacio } from "@/components/shared/estado-vacio";
+import { SinContenido } from "@/components/sitio/sin-contenido";
 import { Skeleton } from "@/components/ui/skeleton";
 import { listarPuestos } from "../api";
+import { CORREO_EMPLEO, enlaceCorreoEmpleo } from "../contacto";
 import type { FiltrosElegidos } from "../types";
 import { DetallePuestoPanel } from "./detalle-puesto-panel";
 import { ListaSeleccionable } from "./lista-seleccionable";
@@ -17,19 +18,10 @@ import { TarjetaPuestoLista } from "./tarjeta-puesto";
 export async function ListaPuestos({ filtros = {}, puesto }: { filtros?: FiltrosElegidos; puesto?: string }) {
   // Cada tarjeta cuenta los días que faltan para el cierre: desde hoy, no desde el build.
   await connection();
-  const { results } = await listarPuestos(filtros);
+  const { results, fallo } = await listarPuestos(filtros);
   const filtrado = Boolean(filtros.area || filtros.ubicacion);
 
-  if (results.length === 0) {
-    return filtrado ? (
-      <EstadoVacio titulo="No hay puestos con esos filtros" descripcion="Pruebe con otra área o ubicación." />
-    ) : (
-      <EstadoVacio
-        titulo="No hay puestos abiertos en este momento"
-        descripcion="Vuelva pronto: aquí publicamos cada vacante de CATSA."
-      />
-    );
-  }
+  if (results.length === 0) return <SinPuestos fallo={fallo} filtrado={filtrado} />;
 
   const n = results.length;
   const elegido = results.some((p) => p.slug === puesto) ? puesto : results[0]?.slug;
@@ -63,6 +55,49 @@ export async function ListaPuestos({ filtros = {}, puesto }: { filtros?: Filtros
         )}
       </div>
     </>
+  );
+}
+
+function SinPuestos({ fallo, filtrado }: { fallo?: true; filtrado: boolean }) {
+  const correo = (
+    <a href={enlaceCorreoEmpleo} className="whitespace-nowrap">
+      {CORREO_EMPLEO}
+    </a>
+  );
+  if (fallo) {
+    // No se sabe si hay puestos: no se le dice al visitante que no los hay.
+    return (
+      <SinContenido
+        titulo="No pudimos cargar los puestos."
+        texto={
+          <>
+            Es un problema pasajero de nuestro lado. Intente de nuevo en unos minutos o envíe su currículum a{" "}
+            {correo}.
+          </>
+        }
+      />
+    );
+  }
+  if (filtrado) {
+    return (
+      <SinContenido
+        titulo="No hay puestos con esos filtros."
+        texto="Pruebe con otra área o ubicación."
+        enlaces={[{ texto: "Ver todos los puestos", href: "/puestos" }]}
+      />
+    );
+  }
+  return (
+    <SinContenido
+      titulo="Por ahora no hay puestos abiertos."
+      texto={
+        <>
+          Envíe su currículum en formato digital a {correo} y lo tendremos en cuenta para las próximas
+          vacantes.
+        </>
+      }
+      enlaces={[{ texto: "Enviar currículum", href: enlaceCorreoEmpleo }]}
+    />
   );
 }
 

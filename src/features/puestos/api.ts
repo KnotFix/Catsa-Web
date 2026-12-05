@@ -4,7 +4,7 @@ import { ApiError } from "@/lib/api/errores";
 import { etiquetas } from "@/lib/api/etiquetas";
 import { apiFetch } from "@/lib/api/http";
 import { conRespaldo } from "@/lib/api/respaldo";
-import { paginaVacia, type Pagina } from "@/lib/api/tipos";
+import { paginaFallida, type Pagina } from "@/lib/api/tipos";
 import type { FiltrosElegidos, FiltrosPuestos, Puesto, PuestoResumen } from "./types";
 
 // Un puesto sale solo del listado cuando vence su fecha de cierre, sin que
@@ -23,7 +23,7 @@ export async function listarPuestos({ area, ubicacion }: FiltrosElegidos = {}): 
   });
   return conRespaldo(
     () => apiFetch<Pagina<PuestoResumen>>(`/api/puestos/?${consulta}`),
-    paginaVacia<PuestoResumen>(),
+    paginaFallida<PuestoResumen>(),
   );
 }
 

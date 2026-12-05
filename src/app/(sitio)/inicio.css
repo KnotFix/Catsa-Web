@@ -651,407 +651,537 @@
       animation: none;
     }
   }
+  /* Guanacastequidad: la historia de la gente, sola. Foto grande y el texto al
+     centro de su altura. */
   .split-sec {
     max-width: 1160px;
     margin: 0 auto;
-    padding: 80px 28px;
+    padding: 96px 28px 64px;
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 56px;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 64px;
     align-items: center;
   }
-  .split-sec img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4/3;
-    object-fit: cover;
-    display: block;
+  .gq-foto {
+    overflow: hidden;
     border-radius: 14px;
   }
+  .gq-foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+  }
   .split-sec .h2 {
-    margin-bottom: 16px;
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.15;
   }
-  /* Puestos abiertos bajo el texto de la gente (<PuestosInicio>). */
-  .puestos-inicio {
-    max-width: 520px;
+  .gq-texto {
+    max-width: 52ch;
+    margin: 0 0 22px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--catsa-body);
   }
-  .puestos-inicio .pi-titulo {
+
+  /* Trabaje con nosotros, como una bolsa de empleo impresa: sin recuadro, el
+     título y la cifra de puestos en grande, y una fila por puesto entre líneas
+     finas que se llena de verde desde abajo al señalarla (<PuestosInicio>). */
+  .empleo {
+    padding: 32px 28px 104px;
+  }
+  .empleo-bloque {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+  .empleo-cabeza {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 24px 64px;
+    padding-bottom: 36px;
+  }
+  .empleo-titulo {
+    margin: 0;
+    max-width: 16ch;
+    font-family: var(--font-poppins);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--catsa-ink);
+    text-wrap: balance;
+  }
+  .empleo-cuenta {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--catsa-brown);
+    align-items: flex-end;
+    gap: 18px;
+    margin: 0;
   }
-  .puestos-inicio .pi-punto {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--catsa-sprout);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--catsa-sprout) 30%, transparent);
+  .empleo-cifra {
+    font-family: var(--font-poppins);
+    font-size: clamp(88px, 10vw, 140px);
+    font-weight: 600;
+    line-height: 0.78;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--catsa-green);
   }
-  .puestos-inicio ul {
-    margin: 0 0 16px;
+  .empleo-cuenta-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 24ch;
+    font-family: var(--font-poppins);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--catsa-green-d);
+  }
+  .empleo-cuenta-texto span {
+    font-family: var(--font-source-sans);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--catsa-body);
+  }
+  .empleo-vacio {
+    max-width: 38ch;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--catsa-body);
+  }
+  .empleo-lista {
+    margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--catsa-line);
+    border-top: 2px solid var(--catsa-ink);
   }
-  .puestos-inicio li a {
+  .empleo-fila {
+    position: relative;
+    isolation: isolate;
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2px 16px;
-    padding: 14px 4px;
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 220px) minmax(0, 180px) 40px;
+    align-items: center;
+    gap: 6px 24px;
+    padding: 26px 12px;
     border-bottom: 1px solid var(--catsa-line);
-    color: inherit;
-    text-decoration: none;
-    transition: background 0.2s;
-  }
-  .puestos-inicio li a:hover {
-    background: var(--catsa-sprout-bg);
-  }
-  .puestos-inicio .pi-nombre {
-    font-family: var(--font-poppins);
-    font-size: 17px;
-    font-weight: 600;
     color: var(--catsa-ink);
+    text-decoration: none;
+    transition: color 0.35s var(--catsa-ease);
   }
-  .puestos-inicio .pi-meta {
-    grid-column: 1;
+  /* El verde sube desde la línea de abajo. */
+  .empleo-fila::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--catsa-green-d);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.45s var(--catsa-ease);
+  }
+  .empleo-fila:hover,
+  .empleo-fila:focus-visible {
+    color: var(--catsa-cream);
+  }
+  .empleo-fila:hover::before,
+  .empleo-fila:focus-visible::before {
+    transform: scaleY(1);
+  }
+  .ef-num {
+    font-family: var(--font-poppins);
     font-size: 14px;
-    color: var(--catsa-muted);
+    font-weight: 600;
+    color: var(--catsa-brown);
+    transition: color 0.35s var(--catsa-ease);
   }
-  .puestos-inicio .pi-ir {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: center;
+  .ef-nombre {
+    font-family: var(--font-poppins);
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .ef-dato {
+    font-size: 15px;
+    color: var(--catsa-muted);
+    transition: color 0.35s var(--catsa-ease);
+  }
+  .empleo-fila:is(:hover, :focus-visible) :is(.ef-num, .ef-dato) {
+    color: color-mix(in srgb, var(--catsa-cream) 80%, transparent);
+  }
+  .ef-ir {
+    justify-self: end;
+    font-size: 22px;
     font-weight: 700;
     color: var(--catsa-green);
-    transition: transform 0.25s var(--catsa-ease);
+    transition:
+      color 0.35s var(--catsa-ease),
+      translate 0.35s var(--catsa-ease);
   }
-  .puestos-inicio li a:hover .pi-ir {
-    transform: translateX(4px);
+  .empleo-fila:is(:hover, :focus-visible) .ef-ir {
+    color: var(--catsa-sprout);
+    translate: 6px 0;
+  }
+  /* Última fila: a todos los puestos, en verde y sin número. */
+  .empleo-todos {
+    grid-template-columns: 56px minmax(0, 1fr) 40px;
+  }
+  /* Sin números (ninguno o un solo puesto), las filas no dejan la columna. */
+  .empleo-lista:not([data-numerada]) .empleo-fila {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 220px) minmax(0, 180px) 40px;
+  }
+  .empleo-lista:not([data-numerada]) .empleo-todos {
+    grid-template-columns: minmax(0, 1fr) 40px;
+  }
+  .empleo-todos .ef-nombre {
+    grid-column: -3;
+    font-size: clamp(17px, 1.6vw, 20px);
+    color: var(--catsa-green);
+    transition: color 0.35s var(--catsa-ease);
+  }
+  .empleo-todos:is(:hover, :focus-visible) .ef-nombre {
+    color: inherit;
   }
   @media (prefers-reduced-motion: reduce) {
-    .puestos-inicio .pi-ir {
+    .empleo-fila::before,
+    .ef-ir {
       transition: none;
     }
   }
   @media (max-width: 900px) {
     .split-sec {
       grid-template-columns: 1fr;
-      gap: 30px;
+      gap: 28px;
+      padding: 64px 28px 40px;
+    }
+    .empleo {
+      padding: 16px 20px 72px;
+    }
+    .empleo-cabeza {
+      grid-template-columns: 1fr;
+      padding-bottom: 28px;
+    }
+    /* En el celular: número y nombre arriba, área y lugar debajo. */
+    .empleo-fila {
+      grid-template-columns: 26px minmax(0, 1fr) 24px;
+      align-items: baseline;
+      gap: 2px 12px;
+      padding: 20px 4px;
+    }
+    .empleo-todos {
+      grid-template-columns: 26px minmax(0, 1fr) 24px;
+    }
+    .ef-num {
+      grid-row: 1;
+      font-size: 13px;
+    }
+    .ef-ir {
+      grid-column: 3;
+      grid-row: 1;
+    }
+    .ef-dato {
+      grid-column: 2;
+      font-size: 14px;
+    }
+    .empleo-lista:not([data-numerada]) :is(.empleo-fila, .empleo-todos) {
+      grid-template-columns: minmax(0, 1fr) 24px;
+    }
+    .empleo-lista:not([data-numerada]) .ef-dato {
+      grid-column: 1;
+    }
+    .empleo-lista:not([data-numerada]) .ef-ir {
+      grid-column: 2;
     }
   }
-  /* Fondo claro con dos luces difusas (lima y crema) que se mueven muy despacio:
-     da profundidad sin competir con las fotos. */
+  /* Productos: los tres principales en una fila que se curva como un panorama
+     (idea del "Flex Carousel" de React Bits). En escritorio llegan doblados y se
+     enderezan con el scroll, y la foto señalada se ensancha; en el celular se
+     deslizan y se doblan al acercarse a los bordes. A los costados, matas de caña
+     dibujadas (<CanaLateral>). */
   .showcase {
     position: relative;
     isolation: isolate;
-    overflow: hidden;
-    background: var(--catsa-paper);
-    padding: 96px 0 104px;
+    overflow: clip;
+    background: var(--catsa-cream);
+    border-top: 1px solid var(--catsa-line);
+    padding: 96px 0 112px;
   }
-  .showcase::before,
-  .showcase::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    border-radius: 50%;
-    filter: blur(70px);
-    pointer-events: none;
-  }
-  .showcase::before {
-    top: -120px;
-    right: -80px;
-    width: 560px;
-    height: 420px;
-    background: color-mix(in srgb, var(--catsa-sprout) 34%, transparent);
-    animation: sc-luz 18s var(--catsa-ease) infinite alternate;
-  }
-  .showcase::after {
-    bottom: -160px;
-    left: -120px;
-    width: 620px;
-    height: 460px;
-    background: color-mix(in srgb, var(--catsa-cream-2) 70%, var(--catsa-brown-bg));
-    animation: sc-luz 22s var(--catsa-ease) infinite alternate-reverse;
-  }
-  /* Tallo que une las tres tarjetas. Solo en escritorio: en el carrusel no calza. */
-  .pi3-marco {
-    position: relative;
-  }
-  .pi3-linea {
-    display: block;
-    width: calc(100% - 56px);
-    max-width: 1104px;
-    height: 56px;
-    margin: -12px auto 0;
-    overflow: visible;
-    fill: none;
-  }
-  /* Sin vector-effect: con él, Chrome mide el trazo en pantalla y pathLength deja
-     de valer 1, así que la línea no se dibujaba completa. */
-  .pi3-linea path {
-    stroke-linecap: round;
-  }
-  .pi3-trazo {
-    stroke: color-mix(in srgb, var(--catsa-green) 45%, transparent);
-    stroke-width: 1.5;
-  }
-  .pi3-brillo {
-    stroke: var(--catsa-sprout);
-    stroke-width: 3;
-    stroke-dasharray: 0.07 0.93;
-    stroke-dashoffset: 0.07;
-    opacity: 0;
-  }
-  /* Nudo donde el tallo toca cada tarjeta. */
-  .pi3-item {
-    position: relative;
-  }
-  .pi3-item::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    top: -8px;
-    left: 50%;
-    width: 12px;
-    height: 12px;
-    margin-left: -6px;
-    border-radius: 50%;
-    background: var(--catsa-paper);
-    border: 2px solid var(--catsa-green);
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--catsa-sprout) 30%, transparent);
-  }
-  /* Mismo encabezado que Noticias: título a la izquierda, enlace a la derecha. */
   .sc-head {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 28px;
+    margin-bottom: 48px;
   }
   .sc-head .h2 {
     margin: 0;
     max-width: none;
     text-wrap: balance;
   }
-  /* Los tres productos principales. Entran una vez, en cascada, cuando la lista
-     llega a la pantalla (data-estado lo pone <ProductosInicio>). */
-  .pi3 {
-    --pi3-dur: 1s;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
+  .pflex {
+    display: flex;
+    gap: 24px;
     max-width: 1160px;
     margin: 0 auto;
     padding: 0 28px;
     list-style: none;
   }
-  .pi3-card {
+  .pflex-item {
+    flex: 1 1 0;
+    min-width: 0;
+    transition: flex-grow 0.7s var(--catsa-ease);
+  }
+  .pflex-item[data-lado="izq"] {
+    --giro: 34deg;
+    --eje: right center;
+  }
+  .pflex-item[data-lado="der"] {
+    --giro: -34deg;
+    --eje: left center;
+  }
+  .pflex-item[data-lado="centro"] {
+    --giro: 0deg;
+    --escala: 0.9;
+  }
+  /* La foto señalada se ensancha y las otras ceden. */
+  @media (hover: hover) and (min-width: 901px) {
+    .pflex:has(.pflex-item:hover) .pflex-item {
+      flex-grow: 0.8;
+    }
+    .pflex:has(.pflex-item:hover) .pflex-item:hover {
+      flex-grow: 1.5;
+    }
+  }
+  .pflex-card {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    height: 100%;
+    gap: 18px;
     color: inherit;
     text-decoration: none;
   }
-  .pi3-card:focus-visible {
-    outline: 3px solid var(--catsa-green);
+  .pflex-card:focus-visible {
     outline-offset: 6px;
-    border-radius: 18px;
+    border-radius: 6px;
   }
-  /* 4:3: las fotos vienen en 5:3; en vertical se recortaban y se agrandaban. */
-  .pi3-foto {
+  .pflex-foto {
     position: relative;
     display: block;
-    aspect-ratio: 4 / 3;
+    height: clamp(320px, 34vw, 460px);
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: 6px;
     background: var(--catsa-cream-2);
-    box-shadow: 0 26px 50px -30px color-mix(in srgb, var(--catsa-brown) 55%, transparent);
+    transform-origin: var(--eje, center);
+    box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--catsa-green-d) 60%, transparent);
   }
-  .pi3-foto img {
+  .pflex-foto img {
     object-fit: cover;
-    /* scale va aparte de transform: el hover no pelea con la entrada. */
-    transition: scale 0.8s var(--catsa-ease);
+    transition: scale 0.9s var(--catsa-ease);
   }
-  .pi3-card:hover .pi3-foto img {
+  .pflex-card:hover .pflex-foto img {
     scale: 1.05;
   }
-  .pi3-cat {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--catsa-paper) 92%, transparent);
+  .pflex-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pflex-meta {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--catsa-green-d);
-  }
-  .pi3-texto {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .pi3-n {
-    font-family: var(--font-poppins);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
     color: var(--catsa-brown);
   }
-  .pi3-texto h3 {
+  .pflex-meta span {
+    color: var(--catsa-muted);
+  }
+  .pflex-nombre {
     font-family: var(--font-poppins);
-    font-size: clamp(21px, 2vw, 24px);
+    font-size: clamp(21px, 2vw, 25px);
     font-weight: 600;
     line-height: 1.15;
     color: var(--catsa-ink);
+    transition: color 0.3s var(--catsa-ease);
   }
-  .pi3-desc {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-    font-size: 15.5px;
-    line-height: 1.55;
+  .pflex-card:hover .pflex-nombre {
+    color: var(--catsa-green-d);
+  }
+  .pflex-dato {
+    font-size: 15px;
     color: var(--catsa-body);
   }
-  .pi3-ir {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    margin-top: auto;
-    font-size: 15px;
-    font-weight: 700;
+  .pflex-dato b {
+    font-family: var(--font-poppins);
+    font-weight: 600;
     color: var(--catsa-green);
   }
-  .pi3-ir span {
-    transition: translate 0.25s var(--catsa-ease);
-  }
-  .pi3-card:hover .pi3-ir span,
-  .pi3-card:focus-visible .pi3-ir span {
-    translate: 4px 0;
-  }
-
-  /* Entrada. Solo con JavaScript y sin movimiento reducido: así nada queda
-     escondido si el script no corre. */
-  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    .pi3-foto {
-      transition: clip-path var(--pi3-dur) var(--catsa-ease);
+  /* Curva ligada al scroll. Sin soporte de animation-timeline, quedan planas. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 901px) {
+      .pflex-foto {
+        animation: pflex-enderezar linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 50%;
+      }
     }
-    .pi3-foto img {
-      transition:
-        transform calc(var(--pi3-dur) * 1.3) var(--catsa-ease),
-        scale 0.8s var(--catsa-ease);
-    }
-    .pi3-cat,
-    .pi3-texto > * {
-      transition:
-        opacity 0.7s var(--catsa-ease),
-        transform 0.7s var(--catsa-ease);
-    }
-
-    /* Antes de llegar: foto tapada desde abajo y un poco grande, texto más abajo. */
-    .pi3-marco[data-estado="espera"] .pi3-foto {
-      clip-path: inset(100% 0 0 0 round 16px);
-    }
-    .pi3-marco[data-estado="espera"] .pi3-foto img {
-      transform: scale(1.2) translateY(8%);
-    }
-    .pi3-marco[data-estado="espera"] :is(.pi3-cat, .pi3-texto > *) {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    /* Al llegar: una tarjeta tras otra, foto primero y luego el texto. */
-    .pi3-marco[data-estado="visto"] .pi3-foto {
-      clip-path: inset(0 0 0 0 round 16px);
-      transition-delay: calc(var(--i) * 0.12s);
-    }
-    .pi3-marco[data-estado="visto"] .pi3-foto img {
-      transition-delay: calc(var(--i) * 0.12s), 0s;
-    }
-    .pi3-marco[data-estado="visto"] .pi3-cat {
-      transition-delay: calc(var(--i) * 0.12s + 0.45s);
-    }
-    .pi3-marco[data-estado="visto"] .pi3-texto > :nth-child(1) {
-      transition-delay: calc(var(--i) * 0.12s + 0.3s);
-    }
-    .pi3-marco[data-estado="visto"] .pi3-texto > :nth-child(2) {
-      transition-delay: calc(var(--i) * 0.12s + 0.38s);
-    }
-    .pi3-marco[data-estado="visto"] .pi3-texto > :nth-child(3) {
-      transition-delay: calc(var(--i) * 0.12s + 0.46s);
-    }
-    .pi3-marco[data-estado="visto"] .pi3-texto > :nth-child(4) {
-      transition-delay: calc(var(--i) * 0.12s + 0.54s);
-    }
-  }
-  /* El tallo se dibuja de izquierda a derecha y cada nudo aparece cuando la
-     línea llega a su tarjeta; después un brillo lima lo recorre cada tanto. */
-  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    .pi3-trazo {
-      stroke-dasharray: 1;
-      transition: stroke-dashoffset 1.6s var(--catsa-ease);
-    }
-    .pi3-marco[data-estado="espera"] .pi3-trazo {
-      stroke-dashoffset: 1;
-    }
-    .pi3-marco[data-estado="visto"] .pi3-trazo {
-      stroke-dashoffset: 0;
-    }
-    .pi3-item::before {
-      transition:
-        scale 0.5s var(--catsa-ease),
-        opacity 0.5s var(--catsa-ease);
-    }
-    .pi3-marco[data-estado="espera"] .pi3-item::before {
-      scale: 0;
-      opacity: 0;
-    }
-    .pi3-marco[data-estado="visto"] .pi3-item::before {
-      transition-delay: calc(0.25s + var(--i) * 0.45s);
-    }
-    .pi3-marco[data-estado="visto"] .pi3-brillo {
-      animation: pi3-brillo 7s linear 1.8s infinite;
+    @media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
+      .pflex-foto {
+        animation: pflex-borde linear both;
+        animation-timeline: view(inline);
+      }
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .showcase::before,
-    .showcase::after {
-      animation: none;
-    }
-    .pi3-foto img,
-    .pi3-ir span {
+    .pflex-item,
+    .pflex-foto img {
       transition: none;
     }
-    .pi3-card:hover .pi3-foto img {
+    .pflex-card:hover .pflex-foto img {
       scale: none;
     }
   }
-  /* Tablet y móvil: una fila que se desliza con el dedo, con la siguiente
-     tarjeta asomando para que se note que hay más. */
+
+  /* Matas de caña a los costados, enteras: el tallo queda en el margen y las
+     hojas de adentro pasan por detrás de los productos. */
+  .cana {
+    position: absolute;
+    z-index: -1;
+    bottom: 0;
+    /* La corona queda a la altura de las fotos, no detrás del título. */
+    height: 76%;
+    aspect-ratio: 420 / 790;
+    pointer-events: none;
+    /* La mata sale del suelo: abajo se desvanece en el fondo. */
+    mask-image: linear-gradient(to top, transparent, black 22%);
+  }
+  .cana-izq {
+    left: 0;
+  }
+  .cana-der {
+    right: 0;
+  }
+  /* Detrás de los productos: más grandes y tenues, se asoman entre las fotos,
+     arriba de ellas y detrás de los nombres. */
+  .cana.cana-fondo {
+    z-index: -2;
+    height: 94%;
+    opacity: 0.13;
+  }
+  .cana.cana-fondo-1 {
+    right: auto;
+    left: 18%;
+  }
+  .cana.cana-fondo-2 {
+    left: auto;
+    right: 16%;
+  }
+  .cana svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .cana-der svg {
+    scale: -1 1;
+  }
+  .cana-tallo {
+    fill: none;
+    stroke-linecap: round;
+  }
+  .cana-nudo line {
+    stroke: var(--catsa-green-d);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    opacity: 0.7;
+  }
+  .cana-nudo .cana-brillo {
+    stroke: var(--catsa-sprout);
+    stroke-width: 1.4;
+    opacity: 0.6;
+  }
+  .cana-hoja {
+    transform-box: fill-box;
+  }
+  .cana-hoja[data-dir="der"] {
+    transform-origin: left center;
+  }
+  .cana-hoja[data-dir="izq"] {
+    transform-origin: right center;
+  }
+  .cana-hoja[data-tono="0"] path:first-child {
+    fill: color-mix(in srgb, var(--catsa-sprout) 85%, transparent);
+  }
+  .cana-hoja[data-tono="1"] path:first-child {
+    fill: color-mix(in srgb, var(--catsa-marca) 70%, transparent);
+  }
+  .cana-hoja[data-tono="2"] path:first-child {
+    fill: color-mix(in srgb, var(--catsa-green) 55%, transparent);
+  }
+  .cana-vena {
+    fill: none;
+    stroke: color-mix(in srgb, var(--catsa-sprout) 70%, white);
+    stroke-width: 1;
+    opacity: 0.45;
+  }
+  .cana-mata {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+  }
+  /* Crecen: primero el tallo de abajo arriba, después nudos y hojas; luego la
+     mata se mece. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .cana[data-reveal]:not(.on) {
+      transform: none;
+    }
+    .cana-tallo {
+      stroke-dasharray: 1;
+      transition: stroke-dashoffset 1.5s var(--catsa-ease);
+      transition-delay: calc(var(--n) * 0.2s);
+    }
+    .cana:not(.on) .cana-tallo {
+      stroke-dashoffset: 1;
+    }
+    .cana-nudo,
+    .cana-hoja {
+      transition:
+        opacity 0.6s var(--catsa-ease),
+        scale 0.8s var(--catsa-ease);
+    }
+    .cana-nudo {
+      transition-delay: calc(var(--n) * 0.2s + 0.3s + var(--k) * 0.1s);
+    }
+    .cana-hoja {
+      transition-delay: calc(var(--n) * 0.2s + 0.7s + var(--h) * 0.12s);
+    }
+    .cana:not(.on) :is(.cana-nudo, .cana-hoja) {
+      opacity: 0;
+      scale: 0.2;
+    }
+    .cana.on .cana-mata {
+      animation: cana-mecer 6s ease-in-out infinite alternate;
+      animation-delay: calc(2s + var(--n) * -1.7s);
+    }
+  }
+
+  @media (max-width: 1240px) {
+    .cana {
+      height: 66%;
+      opacity: 0.6;
+    }
+  }
+  /* Tablet y móvil: fila que se desliza con el dedo; las fotos se doblan al
+     acercarse a los bordes. Las matas quedan bajitas, detrás del título. */
   @media (max-width: 900px) {
     .showcase {
       padding: 64px 0 72px;
     }
     .sc-head {
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
-    .pi3 {
-      grid-template-columns: none;
-      grid-auto-flow: column;
-      grid-auto-columns: min(78%, 340px);
+    .pflex {
       gap: 16px;
       max-width: none;
       padding: 0 28px 8px;
@@ -1061,23 +1191,26 @@
       scroll-padding-inline: 28px;
       scrollbar-width: none;
     }
-    .pi3::-webkit-scrollbar {
+    .pflex::-webkit-scrollbar {
       display: none;
     }
-    .pi3-linea,
-    .pi3-item::before {
-      display: none;
+    .pflex-item {
+      flex: 0 0 min(78%, 320px);
+      scroll-snap-align: center;
     }
-    .showcase::before {
-      width: 340px;
-      height: 280px;
+    .pflex-foto {
+      height: 360px;
+      transform-origin: center;
     }
-    .showcase::after {
-      width: 360px;
+    .cana {
+      top: 0;
+      bottom: auto;
       height: 300px;
+      opacity: 0.35;
     }
-    .pi3-item {
-      scroll-snap-align: start;
+    .cana-izq,
+    .cana.cana-fondo {
+      display: none;
     }
   }
 }
@@ -1087,21 +1220,33 @@
     transform: translate(-60px, 40px) scale(1.12);
   }
 }
-@keyframes pi3-brillo {
+@keyframes pflex-enderezar {
+  from {
+    transform: perspective(1200px) rotateY(var(--giro, 0deg)) scale(var(--escala, 1));
+  }
+  to {
+    transform: perspective(1200px) rotateY(0deg) scale(1);
+  }
+}
+/* En el carrusel del celular: doblada al entrar por la derecha, plana en el
+   centro y doblada al salir por la izquierda. */
+@keyframes pflex-borde {
   0% {
-    stroke-dashoffset: 0.07;
-    opacity: 0;
+    transform: perspective(800px) rotateY(-38deg) scale(0.88);
   }
-  8% {
-    opacity: 1;
+  50% {
+    transform: perspective(800px) rotateY(0deg) scale(1);
   }
-  45% {
-    opacity: 1;
-  }
-  55%,
   100% {
-    stroke-dashoffset: -1;
-    opacity: 0;
+    transform: perspective(800px) rotateY(38deg) scale(0.88);
+  }
+}
+@keyframes cana-mecer {
+  from {
+    rotate: -1.4deg;
+  }
+  to {
+    rotate: 1.8deg;
   }
 }
 

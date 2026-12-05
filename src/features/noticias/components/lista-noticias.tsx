@@ -1,6 +1,6 @@
 import type { Route } from "next";
-import { EstadoVacio } from "@/components/shared/estado-vacio";
 import { Paginacion } from "@/components/shared/paginacion";
+import { SinContenido } from "@/components/sitio/sin-contenido";
 import { Skeleton } from "@/components/ui/skeleton";
 import { listarNoticias } from "../api";
 import { TarjetaNoticia } from "./tarjeta-noticia";
@@ -21,29 +21,31 @@ export async function ListaNoticias({
   limite?: number;
   destacar?: boolean;
 }) {
-  const { count, results } = await listarNoticias({ pagina, categoria });
+  const { count, results, fallo } = await listarNoticias({ pagina, categoria });
   const noticias = limite ? results.slice(0, limite) : results;
 
   if (noticias.length === 0) {
-    return <EstadoVacio titulo="Aún no hay noticias publicadas" />;
+    // En la portada la sección entera se esconde (<NoticiasInicio>).
+    if (limite) return null;
+    return <SinNoticias fallo={fallo} categoria={categoria} />;
   }
 
   if (destacar) {
     const [primera, ...resto] = noticias;
+    // Una sola: foto a un lado y texto al otro, no una foto a todo el ancho.
+    if (resto.length === 0) return <TarjetaNoticia noticia={primera} forma="ancha" />;
     return (
       <div className="grid gap-6 tablet:grid-cols-12">
-        <div className={resto.length ? "tablet:col-span-7" : "tablet:col-span-12"}>
+        <div className="tablet:col-span-7">
           <TarjetaNoticia noticia={primera} forma="destacada" />
         </div>
-        {resto.length > 0 && (
-          <div className="flex flex-col gap-6 tablet:col-span-5">
-            {resto.map((noticia) => (
-              <div key={noticia.slug} className="flex-1">
-                <TarjetaNoticia noticia={noticia} forma="fila" />
-              </div>
-            ))}
-          </div>
-        )}
+        <div className="flex flex-col gap-6 tablet:col-span-5">
+          {resto.map((noticia) => (
+            <div key={noticia.slug} className="flex-1">
+              <TarjetaNoticia noticia={noticia} forma="fila" />
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
@@ -69,6 +71,37 @@ export async function ListaNoticias({
         />
       )}
     </>
+  );
+}
+
+function SinNoticias({ fallo, categoria }: { fallo?: true; categoria?: string }) {
+  if (fallo) {
+    return (
+      <SinContenido
+        titulo="No pudimos cargar las noticias."
+        texto="Es un problema pasajero de nuestro lado. Intente de nuevo en unos minutos."
+        enlaces={[{ texto: "Volver al inicio", href: "/" }]}
+      />
+    );
+  }
+  if (categoria) {
+    return (
+      <SinContenido
+        titulo="Todavía no hay noticias en esta categoría."
+        texto="Revise las demás noticias de CATSA."
+        enlaces={[{ texto: "Ver todas las noticias", href: "/noticias" }]}
+      />
+    );
+  }
+  return (
+    <SinContenido
+      titulo="Pronto publicaremos aquí las noticias de CATSA."
+      texto="Mientras tanto, conozca nuestro trabajo con las comunidades de Guanacaste y cómo producimos, del campo al despacho."
+      enlaces={[
+        { texto: "Comunidad", href: "/rse" },
+        { texto: "Cómo trabajamos", href: "/como-trabajamos" },
+      ]}
+    />
   );
 }
 
