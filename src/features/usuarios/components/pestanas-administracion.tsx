@@ -22,7 +22,7 @@ export function PestanasAdministracion({ activa }: { activa: (typeof PESTANAS)[n
           href={p.href}
           aria-current={activa === p.clave ? "page" : undefined}
           className={cn(
-            "shrink-0 rounded-md px-3 py-1.5 text-sm font-semibold",
+            "shrink-0 rounded-md px-3 py-3 text-sm font-semibold movil:py-1.5",
             activa === p.clave ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
           )}
         >

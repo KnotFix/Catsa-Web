@@ -34,6 +34,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/areas", destination: "/sobre-nosotros#areas", permanent: true },
       { source: "/certificaciones", destination: "/como-trabajamos#certificaciones", permanent: true },
+      // Las fichas técnicas dejaron de ser páginas: se abren en un panel del catálogo.
+      { source: "/productos/:slug", destination: "/productos?ficha=:slug", permanent: true },
     ];
   },
   async headers() {

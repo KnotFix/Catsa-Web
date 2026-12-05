@@ -65,7 +65,7 @@ async function Registro({ searchParams }: Pick<PageProps<"/admin/usuarios/acceso
               href={enlace({ evento: e, pagina: undefined })}
               aria-current={evento === e ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-1.5 text-sm font-semibold",
+                "rounded-md px-3 py-3 text-sm font-semibold movil:py-1.5",
                 evento === e ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
               )}
             >

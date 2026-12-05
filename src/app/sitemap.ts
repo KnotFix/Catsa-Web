@@ -1,16 +1,15 @@
 import type { MetadataRoute } from "next";
 import { listarNoticias } from "@/features/noticias/api";
 import { listarPuestos } from "@/features/puestos/api";
-import { PRODUCTOS } from "@/features/sitio/productos";
 import { env } from "@/lib/env";
 
-// Páginas de contenido fijo del sitio, con una ficha por producto (las de datos se suman abajo).
+// Páginas de contenido fijo del sitio (las de datos se suman abajo). Las fichas de
+// producto no tienen página propia: se abren en un panel dentro de /productos.
 const FIJAS = [
   "/",
   "/sobre-nosotros",
   "/como-trabajamos",
   "/productos",
-  ...PRODUCTOS.filter((p) => p.ficha).map((p) => `/productos/${p.slug}`),
   "/rse",
   "/contacto",
   "/noticias",

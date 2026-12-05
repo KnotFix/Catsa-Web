@@ -59,7 +59,7 @@ async function Biblioteca({ searchParams }: Pick<PageProps<"/admin/medios">, "se
               href={enlace({ tipo: t.valor, pagina: undefined })}
               aria-current={tipo === t.valor ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-1.5 text-sm font-semibold",
+                "rounded-md px-3 py-3 text-sm font-semibold movil:py-1.5",
                 tipo === t.valor ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
               )}
             >

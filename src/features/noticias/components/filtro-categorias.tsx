@@ -8,7 +8,7 @@ export async function FiltroCategorias({ activa }: { activa?: string }) {
   const categorias = await listarCategorias();
   if (categorias.length === 0) return null;
 
-  const base = "rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors";
+  const base = "rounded-full px-3.5 py-3 text-sm font-semibold transition-colors movil:py-1.5";
   return (
     <nav aria-label="Categorías" className="mb-8 flex flex-wrap gap-2">
       <Link

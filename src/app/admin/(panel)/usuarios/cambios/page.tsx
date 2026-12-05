@@ -80,7 +80,7 @@ async function Historial({ searchParams }: Pick<PageProps<"/admin/usuarios/cambi
               href={enlace({ modulo: m, pagina: undefined })}
               aria-current={modulo === m ? "page" : undefined}
               className={cn(
-                "shrink-0 rounded-md px-3 py-1.5 text-sm font-semibold",
+                "shrink-0 rounded-md px-3 py-3 text-sm font-semibold movil:py-1.5",
                 modulo === m ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
               )}
             >

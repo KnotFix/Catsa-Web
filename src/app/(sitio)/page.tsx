@@ -131,21 +131,16 @@ export default function InicioPage() {
       </section>
 
       <section className="showcase">
-        <div className="sc-head">
-          <p className="eyebrow">Lo que cultivamos en Guanacaste</p>
-          <h2>
-            Productos
-            <br />
-            seleccionados
-          </h2>
-        </div>
-        <ProductosInicio />
-        <div className="sc-end">
-          <p>Explore el catálogo completo con la ficha técnica de cada producto.</p>
-          <Link className="btn btn-primary" href="/productos">
+        <div className="wrap sc-head" data-reveal>
+          <div>
+            <p className="lead-lab">Lo que cultivamos en Guanacaste</p>
+            <Titular className="h2" texto="Azúcar, alcohol y miel de caña." />
+          </div>
+          <Link href="/productos" className="area-toque text-[15px] font-bold text-catsa-green">
             Ver todo el catálogo →
           </Link>
         </div>
+        <ProductosInicio />
       </section>
 
       <ConEspacio espacio={espacioInicioGuanacastequidad}>
@@ -229,7 +224,7 @@ export default function InicioPage() {
               <p className="lead-lab">Sala de prensa</p>
               <Titular className="h2 mb-0" texto="Lo último de CATSA" />
             </div>
-            <Link href="/noticias" className="text-[15px] font-bold text-catsa-green">
+            <Link href="/noticias" className="area-toque text-[15px] font-bold text-catsa-green">
               Ver todas las noticias →
             </Link>
           </div>

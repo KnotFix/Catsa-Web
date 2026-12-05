@@ -14,7 +14,7 @@ export async function PuestosInicio() {
 
   if (results.length === 0) {
     return (
-      <Link href="/puestos" className="text-[15px] font-bold text-catsa-green">
+      <Link href="/puestos" className="area-toque text-[15px] font-bold text-catsa-green">
         Conozca los beneficios de trabajar en CATSA →
       </Link>
     );
@@ -42,7 +42,7 @@ export async function PuestosInicio() {
           </li>
         ))}
       </ul>
-      <Link href="/puestos" className="text-[15px] font-bold text-catsa-green">
+      <Link href="/puestos" className="area-toque text-[15px] font-bold text-catsa-green">
         {n > MAXIMO ? "Ver todos los puestos y beneficios →" : "Ver puestos y beneficios →"}
       </Link>
     </div>

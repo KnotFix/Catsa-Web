@@ -40,7 +40,7 @@ export const sedes = [
   },
 ] as const;
 
-type Enlace = { titulo: string; href: Route; descripcion?: string; nuevo?: boolean };
+type Enlace = { titulo: string; href: Route; descripcion?: string };
 type Grupo = { titulo: string; enlaces: Enlace[] };
 
 /**
@@ -66,8 +66,8 @@ export const navegacionSitio: (Enlace | Grupo)[] = [
   },
   { titulo: "Productos", href: "/productos" },
   { titulo: "Comunidad", href: "/rse" },
-  { titulo: "Noticias", href: "/noticias", nuevo: true },
-  { titulo: "Trabaje con nosotros", href: "/puestos", nuevo: true },
+  { titulo: "Noticias", href: "/noticias" },
+  { titulo: "Trabaje con nosotros", href: "/puestos" },
   { titulo: "Contáctenos", href: "/contacto" },
 ];
 

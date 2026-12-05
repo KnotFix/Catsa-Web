@@ -37,6 +37,13 @@ export const estadosPuesto: Record<EstadoPuesto, string> = {
   cerrado: "Cerrado",
 };
 
+/** Títulos de las pestañas del panel. Escritos tal cual: "Borrador" + "s" no da el plural. */
+export const filtrosPuesto: Record<EstadoPuesto, string> = {
+  borrador: "Borradores",
+  abierto: "Abiertos",
+  cerrado: "Cerrados",
+};
+
 /** Mismas etiquetas que Puesto.Contrato en Catsa-Api. */
 export const tiposContrato: Record<TipoContrato, string> = {
   indefinido: "Tiempo indefinido",

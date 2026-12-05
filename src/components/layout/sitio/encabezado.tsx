@@ -274,7 +274,6 @@ function Barra({ ruta }: { ruta: string | null }) {
                   className={cn(
                     "navlink",
                     activo(entrada.href) && "active",
-                    entrada.nuevo && "nav-new",
                     entrada.href === "/contacto" && "nav-contacto",
                   )}
                 >

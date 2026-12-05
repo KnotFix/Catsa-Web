@@ -286,25 +286,14 @@
   background: var(--catsa-sprout-bg);
   color: var(--catsa-green);
 }
-/* punto "nuevo" */
-.nav-new::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--catsa-sprout);
-  position: absolute;
-  top: 1px;
-  right: -8px;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--catsa-sprout) 25%, transparent);
-}
 /* hamburguesa */
 .nav-toggle {
   display: none;
   background: none;
   border: none;
-  padding: 8px;
-  margin: -8px;
+  /* 44px de área táctil sin mover la barra. */
+  padding: 12px;
+  margin: -12px;
   cursor: pointer;
 }
 .nav-toggle span {
@@ -465,10 +454,6 @@
     background: transparent;
     padding: 0 0 4px 10px;
   }
-  /* En el menú desplegado el punto de "nuevo" quedaría fuera de la tarjeta. */
-  .navlinks .nav-new::before {
-    display: none;
-  }
 }
 
 /* ---------- Encabezado de página (todas las interiores) ----------
@@ -596,10 +581,16 @@
   flex-wrap: wrap;
 }
 .ph-crumb a {
+  position: relative;
   color: var(--catsa-brown);
   font-weight: 600;
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s;
+}
+.ph-crumb a::before {
+  content: "";
+  position: absolute;
+  inset: -14px -4px;
 }
 .ph-crumb a:hover {
   border-color: var(--catsa-brown);
@@ -2198,4 +2189,15 @@
   .foco:hover {
     transform: none;
   }
+}
+
+/* Área táctil de 44px para enlaces sueltos de texto (correos, "Ver todas…"):
+   el pseudo-elemento agranda la zona que recibe el toque sin mover el diseño. */
+.area-toque {
+  position: relative;
+}
+.area-toque::before {
+  content: "";
+  position: absolute;
+  inset: -12px -4px;
 }

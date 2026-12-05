@@ -56,7 +56,7 @@ export function BeneficiosResumen() {
           </h2>
           <Link
             href="/puestos#beneficios"
-            className="group inline-flex items-center gap-1.5 text-sm font-bold text-catsa-green"
+            className="group area-toque inline-flex items-center gap-1.5 text-sm font-bold text-catsa-green"
           >
             Conozca los beneficios
             <ArrowRight

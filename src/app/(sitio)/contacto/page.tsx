@@ -82,7 +82,8 @@ export default async function ContactoPage() {
                     className={i === 0 ? "btn btn-primary" : "btn btn-line"}
                     href={telefono(s.telefono)}
                   >
-                    {i === 0 ? "Llamar a la planta" : "Llamar a las oficinas"} · {s.telefono}
+                    {i === 0 ? "Llamar a la planta" : "Llamar a las oficinas"} ·{" "}
+                    <span className="whitespace-nowrap">{s.telefono}</span>
                   </a>
                 ))}
               </div>
@@ -105,7 +106,7 @@ export default async function ContactoPage() {
             {correos.map((c) => (
               <div key={c.correo} className="info-item">
                 <div className="lbl">{c.tema}</div>
-                <a className="val break-all" href={`mailto:${c.correo}`}>
+                <a className="val area-toque break-all" href={`mailto:${c.correo}`}>
                   {c.correo}
                 </a>
               </div>
@@ -113,7 +114,7 @@ export default async function ContactoPage() {
             {otroCorreo && (
               <div className="info-item">
                 <div className="lbl">Correo</div>
-                <a className="val break-all" href={`mailto:${otroCorreo}`}>
+                <a className="val area-toque break-all" href={`mailto:${otroCorreo}`}>
                   {otroCorreo}
                 </a>
               </div>

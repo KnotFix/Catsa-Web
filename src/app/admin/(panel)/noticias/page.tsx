@@ -12,7 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { listarNoticiasPanel } from "@/features/noticias/server/panel";
-import { estadosNoticia, type EstadoNoticia } from "@/features/noticias/types";
+import { estadosNoticia, filtrosNoticia, type EstadoNoticia } from "@/features/noticias/types";
 import { formatearFecha } from "@/lib/formato";
 import { cn } from "@/lib/utils";
 
@@ -77,11 +77,11 @@ async function Listado({ searchParams }: Pick<PageProps<"/admin/noticias">, "sea
               href={enlace({ estado: e, pagina: undefined })}
               aria-current={estado === e ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-1.5 text-sm font-semibold",
+                "rounded-md px-3 py-3 text-sm font-semibold movil:py-1.5",
                 estado === e ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
               )}
             >
-              {e ? `${estadosNoticia[e]}s` : "Todas"}
+              {e ? filtrosNoticia[e] : "Todas"}
             </Link>
           ))}
         </nav>

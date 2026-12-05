@@ -213,4 +213,414 @@
       transition: none;
     }
   }
+
+  /* Las tarjetas llevan el ancla de su producto (/productos#miel): que no queden
+     debajo de la barra fija ni del índice de categorías. */
+  .cat-grid > li {
+    scroll-margin-top: 170px;
+  }
+
+  /* —— Ficha técnica en el panel lateral (<PanelFichas>) ——
+     El panel se dibuja fuera de la página (portal), así que lleva él mismo la
+     clase .pg-productos. Es un contenedor: la tabla se apila según el ancho del
+     panel, no el de la pantalla. */
+  &.ficha-panel {
+    container: ficha / inline-size;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .fp-cabeza {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 20px 32px 24px;
+    background: var(--catsa-paper);
+    border-bottom: 1px solid var(--catsa-line);
+  }
+  .fp-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+  .fp-categoria {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--catsa-brown);
+  }
+  .fp-cerrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    border-radius: 999px;
+    color: var(--catsa-ink);
+    cursor: pointer;
+    transition: background 0.2s var(--catsa-ease);
+  }
+  .fp-cerrar:hover {
+    background: var(--catsa-cream-2);
+  }
+  .fp-cerrar:focus-visible {
+    outline: 3px solid var(--catsa-green);
+    outline-offset: 2px;
+  }
+  .fp-cerrar svg {
+    width: 20px;
+    height: 20px;
+  }
+  .fp-titulo {
+    font-family: var(--font-poppins);
+    font-size: clamp(24px, 4cqi, 30px);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--catsa-ink);
+  }
+  .fp-desc {
+    margin-top: 10px;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--catsa-body);
+  }
+  .fp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 14px;
+  }
+  .fp-codigo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: var(--catsa-sprout-bg);
+    font-family: var(--font-poppins);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--catsa-green);
+  }
+  .fp-codigo span {
+    font-family: var(--font-source-sans);
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.8;
+  }
+  .fp-aka {
+    font-size: 13.5px;
+    color: var(--catsa-muted);
+  }
+  .fp-aka b {
+    font-weight: 600;
+    color: var(--catsa-ink);
+  }
+  .fp-cuerpo {
+    padding: 28px 32px 40px;
+  }
+  /* Datos clave: verde oscuro para que el lima y el crema lleguen a AA. */
+  .fp-destacados {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--catsa-green-d);
+    color: var(--catsa-cream);
+  }
+  .fp-dato {
+    padding: 18px 20px;
+    border-top: 1px solid color-mix(in srgb, var(--catsa-cream) 14%, transparent);
+  }
+  .fp-dato:nth-child(even) {
+    border-left: 1px solid color-mix(in srgb, var(--catsa-cream) 14%, transparent);
+  }
+  .fp-dato:nth-child(-n + 2) {
+    border-top: none;
+  }
+  .fp-valor {
+    font-family: var(--font-poppins);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .fp-valor small {
+    margin-left: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--catsa-sprout);
+  }
+  .fp-pie {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: color-mix(in srgb, var(--catsa-cream) 80%, transparent);
+  }
+  .fp-sec {
+    margin-top: 36px;
+  }
+  .fp-sec h3 {
+    margin-bottom: 14px;
+    font-family: var(--font-poppins);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--catsa-ink);
+  }
+  .fp-org {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+  }
+  .fp-org > div {
+    padding: 14px 16px;
+    border: 1px solid var(--catsa-line);
+    border-radius: 12px;
+  }
+  .fp-org dt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--catsa-brown);
+  }
+  .fp-org dt svg {
+    width: 18px;
+    height: 18px;
+    color: var(--catsa-green);
+  }
+  .fp-org dd {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--catsa-ink);
+  }
+  .fp-tabla + .fp-tabla {
+    margin-top: 28px;
+  }
+  .fp-tabla h4 {
+    font-family: var(--font-poppins);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--catsa-green);
+  }
+  .fp-frec {
+    margin: 2px 0 10px;
+    font-size: 13px;
+    color: var(--catsa-muted);
+  }
+  .fp-tabla h4 + .spec-wrap {
+    margin-top: 10px;
+  }
+  .fp-notas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .fp-notas > div {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--catsa-cream-2);
+  }
+  .fp-notas dt {
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--catsa-brown);
+  }
+  .fp-notas dd {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--catsa-ink);
+  }
+  .fp-lista {
+    display: grid;
+    gap: 10px;
+  }
+  .fp-lista li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--catsa-ink);
+  }
+  .fp-lista li::before {
+    content: "";
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--catsa-sprout);
+  }
+  .fp-tanques {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .fp-tanque {
+    padding: 16px 18px;
+    border: 1px solid var(--catsa-line);
+    border-radius: 12px;
+  }
+  .fp-tanque .fp-valor {
+    color: var(--catsa-green);
+  }
+  .fp-tanque .fp-valor small {
+    color: var(--catsa-brown);
+  }
+  .fp-tanque .fp-pie {
+    color: var(--catsa-muted);
+  }
+  .fp-tanque.total {
+    grid-column: 1 / -1;
+    border-color: transparent;
+    background: var(--catsa-green-d);
+  }
+  .fp-tanque.total .fp-valor {
+    color: var(--catsa-cream);
+  }
+  .fp-tanque.total .fp-valor small {
+    color: var(--catsa-sprout);
+  }
+  .fp-tanque.total .fp-pie {
+    color: color-mix(in srgb, var(--catsa-cream) 80%, transparent);
+  }
+  .fp-cierre {
+    margin-top: 40px;
+    padding: 24px;
+    border-radius: 14px;
+    background: var(--catsa-cream-2);
+  }
+  .fp-cierre p {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--catsa-ink);
+  }
+  .fp-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  /* Tabla de especificaciones (<TablaEspecificaciones>). */
+  .spec-wrap {
+    border: 1px solid var(--catsa-line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--catsa-paper);
+  }
+  table.spec {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  table.spec thead th {
+    padding: 12px 14px;
+    background: var(--catsa-green-d);
+    font-family: var(--font-poppins);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--catsa-cream);
+  }
+  table.spec thead th.num {
+    text-align: center;
+  }
+  table.spec tbody td {
+    padding: 12px 14px;
+    border-top: 1px solid var(--catsa-line);
+    color: var(--catsa-ink);
+  }
+  table.spec tbody tr:nth-child(even) {
+    background: var(--catsa-cream-2);
+  }
+  table.spec .desc {
+    font-weight: 600;
+  }
+  table.spec .val {
+    font-weight: 600;
+    text-align: center;
+    color: var(--catsa-green);
+  }
+  table.spec .met {
+    font-size: 13px;
+    color: var(--catsa-muted);
+  }
+  table.spec .neg {
+    font-weight: 600;
+    color: var(--catsa-brown);
+  }
+  /* En un panel angosto (móvil) cada fila pasa a ser una tarjeta con sus datos
+     etiquetados (data-etiqueta), sin scroll lateral escondido. */
+  @container ficha (max-width: 560px) {
+    .fp-cabeza {
+      padding: 16px 20px 20px;
+    }
+    .fp-cuerpo {
+      padding: 24px 20px 32px;
+    }
+    table.spec,
+    table.spec tbody,
+    table.spec tr,
+    table.spec td {
+      display: block;
+    }
+    table.spec thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    table.spec tbody tr {
+      padding: 12px 14px;
+      border-top: 1px solid var(--catsa-line);
+    }
+    table.spec tbody tr:first-child {
+      border-top: none;
+    }
+    table.spec tbody td {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 3px 0;
+      border-top: none;
+      text-align: right;
+    }
+    table.spec tbody td::before {
+      content: attr(data-etiqueta);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-align: left;
+      text-transform: uppercase;
+      color: var(--catsa-muted);
+    }
+    table.spec tbody td.desc {
+      display: block;
+      padding-bottom: 6px;
+      text-align: left;
+    }
+    table.spec tbody td.desc::before {
+      content: none;
+    }
+  }
 }

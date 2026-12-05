@@ -69,7 +69,7 @@ export default function PuestosPage({ searchParams }: PageProps<"/puestos">) {
 }
 
 async function Listado({ searchParams }: Pick<PageProps<"/puestos">, "searchParams">) {
-  const { area, ubicacion } = await searchParams;
+  const { area, ubicacion, puesto } = await searchParams;
   const elegidos = {
     area: typeof area === "string" ? area : undefined,
     ubicacion: typeof ubicacion === "string" ? ubicacion : undefined,
@@ -77,7 +77,7 @@ async function Listado({ searchParams }: Pick<PageProps<"/puestos">, "searchPara
   return (
     <>
       <FiltrosPuestos elegidos={elegidos} />
-      <ListaPuestos filtros={elegidos} />
+      <ListaPuestos filtros={elegidos} puesto={typeof puesto === "string" ? puesto : undefined} />
     </>
   );
 }

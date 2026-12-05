@@ -12,7 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { listarPuestosPanel } from "@/features/puestos/server/panel";
-import { estadosPuesto, type EstadoPuesto } from "@/features/puestos/types";
+import { estadosPuesto, filtrosPuesto, type EstadoPuesto } from "@/features/puestos/types";
 import { formatearFecha } from "@/lib/formato";
 import { cn } from "@/lib/utils";
 
@@ -77,11 +77,11 @@ async function Listado({ searchParams }: Pick<PageProps<"/admin/puestos">, "sear
               href={enlace({ estado: e, pagina: undefined })}
               aria-current={estado === e ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-1.5 text-sm font-semibold",
+                "rounded-md px-3 py-3 text-sm font-semibold movil:py-1.5",
                 estado === e ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
               )}
             >
-              {e ? `${estadosPuesto[e]}s` : "Todos"}
+              {e ? filtrosPuesto[e] : "Todos"}
             </Link>
           ))}
         </nav>

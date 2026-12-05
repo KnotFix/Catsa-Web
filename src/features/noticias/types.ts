@@ -41,3 +41,10 @@ export const estadosNoticia: Record<EstadoNoticia, string> = {
   publicada: "Publicada",
   archivada: "Archivada",
 };
+
+/** Títulos de las pestañas del panel. Escritos tal cual: "Borrador" + "s" no da el plural. */
+export const filtrosNoticia: Record<EstadoNoticia, string> = {
+  borrador: "Borradores",
+  publicada: "Publicadas",
+  archivada: "Archivadas",
+};

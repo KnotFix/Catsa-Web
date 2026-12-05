@@ -89,7 +89,8 @@ no en Tailwind, para no perder detalle:
 - Catálogo, certificaciones, áreas y RSE son contenido fijo (alcance): se cambian en código. Áreas vive en Sobre
   nosotros (`#areas`) y Certificaciones en Cómo trabajamos (`#certificaciones`); `/areas` y `/certificaciones`
   redirigen ahí (D-020). Los datos salen de
-  catsa.net. El catálogo (`features/sitio/productos.ts`) genera una ficha por producto en `/productos/[slug]`.
+  catsa.net. El catálogo (`features/sitio/productos.ts`) arma la ficha técnica de cada producto, que se abre en un
+  panel lateral dentro de `/productos` (`?ficha=<slug>`); `/productos/<slug>` redirige ahí.
 
 ### Datos y caché
 

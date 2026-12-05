@@ -196,10 +196,6 @@
 .nav-sitio.nav-sitio[data-variante="b"] .dropdown > button.active {
   font-weight: 700;
 }
-.nav-sitio.nav-sitio[data-variante="b"] .nav-new::before {
-  top: 8px;
-  right: 6px;
-}
 .nav-sitio.nav-sitio[data-variante="b"] .resalte {
   display: block;
   position: absolute;
@@ -345,9 +341,6 @@
 .nav-sitio.nav-sitio[data-variante="c"] .dropdown {
   position: static;
   height: 100%;
-}
-.nav-sitio.nav-sitio[data-variante="c"] .nav-new::before {
-  top: calc(50% - 12px);
 }
 .nav-sitio.nav-sitio[data-variante="c"] .nav-contacto {
   height: auto;
