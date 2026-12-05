@@ -6,7 +6,7 @@
 | Repo        | Catsa-Web                         |
 | Entregable  | Rediseño de las páginas del sitio |
 | Responsable | KnotFix                           |
-| Actualizada | 2026-12-03                        |
+| Actualizada | 2026-12-04                        |
 | Depende de  | —                                 |
 
 ## Qué es
@@ -64,6 +64,13 @@ Revisión completa del diseño del sitio y del panel, anunciada para después de
   - Puestos más sobrios y puntos del Excel de revisión del cliente.
   - Panel: el login y la sesión esperan hasta 20 s a la API (antes 8 s; con la base en Neon fallaba con "No pudimos conectar con el servidor"). Tablas de Accesos y Cambios ya no se cortan en móvil; formulario de acceso con ancho máximo.
   - Responsive revisado en todo el sitio y el panel.
+- 2026-12-04: Productos, Trabaje con nosotros, portada y puntos de la revisión completa (`c04f988`, ya en `dev`; format, lint, typecheck y build en verde; verificado en navegador en escritorio y móvil):
+  - Fichas técnicas de producto: ya no son páginas aparte. Se abren en un panel lateral dentro de `/productos` (`?ficha=<slug>`); la dirección se puede compartir y el botón Atrás la cierra. `/productos/<slug>` redirige ahí (permanente) y salió del sitemap. Decisión D-022 de la bitácora del cliente.
+  - Trabaje con nosotros en dos columnas, como bolsa de empleo: desde `tablet:` la lista va a la izquierda y el puesto elegido a la derecha, fijo al hacer scroll (`?puesto=<slug>`, por defecto el primero; conserva filtros y lugar del scroll). En el celular cada tarjeta lleva a `/puestos/<slug>`. También en D-022.
+  - Portada: el texto pasó a la izquierda, con un velo de tres degradados para que se lean el texto y el video. En móvil, velo más fuerte y botones a lo ancho.
+  - Productos del inicio: entran una sola vez al aparecer y en el celular se deslizan de lado. "Ver producto" lleva a `/productos#<slug>`; el encabezado de la sección tiene "Ver todo el catálogo".
+  - Barra del sitio sin los puntos verdes de Noticias y Trabaje con nosotros.
+  - Revisión completa: franja de especificaciones en verde oscuro (contraste), tablas de especificaciones como tarjetas en móvil, botones y campos de 44 px en móvil, pestaña "Borradores" en plural en Noticias y Puestos del panel y teléfono de Contacto sin partirse.
 
 ## Artefactos
 
@@ -75,9 +82,11 @@ Revisión completa del diseño del sitio y del panel, anunciada para después de
 - Commit `1cdf8f3` (Trabaje con nosotros, productos en el inicio, redirecciones de `/areas` y `/certificaciones`). Archivos exactos no informados en el parte.
 - Commit `600bcbe` (panel: selector de medios, Categorías y Áreas). Archivos exactos no informados en el parte.
 - Commit `5818349` (ajustes del cliente): `public/sitio/logo/`, `src/components/sitio/logo-catsa.tsx`, `src/app/icon.png`, `src/app/apple-icon.png`, `src/app/globals.css`, `public/sitio/video/atardecer-*`, `src/features/sitio/components/fases.tsx`, `src/app/(sitio)/como-trabajamos/estilos.css`, `src/features/auth/server/allauth.ts`, `src/features/auth/server/dal.ts`.
+- Commit `c04f988` (fichas en panel, puestos en dos columnas, portada): `src/features/sitio/components/ficha-producto.tsx` y `panel-fichas.tsx` (nuevos), `catalogo-productos.tsx`, `productos-inicio.tsx`, `src/components/ui/sheet.tsx` (`overlayClassName`), `src/app/(sitio)/productos/estilos.css`, `src/app/(sitio)/productos/[slug]/` (borrada), `next.config.ts`, `src/app/sitemap.ts`, `src/features/puestos/components/detalle-puesto-panel.tsx` y `lista-seleccionable.tsx` (nuevos), `tarjeta-puesto.tsx`, `lista-puestos.tsx`, `src/app/(sitio)/puestos/page.tsx`, `src/app/(sitio)/inicio.css`, `src/app/(sitio)/page.tsx`, `src/app/(sitio)/sitio.css`, `src/components/layout/sitio/encabezado.tsx`, `src/config/sitio.ts`, `tabla-especificaciones.tsx`, `src/components/ui/button.tsx`, `input.tsx`, `select.tsx`, `README.md`.
 
 ## Notas
 
+- 2026-12-04: Se vio una vez un aviso de hidratación en `/productos` en escritorio, intermitente; no se pudo repetir. Queda en observación.
 - 2026-12-03: Pendiente de CATSA: el logo en vector (SVG, AI o EPS) y si tiene licencia web de la tipografía Gotham que pide el Libro de marca; mientras tanto se mantiene Poppins. Están como pendientes 11 y 12 en la bitácora técnica del cliente (versión 0.7, decisión D-021 y DD-011).
 - 2026-12-03: Las fotos de Comunidad (`/rse`) son de reemplazo temático, no muestran los programas mismos; conviene pedir a CATSA fotos de los programas.
 - 2026-11-19: Las pruebas de teclado fueron con teclado simulado en Chrome headless, no con un lector de pantalla real (NVDA o VoiceOver). Queda sin verificar con uno.
