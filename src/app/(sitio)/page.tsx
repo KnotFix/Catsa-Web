@@ -28,7 +28,10 @@ const PUENTES = [
     programa: "Programa de Salud",
     texto: "Apoyamos iniciativas comunitarias de bienestar y salud de la población.",
     icono: (
-      <path d="M19.3 5.7a5 5 0 0 0-7.1 0l-.2.2-.2-.2a5 5 0 0 0-7.1 7.1L12 20l7.3-7.2a5 5 0 0 0 0-7.1z" />
+      <path
+        pathLength={1}
+        d="M19.3 5.7a5 5 0 0 0-7.1 0l-.2.2-.2-.2a5 5 0 0 0-7.1 7.1L12 20l7.3-7.2a5 5 0 0 0 0-7.1z"
+      />
     ),
   },
   {
@@ -37,8 +40,8 @@ const PUENTES = [
     texto: "Contribuimos a la formación de las nuevas generaciones guanacastecas.",
     icono: (
       <>
-        <path d="M3 9l9-4 9 4-9 4-9-4z" />
-        <path d="M7 11.5V16c0 1.1 2.2 2 5 2s5-.9 5-2v-4.5" />
+        <path pathLength={1} d="M3 9l9-4 9 4-9 4-9-4z" />
+        <path pathLength={1} d="M7 11.5V16c0 1.1 2.2 2 5 2s5-.9 5-2v-4.5" />
       </>
     ),
   },
@@ -48,10 +51,10 @@ const PUENTES = [
     texto: "Facilitamos proyectos de infraestructura, cultura y valores guanacastecos.",
     icono: (
       <>
-        <circle cx="9" cy="9" r="2.6" />
-        <path d="M3 19c0-2.8 2.7-5 6-5s6 2.2 6 5" />
-        <path d="M16 11a2.4 2.4 0 1 0 0-4.8" />
-        <path d="M17.5 19c0-1.9-.7-3.2-1.8-4.1 2.6.2 4.3 1.9 4.3 4.1" />
+        <circle pathLength={1} cx="9" cy="9" r="2.6" />
+        <path pathLength={1} d="M3 19c0-2.8 2.7-5 6-5s6 2.2 6 5" />
+        <path pathLength={1} d="M16 11a2.4 2.4 0 1 0 0-4.8" />
+        <path pathLength={1} d="M17.5 19c0-1.9-.7-3.2-1.8-4.1 2.6.2 4.3 1.9 4.3 4.1" />
       </>
     ),
   },
@@ -61,9 +64,9 @@ const PUENTES = [
     texto: "Perpetuamos los árboles en los linderos del río y comunidades cercanas.",
     icono: (
       <>
-        <path d="M12 21V9" />
-        <path d="M12 9C12 6 9.8 4 7 4c0 3 2.2 5 5 5z" />
-        <path d="M12 9c0-3 2.2-5 5-5 0 3-2.2 5-5 5z" />
+        <path pathLength={1} d="M12 21V9" />
+        <path pathLength={1} d="M12 9C12 6 9.8 4 7 4c0 3 2.2 5 5 5z" />
+        <path pathLength={1} d="M12 9c0-3 2.2-5 5-5 0 3-2.2 5-5 5z" />
       </>
     ),
   },
@@ -186,23 +189,20 @@ export default function InicioPage() {
           </div>
           <div className="rgrid" data-reveal>
             {PUENTES.map((p, i) => (
-              <div key={p.titulo} className="rcol">
-                <div className="top">
-                  <span className="ico">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={1.8}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden
-                    >
-                      {p.icono}
-                    </svg>
-                  </span>
-                  <span className="n">{String(i + 1).padStart(2, "0")}</span>
-                </div>
+              <div key={p.titulo} className="rcol" style={{ "--i": i } as React.CSSProperties}>
+                <svg
+                  className="rcol-fondo"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={0.9}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  {p.icono}
+                </svg>
+                <span className="n">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{p.titulo}</h3>
                 <p className="tag">{p.programa}</p>
                 <p>{p.texto}</p>
@@ -210,7 +210,7 @@ export default function InicioPage() {
             ))}
           </div>
           <div data-reveal>
-            <Link className="btn btn-primary mt-9" href="/rse">
+            <Link className="btn btn-sprout mt-9" href="/rse">
               Ver programas completos →
             </Link>
           </div>
