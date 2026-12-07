@@ -1,7 +1,6 @@
 /**
- * Foto para una noticia sin portada: fotografía de CATSA, siempre la misma para
- * la misma noticia (sale de su dirección). Cuando en el panel se le pone una
- * portada, se usa esa.
+ * Foto para una noticia sin portada: fotografía de CATSA. Cuando en el panel se
+ * le pone una portada, se usa esa.
  */
 const FOTOS = [
   { src: "/sitio/noticias/cosecha-carga.webp", alt: "Cosechadora cargando caña durante la zafra" },
@@ -18,7 +17,12 @@ const FOTOS = [
   },
 ] as const;
 
-export function fotoDeRespaldo(slug: string) {
+/**
+ * En una lista se reparte por posición: dos noticias vecinas nunca llevan la
+ * misma foto. Sola (sin posición), sale de la dirección y es siempre la misma.
+ */
+export function fotoDeRespaldo(slug: string, posicion?: number) {
+  if (posicion !== undefined) return FOTOS[posicion % FOTOS.length];
   let n = 0;
   for (const c of slug) n = (n * 31 + c.charCodeAt(0)) >>> 0;
   return FOTOS[n % FOTOS.length];

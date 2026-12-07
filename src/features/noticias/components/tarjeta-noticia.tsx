@@ -18,15 +18,18 @@ import type { NoticiaResumen } from "../types";
 export function TarjetaNoticia({
   noticia,
   forma = "columna",
+  posicion,
 }: {
   noticia: NoticiaResumen;
+  /** Lugar en la lista: reparte las fotos de respaldo sin repetir vecinas. */
+  posicion?: number;
   forma?: "columna" | "destacada" | "fila" | "ancha";
 }) {
   const fila = forma === "fila";
   const ancha = forma === "ancha";
   // La ancha se escribe como la destacada; solo cambia cómo se reparten foto y texto.
   const destacada = forma === "destacada" || ancha;
-  const respaldo = fotoDeRespaldo(noticia.slug);
+  const respaldo = fotoDeRespaldo(noticia.slug, posicion);
   const tamanos = ancha
     ? "(min-width: 900px) 640px, 100vw"
     : destacada

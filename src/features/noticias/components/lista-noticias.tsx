@@ -2,75 +2,62 @@ import type { Route } from "next";
 import { Paginacion } from "@/components/shared/paginacion";
 import { SinContenido } from "@/components/sitio/sin-contenido";
 import { Skeleton } from "@/components/ui/skeleton";
+import { POR_PAGINA } from "@/lib/api/tipos";
 import { listarNoticias } from "../api";
+import type { NoticiaResumen } from "../types";
 import { TarjetaNoticia } from "./tarjeta-noticia";
 
-/**
- * Usar dentro de <Suspense fallback={<CargandoNoticias />}>. `limite` corta la
- * lista sin paginación (portada); sin él, se pagina con `pagina`.
- * `destacar`: la primera va grande a la izquierda y las demás en fila a la derecha.
- */
-export async function ListaNoticias({
-  pagina = 1,
-  categoria,
-  limite,
-  destacar,
-}: {
-  pagina?: number;
-  categoria?: string;
-  limite?: number;
-  destacar?: boolean;
-}) {
-  const { count, results, fallo } = await listarNoticias({ pagina, categoria });
-  const noticias = limite ? results.slice(0, limite) : results;
+/** Listado paginado de /noticias. Usar dentro de <Suspense fallback={<CargandoNoticias />}>. */
+export async function ListaNoticias({ pagina = 1, categoria }: { pagina?: number; categoria?: string }) {
+  const { count, results: noticias, fallo } = await listarNoticias({ pagina, categoria });
 
-  if (noticias.length === 0) {
-    // En la portada la sección entera se esconde (<NoticiasInicio>).
-    if (limite) return null;
-    return <SinNoticias fallo={fallo} categoria={categoria} />;
-  }
-
-  if (destacar) {
-    const [primera, ...resto] = noticias;
-    // Una sola: foto a un lado y texto al otro, no una foto a todo el ancho.
-    if (resto.length === 0) return <TarjetaNoticia noticia={primera} forma="ancha" />;
-    return (
-      <div className="grid gap-6 tablet:grid-cols-12">
-        <div className="tablet:col-span-7">
-          <TarjetaNoticia noticia={primera} forma="destacada" />
-        </div>
-        <div className="flex flex-col gap-6 tablet:col-span-5">
-          {resto.map((noticia) => (
-            <div key={noticia.slug} className="flex-1">
-              <TarjetaNoticia noticia={noticia} forma="fila" />
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
+  if (noticias.length === 0) return <SinNoticias fallo={fallo} categoria={categoria} />;
 
   return (
     <>
       <div className="grid gap-6 tablet:grid-cols-3">
-        {noticias.map((noticia) => (
-          <TarjetaNoticia key={noticia.slug} noticia={noticia} />
+        {noticias.map((noticia, i) => (
+          <TarjetaNoticia key={noticia.slug} noticia={noticia} posicion={(pagina - 1) * POR_PAGINA + i} />
         ))}
       </div>
-      {!limite && (
-        <Paginacion
-          total={count}
-          pagina={pagina}
-          enlace={(p) => {
-            const consulta = new URLSearchParams({
-              ...(categoria && { categoria }),
-              ...(p > 1 && { pagina: String(p) }),
-            });
-            return `/noticias${consulta.size ? `?${consulta}` : ""}` as Route;
-          }}
-        />
-      )}
+      <Paginacion
+        total={count}
+        pagina={pagina}
+        enlace={(p) => {
+          const consulta = new URLSearchParams({
+            ...(categoria && { categoria }),
+            ...(p > 1 && { pagina: String(p) }),
+          });
+          return `/noticias${consulta.size ? `?${consulta}` : ""}` as Route;
+        }}
+      />
     </>
+  );
+}
+
+/**
+ * La primera grande a la izquierda y las demás en fila a la derecha. Recibe las
+ * noticias ya leídas: quien la usa (la portada) no vuelve a pedirlas, así el
+ * título de la sección y las tarjetas salen siempre de la misma respuesta.
+ */
+export function NoticiasDestacadas({ noticias }: { noticias: NoticiaResumen[] }) {
+  if (noticias.length === 0) return null;
+  const [primera, ...resto] = noticias;
+  // Una sola: foto a un lado y texto al otro, no una foto a todo el ancho.
+  if (resto.length === 0) return <TarjetaNoticia noticia={primera} forma="ancha" posicion={0} />;
+  return (
+    <div className="grid gap-6 tablet:grid-cols-12">
+      <div className="tablet:col-span-7">
+        <TarjetaNoticia noticia={primera} forma="destacada" posicion={0} />
+      </div>
+      <div className="flex flex-col gap-6 tablet:col-span-5">
+        {resto.map((noticia, i) => (
+          <div key={noticia.slug} className="flex-1">
+            <TarjetaNoticia noticia={noticia} forma="fila" posicion={i + 1} />
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 

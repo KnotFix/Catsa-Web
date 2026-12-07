@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Titular } from "@/components/sitio/titular";
 import { listarNoticias } from "../api";
-import { ListaNoticias } from "./lista-noticias";
+import { NoticiasDestacadas } from "./lista-noticias";
 
 /**
  * "Lo último de CATSA" en la portada. Sin noticias publicadas (o si la API no
@@ -23,7 +23,7 @@ export async function NoticiasInicio() {
             Ver todas las noticias →
           </Link>
         </div>
-        <ListaNoticias limite={3} destacar />
+        <NoticiasDestacadas noticias={results.slice(0, 3)} />
       </div>
     </section>
   );

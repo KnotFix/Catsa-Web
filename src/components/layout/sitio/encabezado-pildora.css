@@ -1,0 +1,170 @@
+/* ============================================================
+   NAVBAR · PÍLDORA
+   ============================================================
+   La base de la barra está en app/(sitio)/sitio.css; esto la vuelve una
+   píldora centrada (variante B, elegida el 05/12/2026). */
+
+/* La foto de cada enlace de "Nosotros" solo va en el desplegable de escritorio. */
+.nav-sitio .dd-foto {
+  display: none;
+}
+
+/* ============================================================
+   PÍLDORA CON RESALTADO
+   Compacta y centrada. Un fondo se desliza hasta el enlace bajo el puntero.
+   "Nosotros" abre tarjetas con foto. Se esconde al bajar y vuelve al subir.
+   ============================================================ */
+.nav-sitio.nav-sitio.pildora .navbar {
+  width: fit-content;
+  max-width: 100%;
+  /* 66px y 32px a la izquierda: el logo (42px) queda con 12px arriba y abajo
+     y lejos de la curva de la píldora, que antes le mordía la esquina. */
+  height: 66px;
+  gap: 28px;
+  padding: 0 10px 0 32px;
+  border-radius: 999px;
+  transition:
+    transform 0.5s var(--catsa-ease),
+    background 0.35s,
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+.nav-sitio.nav-sitio.pildora.oculto .navbar {
+  transform: translateY(calc(-100% - 32px));
+}
+.nav-sitio.nav-sitio.pildora .brand {
+  font-size: 19px;
+}
+.nav-sitio.nav-sitio.pildora .navlinks {
+  position: relative;
+  gap: 2px;
+}
+.nav-sitio.nav-sitio.pildora .navlink,
+.nav-sitio.nav-sitio.pildora .dropdown > button {
+  z-index: 1;
+  padding: 9px 14px;
+  border-bottom: 0;
+  border-radius: 999px;
+}
+.nav-sitio.nav-sitio.pildora .navlink.active,
+.nav-sitio.nav-sitio.pildora .dropdown > button.active {
+  font-weight: 700;
+}
+.nav-sitio.nav-sitio.pildora .resalte {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 38px;
+  width: var(--rw, 0);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--catsa-green) 9%, transparent);
+  opacity: 0;
+  transform: translate(var(--rx, 0), -50%);
+  transition:
+    transform 0.4s var(--catsa-ease),
+    width 0.4s var(--catsa-ease),
+    opacity 0.25s;
+  pointer-events: none;
+}
+.nav-sitio.nav-sitio.pildora.nav-hero .resalte {
+  background: color-mix(in srgb, var(--catsa-cream) 16%, transparent);
+}
+.nav-sitio.nav-sitio.pildora .navlinks.con-resalte .resalte {
+  opacity: 1;
+}
+.nav-sitio.nav-sitio.pildora .nav-contacto {
+  margin-left: 6px;
+  background: var(--catsa-green);
+  color: var(--catsa-cream) !important;
+  transition: background 0.25s;
+}
+.nav-sitio.nav-sitio.pildora .nav-contacto:hover {
+  background: var(--catsa-green-d);
+}
+.nav-sitio.nav-sitio.pildora.nav-hero .nav-contacto {
+  background: var(--catsa-sprout);
+  color: var(--catsa-green-d) !important;
+}
+@media (min-width: 1041px) {
+  .nav-sitio.nav-sitio.pildora .dropdown-menu {
+    left: 50%;
+    width: 540px;
+    padding-top: 18px;
+    transform: translate(-50%, 6px);
+  }
+  .nav-sitio.nav-sitio.pildora .dropdown:hover .dropdown-menu,
+  .nav-sitio.nav-sitio.pildora .dropdown:focus-within .dropdown-menu {
+    transform: translate(-50%, 0);
+  }
+  .nav-sitio.nav-sitio.pildora .dropdown.cerrado .dropdown-menu {
+    transform: translate(-50%, 6px);
+  }
+  .nav-sitio.nav-sitio.pildora .dropdown-menu .inner {
+    border-radius: 20px;
+    padding: 10px;
+  }
+  .nav-sitio.nav-sitio.pildora .dd-lista {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .nav-sitio.nav-sitio.pildora .dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px;
+    border-radius: 14px;
+  }
+  .nav-sitio.nav-sitio.pildora .dd-foto {
+    display: block;
+    position: relative;
+    flex: none;
+    width: 64px;
+    height: 64px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--catsa-cream-2);
+  }
+  .nav-sitio.nav-sitio.pildora .dd-foto img {
+    object-fit: cover;
+    transition: transform 0.5s var(--catsa-ease);
+  }
+  .nav-sitio.nav-sitio.pildora .dropdown-menu a:hover .dd-foto img {
+    transform: scale(1.08);
+  }
+}
+
+/* ============================================================
+   MÓVIL (≤ 1040px)
+   ============================================================ */
+@media (max-width: 1040px) {
+  /* La píldora ocupa el ancho; el menú es la tarjeta de siempre. */
+  .nav-sitio.nav-sitio.pildora .navbar {
+    width: auto;
+    padding: 0 18px 0 28px;
+  }
+  .nav-sitio.nav-sitio.pildora .navlinks {
+    position: absolute;
+    border-radius: 22px;
+  }
+  .nav-sitio.nav-sitio.pildora .resalte {
+    display: none;
+  }
+  .nav-sitio.nav-sitio.pildora .navlinks .nav-contacto {
+    margin: 6px 0 0;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-sitio.nav-sitio.pildora .navbar,
+  .nav-sitio.nav-sitio.pildora .brand,
+  .nav-sitio.nav-sitio.pildora .navlinks,
+  .nav-sitio.nav-sitio.pildora .navlinks > *,
+  .nav-sitio.nav-sitio.pildora .resalte {
+    transition: none !important;
+  }
+  .nav-sitio.nav-sitio.pildora.oculto .navbar {
+    transform: none;
+  }
+}
