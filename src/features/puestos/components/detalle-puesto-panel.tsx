@@ -90,7 +90,13 @@ export async function DetallePuestoPanel({ slug }: { slug: string }) {
         )}
       </header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-7 py-7">
+      {/* Con foco para poder desplazarlo con las flechas del teclado. */}
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={`Detalle de ${puesto.titulo}`}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-7 py-7 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+      >
         {puesto.resumen && <p className="text-[17px] leading-relaxed text-catsa-ink">{puesto.resumen}</p>}
         {/* HTML limpio en Django (nh3) antes de guardarse. */}
         {puesto.descripcion && (

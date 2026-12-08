@@ -226,7 +226,7 @@
   transition: transform 0.2s;
 }
 .dropdown:hover > button .caret,
-.dropdown:focus-within > button .caret {
+.dropdown.abierto > button .caret {
   transform: rotate(180deg);
 }
 .dropdown-menu {
@@ -241,14 +241,14 @@
   transition: 0.2s;
 }
 .dropdown:hover .dropdown-menu,
-.dropdown:focus-within .dropdown-menu {
+.dropdown.abierto .dropdown-menu {
   opacity: 1;
   visibility: visible;
   transform: none;
 }
-/* Plegado con Escape o con Enter sobre el botón: gana al hover y al foco hasta
-   que el foco sale del grupo. Solo en escritorio; en el menú móvil la lista va
-   siempre abierta. */
+/* Plegado con Escape, con un segundo clic o al llegar a la página elegida:
+   gana al hover hasta que el puntero sale del grupo. Solo en escritorio; en el
+   menú móvil la lista va siempre abierta. */
 @media (min-width: 1041px) {
   .dropdown.cerrado .dropdown-menu {
     opacity: 0;

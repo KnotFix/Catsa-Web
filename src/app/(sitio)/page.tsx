@@ -90,7 +90,9 @@ export default function InicioPage() {
       <section className="certsec">
         <div className="head" data-reveal>
           <p className="lab">Nuestras certificaciones</p>
-          <Link href="/como-trabajamos#certificaciones">Ver todas las certificaciones →</Link>
+          <Link href="/como-trabajamos#certificaciones" className="area-toque">
+            Ver todas las certificaciones →
+          </Link>
         </div>
         {/* Cinta a todo lo ancho. Cuatro vueltas para que no tenga corte ni en pantallas
             muy anchas; solo la primera se anuncia. */}

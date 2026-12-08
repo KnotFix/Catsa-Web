@@ -47,7 +47,7 @@ export function CatalogoProductos() {
       <div className="catalogo">
         <nav className="cat-indice" aria-label="Categorías del catálogo">
           {grupos.map((g) => (
-            <a key={g.ancla} href={`#${g.ancla}`}>
+            <a key={g.ancla} href={`#${g.ancla}`} className="area-toque">
               {g.nombre} <span>{g.productos.length}</span>
             </a>
           ))}

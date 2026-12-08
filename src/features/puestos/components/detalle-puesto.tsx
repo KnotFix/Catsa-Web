@@ -103,7 +103,7 @@ function Portada({ puesto, enPanel }: { puesto: Puesto; enPanel: boolean }) {
             aria-label="Miga de pan"
             className="mb-5 flex items-center gap-1.5 text-sm text-catsa-cream/75 motion-safe:animate-subir"
           >
-            <Link href="/puestos" className="font-semibold hover:text-catsa-cream">
+            <Link href="/puestos" className="area-toque font-semibold hover:text-catsa-cream">
               Puestos
             </Link>
             <ChevronRight className="size-3.5" aria-hidden />
@@ -247,17 +247,19 @@ function Ficha({ puesto, enPanel }: { puesto: Puesto; enPanel: boolean }) {
 
 function Fila({ icono, titulo, children }: { icono: ReactNode; titulo: string; children: ReactNode }) {
   return (
-    <div className="flex items-start gap-3">
-      <span
-        className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-catsa-cream text-catsa-green"
-        aria-hidden
-      >
-        {icono}
-      </span>
-      <div>
-        <dt className="text-xs font-semibold text-catsa-muted">{titulo}</dt>
-        <dd className="font-heading text-[15px] font-semibold text-catsa-ink">{children}</dd>
-      </div>
+    // dt y dd van directo bajo el div (lo que exige un <dl>); el icono vive en el
+    // dt, colocado a la izquierda de los dos.
+    <div className="relative min-h-9 pl-11">
+      <dt className="text-xs font-semibold text-catsa-muted">
+        <span
+          className="absolute top-0.5 left-0 flex size-8 items-center justify-center rounded-lg bg-catsa-cream text-catsa-green"
+          aria-hidden
+        >
+          {icono}
+        </span>
+        {titulo}
+      </dt>
+      <dd className="font-heading text-[15px] font-semibold text-catsa-ink">{children}</dd>
     </div>
   );
 }

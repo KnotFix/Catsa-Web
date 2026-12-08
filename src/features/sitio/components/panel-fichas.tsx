@@ -35,6 +35,8 @@ export function PanelFichas({ fichas, children }: { fichas: FichaPanel[]; childr
   // Si la abrimos nosotros, cerrar es volver atrás en el historial; si se llegó
   // con la dirección ya puesta, se limpia la dirección sin salir de la página.
   const empujada = useRef(false);
+  // Enlace que abrió la ficha: al cerrarla, el foco vuelve ahí y no al inicio.
+  const origen = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const sincronizar = () => {
@@ -70,6 +72,7 @@ export function PanelFichas({ fichas, children }: { fichas: FichaPanel[]; childr
     const slug = enlace?.dataset.ficha;
     if (!slug || !fichas.some((f) => f.slug === slug)) return;
     e.preventDefault();
+    origen.current = enlace;
     abrir(slug);
   }
 
@@ -84,6 +87,11 @@ export function PanelFichas({ fichas, children }: { fichas: FichaPanel[]; childr
           <SheetContent
             side="right"
             showCloseButton={false}
+            onCloseAutoFocus={(e) => {
+              if (!origen.current?.isConnected) return;
+              e.preventDefault();
+              origen.current.focus({ preventScroll: true });
+            }}
             // Sobre la barra del sitio (z-index 200 en sitio.css).
             overlayClassName="z-[210] bg-catsa-ink/40"
             className="pg-productos ficha-panel z-[210] gap-0 bg-catsa-paper p-0 text-base text-catsa-ink duration-500 ease-catsa data-[side=right]:w-full motion-reduce:animate-none data-[side=right]:sm:max-w-[680px]"

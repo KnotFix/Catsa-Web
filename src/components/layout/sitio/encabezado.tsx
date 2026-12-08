@@ -13,8 +13,9 @@ import "./encabezado-pildora.css";
 /**
  * Barra flotante del boceto. En el inicio va en vidrio oscuro sobre la foto y
  * pasa a vidrio crema al bajar; en el resto de páginas es siempre crema. El
- * desplegable "Nosotros" abre con hover y con foco (CSS), así que funciona
- * con teclado y sin JavaScript. Debajo de 1040 px pasa a hamburguesa.
+ * desplegable "Nosotros" abre con el puntero (CSS) o con clic, Enter o
+ * espacio sobre su botón, y se pliega al llegar a la página elegida. Debajo de
+ * 1040 px pasa a hamburguesa.
  *
  * La ruta es dato de la petición en las páginas dinámicas (una noticia, un
  * puesto): ahí la versión estática sale sin enlace activo y se completa al
@@ -46,9 +47,10 @@ function Barra({ ruta }: { ruta: string | null }) {
   const [bajo, setBajo] = useState(false);
   const [oculto, setOculto] = useState(false);
   const [abierto, setAbierto] = useState(false);
-  // Desplegables de escritorio: se abren con hover o foco (CSS). Aquí solo se
-  // sabe cuál tiene el foco (para aria-expanded) y cuál se plegó con Escape.
-  const [grupoEnFoco, setGrupoEnFoco] = useState<string | null>(null);
+  // Desplegables de escritorio. El hover los abre por CSS; grupoAbierto es el
+  // que se abrió con clic o teclado, y grupoCerrado el que se plegó (Escape,
+  // segundo clic o tras navegar) y no debe abrirse con el puntero encima.
+  const [grupoAbierto, setGrupoAbierto] = useState<string | null>(null);
   const [grupoCerrado, setGrupoCerrado] = useState<string | null>(null);
   const barra = useRef<HTMLElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
@@ -76,7 +78,30 @@ function Barra({ ruta }: { ruta: string | null }) {
   if (ruta !== rutaAnterior) {
     setRutaAnterior(ruta);
     setAbierto(false);
+    setGrupoAbierto(null);
   }
+
+  // Al llegar a la página elegida en el desplegable, el puntero sigue encima y
+  // el hover lo dejaría abierto: se pliega hasta que el puntero salga. Si el
+  // foco quedó en el enlace (ya escondido), pasa al botón del grupo.
+  useEffect(() => {
+    const grupo = barra.current?.querySelector<HTMLElement>(".dropdown:hover, .dropdown:focus-within");
+    if (!grupo) return;
+    if (grupo.matches(":hover")) setGrupoCerrado(grupo.dataset.grupo ?? null);
+    if (grupo.contains(document.activeElement) && document.activeElement !== grupo.querySelector("button")) {
+      grupo.querySelector("button")?.focus();
+    }
+  }, [ruta]);
+
+  // Con el menú móvil abierto, la página de fondo no se desplaza.
+  useEffect(() => {
+    if (!abierto) return;
+    const antes = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = antes;
+    };
+  }, [abierto]);
   useEffect(() => {
     if (!abierto) return;
     const fuera = (e: MouseEvent) => {
@@ -158,18 +183,24 @@ function Barra({ ruta }: { ruta: string | null }) {
             esGrupo(entrada) ? (
               <div
                 key={entrada.titulo}
-                className={cn("dropdown", grupoCerrado === entrada.titulo && "cerrado")}
+                data-grupo={entrada.titulo}
+                className={cn(
+                  "dropdown",
+                  grupoAbierto === entrada.titulo && "abierto",
+                  grupoCerrado === entrada.titulo && "cerrado",
+                )}
                 style={{ "--i": i } as React.CSSProperties}
-                onFocus={() => setGrupoEnFoco(entrada.titulo)}
+                onPointerLeave={() => setGrupoCerrado(null)}
                 onBlur={(e) => {
+                  // El foco salió del grupo (Tab hacia otro enlace): se pliega.
                   if (e.currentTarget.contains(e.relatedTarget)) return;
-                  setGrupoEnFoco(null);
-                  setGrupoCerrado(null);
+                  setGrupoAbierto(null);
                 }}
                 onKeyDown={(e) => {
                   // En escritorio Escape pliega el desplegable y deja el foco en
                   // su botón. Con el menú móvil abierto, Escape cierra el menú entero.
                   if (e.key !== "Escape" || abierto) return;
+                  setGrupoAbierto(null);
                   setGrupoCerrado(entrada.titulo);
                   e.currentTarget.querySelector("button")?.focus();
                 }}
@@ -177,11 +208,12 @@ function Barra({ ruta }: { ruta: string | null }) {
                 <button
                   type="button"
                   className={cn(entrada.enlaces.some((e) => activo(e.href)) && "active")}
-                  aria-expanded={grupoEnFoco === entrada.titulo && grupoCerrado !== entrada.titulo}
-                  onClick={(e) => {
-                    // Enter o espacio (detail 0) abren y pliegan; con el ratón lo hace el hover.
-                    if (e.detail !== 0) return setGrupoCerrado(null);
-                    setGrupoCerrado((c) => (c === entrada.titulo ? null : entrada.titulo));
+                  aria-expanded={grupoAbierto === entrada.titulo}
+                  onClick={() => {
+                    // Clic, Enter o espacio abren y pliegan. Al plegar, gana al hover.
+                    const abrir = grupoAbierto !== entrada.titulo;
+                    setGrupoAbierto(abrir ? entrada.titulo : null);
+                    setGrupoCerrado(abrir ? null : entrada.titulo);
                   }}
                 >
                   {entrada.titulo}

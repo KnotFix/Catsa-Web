@@ -47,7 +47,9 @@ export function CabeceraPagina({
                     </span>
                   )}
                   {m.href ? (
-                    <Link href={m.href}>{m.titulo}</Link>
+                    <Link href={m.href} className="area-toque">
+                      {m.titulo}
+                    </Link>
                   ) : (
                     <span aria-current="page">{m.titulo}</span>
                   )}

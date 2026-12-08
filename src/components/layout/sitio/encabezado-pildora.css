@@ -93,7 +93,7 @@
     transform: translate(-50%, 6px);
   }
   .nav-sitio.nav-sitio.pildora .dropdown:hover .dropdown-menu,
-  .nav-sitio.nav-sitio.pildora .dropdown:focus-within .dropdown-menu {
+  .nav-sitio.nav-sitio.pildora .dropdown.abierto .dropdown-menu {
     transform: translate(-50%, 0);
   }
   .nav-sitio.nav-sitio.pildora .dropdown.cerrado .dropdown-menu {
