@@ -10,7 +10,7 @@ import {
   espacioSobreMisionVision,
 } from "@/features/contenido/espacios";
 import { Titular } from "@/components/sitio/titular";
-import { ExploradorAreas } from "@/features/sitio/components/explorador-areas";
+import { CapitulosAreas } from "@/features/sitio/components/capitulos-areas";
 import { LineaTiempo, type Hito } from "@/features/sitio/components/linea-tiempo";
 import { fondo, fotos } from "@/features/sitio/imagenes";
 import "./estilos.css";
@@ -269,7 +269,7 @@ export default function SobreNosotrosPage() {
             </p>
             <Titular texto="Cada grano de azúcar es el trabajo coordinado de cuatro áreas." />
           </div>
-          <ExploradorAreas />
+          <CapitulosAreas />
         </div>
       </section>
 

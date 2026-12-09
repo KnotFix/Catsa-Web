@@ -18,7 +18,6 @@
     border-radius: 999px;
     background: color-mix(in srgb, var(--catsa-paper) 88%, transparent);
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
   }
   .cat-indice a {
     display: inline-flex;

@@ -92,17 +92,23 @@ export function Portada({
         )}
         <div className="veil" />
       </div>
+      {/* Abajo, en dos lados: el titular a la izquierda; la frase y los
+          enlaces a la derecha, sobre una línea fina. Arriba queda el video. */}
       <div className="inner">
-        <p className="eyebrow">{antetitulo}</p>
-        <h1>{titulo}</h1>
-        <p className="sub">{texto}</p>
-        <div className="btns">
-          <Link className="btn btn-primary" href="/productos">
-            Conozca nuestros productos
-          </Link>
-          <Link className="btn btn-ondark" href="/sobre-nosotros">
-            Quiénes somos
-          </Link>
+        <div className="titular">
+          <p className="eyebrow">{antetitulo}</p>
+          <h1>{titulo}</h1>
+        </div>
+        <div className="lado">
+          <p className="sub">{texto}</p>
+          <div className="btns">
+            <Link className="btn btn-sprout" href="/productos">
+              Conozca nuestros productos
+            </Link>
+            <Link className="enlace" href="/sobre-nosotros">
+              Quiénes somos <span aria-hidden>→</span>
+            </Link>
+          </div>
         </div>
       </div>
       {usarVideo && (

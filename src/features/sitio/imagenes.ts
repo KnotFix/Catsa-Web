@@ -147,13 +147,14 @@ export function fotoDeArea(slug: string): Foto {
  * primeros 34 (antes de las aves en el tendido), sin las franjas negras y sin
  * sonido, a 24 cuadros: AV1 1920 px (5,3 MB), H.264 1920 px (7 MB) y H.264
  * 1280 px para móvil (2,7 MB). El anterior ("Inicio época invierno") sigue en
- * public/sitio/video/portada-*.
+ * public/sitio/video/portada-*. El póster es el cuadro del segundo 23 (el sol
+ * junto al ingenio): lo que se ve mientras carga y con movimiento reducido.
  */
 export const video = {
   av1: "/sitio/video/atardecer-1920.av1.mp4",
   grande: "/sitio/video/atardecer-1920.mp4",
   movil: "/sitio/video/atardecer-1280.mp4",
-  poster: foto("video/atardecer", "", 1920, 912),
+  poster: foto("video/atardecer-ingenio", "", 1920, 912),
 } as const;
 
 // ancho y alto: los del archivo. Sin ellos, Next pedía todos a 120 px de ancho y

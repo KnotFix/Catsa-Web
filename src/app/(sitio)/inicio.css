@@ -28,93 +28,116 @@
   .hero .bg video.on {
     opacity: 1;
   }
-  /* El velo oscurece solo donde va el texto (abajo y a la izquierda) y deja el
-     centro y la derecha del video limpios: ahí están la laguna, la planta y el
-     sol. Arriba, una franja suave para que la barra se lea sobre el cielo. */
+  /* El velo oscurece solo abajo, donde va el texto, y una franja suave arriba
+     para la barra. El resto del video (la laguna, el ingenio, el sol) queda limpio. */
   .hero .bg .veil {
     position: absolute;
     inset: 0;
     background:
       linear-gradient(
         to top,
-        color-mix(in srgb, var(--catsa-ink) 78%, transparent) 0%,
-        color-mix(in srgb, var(--catsa-ink) 35%, transparent) 38%,
-        transparent 62%
+        color-mix(in srgb, var(--catsa-ink) 72%, transparent) 0%,
+        color-mix(in srgb, var(--catsa-ink) 20%, transparent) 34%,
+        transparent 52%
       ),
-      linear-gradient(to right, color-mix(in srgb, var(--catsa-ink) 55%, transparent) 0%, transparent 58%),
-      linear-gradient(to bottom, color-mix(in srgb, var(--catsa-ink) 30%, transparent) 0%, transparent 22%);
+      linear-gradient(to bottom, color-mix(in srgb, var(--catsa-ink) 28%, transparent) 0%, transparent 20%);
   }
-  /* Texto abajo a la izquierda, en la misma línea que la barra y las secciones
-     (.wrap: 1160 px). El titular es lo primero que se lee; el video, lo segundo. */
+  /* Texto abajo, en dos lados y en la línea de la barra y las secciones (1160 px):
+     el titular a la izquierda; la frase y los enlaces a la derecha. */
   .hero .inner {
     position: relative;
     z-index: 2;
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-end;
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 56px;
+    align-items: end;
+    align-content: end;
     max-width: 1160px;
     margin: 0 auto;
-    padding: 150px 28px 96px;
+    padding: 150px 28px 104px;
     width: 100%;
-    text-align: left;
+    color: var(--catsa-cream);
   }
   .hero .eyebrow {
     color: var(--catsa-cream);
-    opacity: 0.85;
-    margin-bottom: 16px;
+    opacity: 0.8;
+    margin-bottom: 14px;
   }
   .hero h1 {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: clamp(40px, 6vw, 76px);
-    line-height: 1.04;
-    letter-spacing: -0.015em;
+    font-size: clamp(34px, 4vw, 54px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
     color: var(--catsa-cream);
-    margin: 0 0 20px;
-    max-width: 13ch;
+    margin: 0;
+    max-width: 21ch;
     text-wrap: balance;
   }
+  .hero .lado {
+    padding-top: 20px;
+    border-top: 1px solid color-mix(in srgb, var(--catsa-cream) 30%, transparent);
+  }
   .hero p.sub {
-    font-size: 18px;
+    font-size: 16.5px;
     line-height: 1.6;
     color: var(--catsa-cream);
-    max-width: 46ch;
-    margin: 0 0 32px;
+    max-width: 38ch;
+    margin: 0 0 22px;
     opacity: 0.9;
   }
   .hero .btns {
     display: flex;
-    gap: 12px;
     flex-wrap: wrap;
-    justify-content: flex-start;
+    align-items: center;
+    gap: 12px 24px;
+  }
+  .hero .enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--catsa-cream);
+  }
+  .hero .enlace span {
+    transition: transform 0.3s var(--catsa-ease);
+  }
+  .hero .enlace:hover span {
+    transform: translateX(4px);
+  }
+  .hero .enlace:focus-visible {
+    outline: 2px solid var(--catsa-cream);
+    outline-offset: 3px;
+  }
+  @media (max-width: 900px) {
+    .hero .inner {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 120px 28px 96px;
+    }
+    /* En tableta y teléfono el texto ocupa casi todo el ancho y cae sobre el
+       sol del video: el velo de abajo sube más. */
+    .hero .bg .veil {
+      background:
+        linear-gradient(
+          to top,
+          color-mix(in srgb, var(--catsa-ink) 82%, transparent) 0%,
+          color-mix(in srgb, var(--catsa-ink) 45%, transparent) 45%,
+          transparent 70%
+        ),
+        linear-gradient(to bottom, color-mix(in srgb, var(--catsa-ink) 28%, transparent) 0%, transparent 20%);
+    }
   }
   @media (max-width: 600px) {
     .hero .inner {
       padding: 120px 24px 88px;
     }
-    .hero p.sub {
-      font-size: 16.5px;
-    }
-    /* En el teléfono el texto ocupa casi todo el ancho y cae sobre el sol del
-       video: el velo de abajo sube más. */
-    .hero .bg .veil {
-      background:
-        linear-gradient(
-          to top,
-          color-mix(in srgb, var(--catsa-ink) 85%, transparent) 0%,
-          color-mix(in srgb, var(--catsa-ink) 60%, transparent) 45%,
-          transparent 75%
-        ),
-        linear-gradient(to bottom, color-mix(in srgb, var(--catsa-ink) 30%, transparent) 0%, transparent 22%);
-    }
-    .hero .btns {
-      flex-direction: column;
-      align-self: stretch;
-    }
-    .hero .btns .btn {
-      justify-content: center;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero .enlace span {
+      transition: none;
     }
   }
   /* Pausa del video: 44×44 para el dedo, abajo a la derecha. */
@@ -651,248 +674,251 @@
       animation: none;
     }
   }
-  /* Guanacastequidad: la historia de la gente, sola. Foto grande y el texto al
-     centro de su altura. */
-  .split-sec {
+  /* Guanacastequidad: el título y el texto arriba, en dos columnas, y debajo
+     el carrusel a todo el ancho del contenido. */
+  .gq-sec {
     max-width: 1160px;
     margin: 0 auto;
-    padding: 96px 28px 64px;
+    padding: 104px 28px 96px;
+  }
+  .gq-cabeza {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 64px;
-    align-items: center;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: end;
+    gap: 24px 64px;
+    margin-bottom: 40px;
   }
-  .gq-foto {
+  .gq-cabeza .h2 {
+    max-width: 16ch;
+    margin: 0;
+    font-size: clamp(28px, 3.2vw, 40px);
+    line-height: 1.12;
+  }
+  /* Guanacastequidad: carrusel de fotos enteras (<CarruselFotos>). */
+  .carrusel {
+    position: relative;
+  }
+  /* Cada foto ocupa el 78 % del ancho: la siguiente asoma a la derecha e
+     invita a deslizar. A ese ancho, en su proporción (12:7), mide unos 530 px
+     de alto en escritorio y se ve entera. */
+  .car-pista {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .car-pista::-webkit-scrollbar {
+    display: none;
+  }
+  .car-foto {
+    flex: 0 0 78%;
+    margin: 0;
     overflow: hidden;
-    border-radius: 14px;
+    border-radius: 20px;
+    background: var(--catsa-cream-2);
+    scroll-snap-align: start;
   }
-  .gq-foto img {
+  .car-foto img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 5 / 4;
+    aspect-ratio: 12 / 7;
     object-fit: cover;
   }
-  .split-sec .h2 {
-    font-size: clamp(28px, 3vw, 36px);
-    line-height: 1.15;
+  /* La que no está al frente queda un poco apagada. Va en la figura: la
+     imagen ya tiene su transición de entrada (data-reveal="foto"). */
+  .car-foto {
+    transition: opacity 0.5s var(--catsa-ease);
+  }
+  .car-foto[aria-hidden="true"] {
+    opacity: 0.55;
+  }
+  .car-controles {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .car-pie {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 15px;
+    color: var(--catsa-muted);
+  }
+  .car-pie b {
+    margin-right: 10px;
+    font-family: var(--font-poppins);
+    font-weight: 600;
+    color: var(--catsa-green);
+  }
+  .car-flechas {
+    display: flex;
+    gap: 8px;
+  }
+  .car-puntos {
+    display: flex;
+    gap: 4px;
+  }
+  /* Punto visible de 8 px dentro de un botón de 24 px para el dedo. */
+  .car-punto {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+  }
+  .car-punto::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 999px;
+    background: var(--catsa-line);
+    transition:
+      background 0.3s var(--catsa-ease),
+      inset 0.3s var(--catsa-ease);
+  }
+  .car-punto[aria-current]::after {
+    inset: 8px 2px;
+    background: var(--catsa-green);
+  }
+  .car-flecha {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--catsa-line);
+    border-radius: 999px;
+    background: var(--catsa-paper);
+    font-size: 18px;
+    color: var(--catsa-green);
+    transition:
+      background 0.25s var(--catsa-ease),
+      color 0.25s var(--catsa-ease),
+      border-color 0.25s var(--catsa-ease);
+  }
+  .car-flecha:hover {
+    border-color: var(--catsa-green);
+    background: var(--catsa-green);
+    color: var(--catsa-cream);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .car-punto::after,
+    .car-flecha,
+    .car-foto {
+      transition: none;
+    }
+  }
+  @media (max-width: 600px) {
+    .car-foto {
+      flex-basis: 88%;
+    }
+    .car-pista {
+      gap: 10px;
+    }
+    .car-controles {
+      flex-wrap: wrap;
+    }
+    .car-pie {
+      flex-basis: 100%;
+      order: -1;
+    }
   }
   .gq-texto {
-    max-width: 52ch;
-    margin: 0 0 22px;
+    max-width: 56ch;
+    margin: 0 0 18px;
     font-size: 17px;
     line-height: 1.7;
     color: var(--catsa-body);
   }
 
-  /* Trabaje con nosotros, como una bolsa de empleo impresa: sin recuadro, el
-     título y la cifra de puestos en grande, y una fila por puesto entre líneas
-     finas que se llena de verde desde abajo al señalarla (<PuestosInicio>). */
+  /* Trabaje con nosotros: invitación a la izquierda y los cuatro beneficios a
+     la derecha (<EmpleoInicio>). Una línea arriba la separa de Guanacastequidad. */
   .empleo {
-    padding: 32px 28px 104px;
+    padding: 0 28px 112px;
   }
   .empleo-bloque {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 64px;
     max-width: 1160px;
     margin: 0 auto;
-  }
-  .empleo-cabeza {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 24px 64px;
-    padding-bottom: 36px;
+    padding-top: 88px;
+    border-top: 1px solid var(--catsa-line);
   }
   .empleo-titulo {
-    margin: 0;
-    max-width: 16ch;
+    margin: 0 0 14px;
     font-family: var(--font-poppins);
-    font-size: clamp(32px, 4vw, 52px);
-    font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1.12;
     color: var(--catsa-ink);
-    text-wrap: balance;
   }
-  .empleo-cuenta {
-    display: flex;
-    align-items: flex-end;
-    gap: 18px;
-    margin: 0;
-  }
-  .empleo-cifra {
-    font-family: var(--font-poppins);
-    font-size: clamp(88px, 10vw, 140px);
-    font-weight: 600;
-    line-height: 0.78;
-    letter-spacing: -0.05em;
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--catsa-green);
-  }
-  .empleo-cuenta-texto {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-width: 24ch;
-    font-family: var(--font-poppins);
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--catsa-green-d);
-  }
-  .empleo-cuenta-texto span {
-    font-family: var(--font-source-sans);
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 1.5;
-    color: var(--catsa-body);
-  }
-  .empleo-vacio {
-    max-width: 38ch;
-    margin: 0;
+  .empleo-intro {
+    max-width: 48ch;
+    margin: 0 0 28px;
     font-size: 17px;
-    line-height: 1.6;
+    line-height: 1.7;
     color: var(--catsa-body);
   }
-  .empleo-lista {
+  .empleo-beneficios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 2px solid var(--catsa-ink);
   }
-  .empleo-fila {
-    position: relative;
-    isolation: isolate;
+  .empleo-beneficios li {
     display: grid;
-    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 220px) minmax(0, 180px) 40px;
-    align-items: center;
-    gap: 6px 24px;
-    padding: 26px 12px;
-    border-bottom: 1px solid var(--catsa-line);
+    gap: 4px;
+    padding: 22px;
+    border: 1px solid var(--catsa-line);
+    border-radius: 18px;
+    background: var(--catsa-paper);
+  }
+  .eb-icono {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: var(--catsa-sprout-bg);
+    color: var(--catsa-green);
+  }
+  .eb-titulo {
+    font-family: var(--font-poppins);
+    font-size: 16.5px;
+    font-weight: 600;
     color: var(--catsa-ink);
-    text-decoration: none;
-    transition: color 0.35s var(--catsa-ease);
   }
-  /* El verde sube desde la línea de abajo. */
-  .empleo-fila::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--catsa-green-d);
-    transform: scaleY(0);
-    transform-origin: bottom;
-    transition: transform 0.45s var(--catsa-ease);
-  }
-  .empleo-fila:hover,
-  .empleo-fila:focus-visible {
-    color: var(--catsa-cream);
-  }
-  .empleo-fila:hover::before,
-  .empleo-fila:focus-visible::before {
-    transform: scaleY(1);
-  }
-  .ef-num {
-    font-family: var(--font-poppins);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--catsa-brown);
-    transition: color 0.35s var(--catsa-ease);
-  }
-  .ef-nombre {
-    font-family: var(--font-poppins);
-    font-size: clamp(20px, 2.2vw, 28px);
-    font-weight: 600;
-    line-height: 1.2;
-  }
-  .ef-dato {
-    font-size: 15px;
+  .eb-texto {
+    font-size: 14.5px;
+    line-height: 1.55;
     color: var(--catsa-muted);
-    transition: color 0.35s var(--catsa-ease);
-  }
-  .empleo-fila:is(:hover, :focus-visible) :is(.ef-num, .ef-dato) {
-    color: color-mix(in srgb, var(--catsa-cream) 80%, transparent);
-  }
-  .ef-ir {
-    justify-self: end;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--catsa-green);
-    transition:
-      color 0.35s var(--catsa-ease),
-      translate 0.35s var(--catsa-ease);
-  }
-  .empleo-fila:is(:hover, :focus-visible) .ef-ir {
-    color: var(--catsa-sprout);
-    translate: 6px 0;
-  }
-  /* Última fila: a todos los puestos, en verde y sin número. */
-  .empleo-todos {
-    grid-template-columns: 56px minmax(0, 1fr) 40px;
-  }
-  /* Sin números (ninguno o un solo puesto), las filas no dejan la columna. */
-  .empleo-lista:not([data-numerada]) .empleo-fila {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 220px) minmax(0, 180px) 40px;
-  }
-  .empleo-lista:not([data-numerada]) .empleo-todos {
-    grid-template-columns: minmax(0, 1fr) 40px;
-  }
-  .empleo-todos .ef-nombre {
-    grid-column: -3;
-    font-size: clamp(17px, 1.6vw, 20px);
-    color: var(--catsa-green);
-    transition: color 0.35s var(--catsa-ease);
-  }
-  .empleo-todos:is(:hover, :focus-visible) .ef-nombre {
-    color: inherit;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .empleo-fila::before,
-    .ef-ir {
-      transition: none;
-    }
   }
   @media (max-width: 900px) {
-    .split-sec {
+    .gq-sec {
+      padding: 72px 20px 64px;
+    }
+    .gq-cabeza {
       grid-template-columns: 1fr;
-      gap: 28px;
-      padding: 64px 28px 40px;
+      margin-bottom: 28px;
     }
     .empleo {
-      padding: 16px 20px 72px;
+      padding: 0 20px 80px;
     }
-    .empleo-cabeza {
+    .empleo-bloque {
       grid-template-columns: 1fr;
-      padding-bottom: 28px;
+      gap: 32px;
+      padding-top: 64px;
     }
-    /* En el celular: número y nombre arriba, área y lugar debajo. */
-    .empleo-fila {
-      grid-template-columns: 26px minmax(0, 1fr) 24px;
-      align-items: baseline;
-      gap: 2px 12px;
-      padding: 20px 4px;
-    }
-    .empleo-todos {
-      grid-template-columns: 26px minmax(0, 1fr) 24px;
-    }
-    .ef-num {
-      grid-row: 1;
-      font-size: 13px;
-    }
-    .ef-ir {
-      grid-column: 3;
-      grid-row: 1;
-    }
-    .ef-dato {
-      grid-column: 2;
-      font-size: 14px;
-    }
-    .empleo-lista:not([data-numerada]) :is(.empleo-fila, .empleo-todos) {
-      grid-template-columns: minmax(0, 1fr) 24px;
-    }
-    .empleo-lista:not([data-numerada]) .ef-dato {
-      grid-column: 1;
-    }
-    .empleo-lista:not([data-numerada]) .ef-ir {
-      grid-column: 2;
+  }
+  @media (max-width: 600px) {
+    .empleo-beneficios {
+      grid-template-columns: 1fr;
     }
   }
   /* Productos: los tres principales en una fila que se curva como un panorama

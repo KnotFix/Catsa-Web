@@ -13,7 +13,8 @@ import {
 } from "@/features/contenido/espacios";
 import { CargandoNoticias } from "@/features/noticias/components/lista-noticias";
 import { NoticiasInicio } from "@/features/noticias/components/noticias-inicio";
-import { CargandoPuestosInicio, PuestosInicio } from "@/features/puestos/components/puestos-inicio";
+import { EmpleoInicio } from "@/features/puestos/components/empleo-inicio";
+import { CarruselFotos } from "@/features/sitio/components/carrusel-fotos";
 import { PanelesAreas } from "@/features/sitio/components/paneles-areas";
 import { Portada } from "@/features/sitio/components/portada";
 import { ProductosInicio } from "@/features/sitio/components/productos-inicio";
@@ -157,33 +158,36 @@ export default function InicioPage() {
 
       <ConEspacio espacio={espacioInicioGuanacastequidad}>
         {({ antetitulo, titulo, texto, foto }) => {
-          // Sin foto en el panel, la del diseño.
-          const imagen = foto
-            ? { src: foto.url, alt: foto.alt, ancho: foto.ancho, alto: foto.alto }
-            : {
-                src: fotos.comida.src,
-                alt: fotos.comida.alt,
-                ancho: fotos.comida.ancho,
-                alto: fotos.comida.alto,
-              };
+          // Carrusel con escenas de la celebración de la Anexión; si el panel
+          // tiene foto, va primero.
+          const escenas = [
+            fotos.baile,
+            fotos.comida,
+            fotos.fiesta,
+            fotos.tope,
+            fotos.tradicion,
+            fotos.rancho,
+          ];
+          const lista = foto
+            ? [{ src: foto.url, alt: foto.alt, ancho: foto.ancho, alto: foto.alto }, ...escenas]
+            : escenas;
           return (
-            <section className="split-sec">
-              <div data-reveal="foto" className="gq-foto">
-                <Image
-                  src={imagen.src}
-                  alt={imagen.alt}
-                  width={imagen.ancho}
-                  height={imagen.alto}
-                  sizes="(max-width: 900px) 100vw, 640px"
-                />
+            // El texto arriba, en dos columnas, y el carrusel a todo el ancho debajo.
+            <section className="gq-sec">
+              <div className="gq-cabeza" data-reveal>
+                <div>
+                  <p className="lead-lab">{antetitulo}</p>
+                  <Titular className="h2" texto={titulo} />
+                </div>
+                <div>
+                  <p className="gq-texto">{texto}</p>
+                  <Link href="/sobre-nosotros" className="area-toque text-[15px] font-bold text-catsa-green">
+                    Conozca nuestra historia →
+                  </Link>
+                </div>
               </div>
-              <div data-reveal>
-                <p className="lead-lab">{antetitulo}</p>
-                <Titular className="h2 mb-5 max-w-[18ch]" texto={titulo} />
-                <p className="gq-texto">{texto}</p>
-                <Link href="/sobre-nosotros" className="area-toque text-[15px] font-bold text-catsa-green">
-                  Conozca nuestra historia →
-                </Link>
+              <div data-reveal="foto">
+                <CarruselFotos fotos={lista} etiqueta="Fotos de la celebración de la Anexión en CATSA" />
               </div>
             </section>
           );
@@ -192,11 +196,7 @@ export default function InicioPage() {
 
       {/* Empleo aparte de la historia: cada bloque dice una sola cosa. */}
       <section className="empleo">
-        <div className="empleo-bloque" data-reveal>
-          <Suspense fallback={<CargandoPuestosInicio />}>
-            <PuestosInicio />
-          </Suspense>
-        </div>
+        <EmpleoInicio />
       </section>
 
       <section className="rse-inicio">

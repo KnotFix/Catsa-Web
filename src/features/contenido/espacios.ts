@@ -17,8 +17,7 @@ export const espacioInicioHero = {
   porDefecto: {
     antetitulo: "Central Azucarera Tempisque",
     titulo: "Cultivamos Guanacaste desde 1975.",
-    texto:
-      "Empresa agroindustrial guanacasteca dedicada al cultivo y procesamiento de caña de azúcar y a la producción de azúcares y alcoholes.",
+    texto: "Azúcares y alcoholes de caña guanacasteca, desde Guardia de Liberia.",
   },
 };
 
