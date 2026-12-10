@@ -6,7 +6,7 @@
 | Repo        | Catsa-Web                         |
 | Entregable  | Rediseño de las páginas del sitio |
 | Responsable | KnotFix                           |
-| Actualizada | 2026-12-04                        |
+| Actualizada | 2026-12-10                        |
 | Depende de  | —                                 |
 
 ## Qué es
@@ -71,6 +71,17 @@ Revisión completa del diseño del sitio y del panel, anunciada para después de
   - Productos del inicio: entran una sola vez al aparecer y en el celular se deslizan de lado. "Ver producto" lleva a `/productos#<slug>`; el encabezado de la sección tiene "Ver todo el catálogo".
   - Barra del sitio sin los puntos verdes de Noticias y Trabaje con nosotros.
   - Revisión completa: franja de especificaciones en verde oscuro (contraste), tablas de especificaciones como tarjetas en móvil, botones y campos de 44 px en móvil, pestaña "Borradores" en plural en Noticias y Puestos del panel y teléfono de Contacto sin partirse.
+- 2026-12-05: Inicio y Comunidad (`48e2cca`, ya en `dev`): Inicio con productos sobre fondo claro con luces difusas y un tallo que se dibuja y los une; responsabilidad social en verde con el ícono de cada programa grande en la esquina de su tarjeta.
+- 2026-12-05: Productos, historia y listas vacías (`379cd2f`, ya en `dev`): productos en fila que se curva con matas de caña; historia de Guanacaste aparte de la bolsa de empleo con filas. El sitio ya no dice que no hay noticias o puestos cuando la API no responde, oculta las noticias del inicio si no hay y muestra qué hacer cuando una lista está vacía.
+- 2026-12-07: Barra y noticias (`628024a`, ya en `dev`): barra de navegación definitiva en píldora, sin el selector de variantes; las noticias sin foto ya no repiten la misma imagen; las noticias del inicio no quedan con el título sin tarjetas si la API tarda.
+- 2026-12-08: Menús y accesibilidad (`c598bf5`, ya en `dev`): el menú Nosotros se cierra al elegir una página y responde al teclado; menú móvil, ficha de producto y detalle de puesto más accesibles.
+- 2026-12-08: Portada y Sobre nosotros (`f4de182`, ya en `dev`): portada más simple, con el titular abajo a la izquierda y el ingenio al atardecer; Guanacastequidad en carrusel; invitación a trabajar sin lista de puestos; Nuestras áreas en cuatro capítulos con cifras y fotos; línea de tiempo con tarjetas más grandes; barra con desenfoque al bajar.
+- 2026-12-09: Fotos y encabezados (`ed7bba0`, ya en `dev`): 12 fotos nuevas de CATSA en Sobre nosotros, Cómo trabajamos y Comunidad; certificaciones entre líneas, sin tarjetas; encabezados que se funden con la página; título de las fases más corto; Productos sin barra de categorías (azúcar, miel, alcohol); productos del inicio que ya no empujan la página al pasar el mouse.
+- 2026-12-10: Panel y accesibilidad (`f229db4`, ya en `dev`):
+  - Panel en móvil: la barra fija de guardar del editor de noticias y del formulario de puestos ya no se desborda en el teléfono y queda bajo el encabezado móvil (top 68 px). Color y Orden con etiqueta visible en Categorías y Áreas. Buscadores del panel con botón de lupa (`components/shared/campo-busqueda.tsx`). Pestañas de Administración, Accesos y Cambios que bajan de línea en vez de cortarse. "Nuevo puesto" con título visible. Botón de borrar cada cifra al lado de la cifra.
+  - Accesibilidad: axe-core (WCAG 2.1 AA y buenas prácticas) sin violaciones en 31 páginas del sitio y del panel, a 390 y 1280 px. Se corrigieron el nombre de los paneles de áreas, el carrusel de fotos (recorrible con teclado, con `tabIndex` y `aria-label`), el encabezado móvil del panel como `<header>`, la barra lateral con `aria-label` y el foco visible del mapa.
+  - Los avisos de validación de los formularios del panel salen en español aunque el navegador esté en inglés (`components/shared/validacion-en-espanol.tsx`).
+  - Se borraron 31 reglas sin uso de `sitio.css`.
 
 ## Artefactos
 
@@ -83,9 +94,12 @@ Revisión completa del diseño del sitio y del panel, anunciada para después de
 - Commit `600bcbe` (panel: selector de medios, Categorías y Áreas). Archivos exactos no informados en el parte.
 - Commit `5818349` (ajustes del cliente): `public/sitio/logo/`, `src/components/sitio/logo-catsa.tsx`, `src/app/icon.png`, `src/app/apple-icon.png`, `src/app/globals.css`, `public/sitio/video/atardecer-*`, `src/features/sitio/components/fases.tsx`, `src/app/(sitio)/como-trabajamos/estilos.css`, `src/features/auth/server/allauth.ts`, `src/features/auth/server/dal.ts`.
 - Commit `c04f988` (fichas en panel, puestos en dos columnas, portada): `src/features/sitio/components/ficha-producto.tsx` y `panel-fichas.tsx` (nuevos), `catalogo-productos.tsx`, `productos-inicio.tsx`, `src/components/ui/sheet.tsx` (`overlayClassName`), `src/app/(sitio)/productos/estilos.css`, `src/app/(sitio)/productos/[slug]/` (borrada), `next.config.ts`, `src/app/sitemap.ts`, `src/features/puestos/components/detalle-puesto-panel.tsx` y `lista-seleccionable.tsx` (nuevos), `tarjeta-puesto.tsx`, `lista-puestos.tsx`, `src/app/(sitio)/puestos/page.tsx`, `src/app/(sitio)/inicio.css`, `src/app/(sitio)/page.tsx`, `src/app/(sitio)/sitio.css`, `src/components/layout/sitio/encabezado.tsx`, `src/config/sitio.ts`, `tabla-especificaciones.tsx`, `src/components/ui/button.tsx`, `input.tsx`, `select.tsx`, `README.md`.
+- Commits `48e2cca`, `379cd2f`, `628024a`, `c598bf5`, `f4de182` y `ed7bba0` (2026-12-05 a 2026-12-09). Archivos exactos no informados en el parte.
+- Commit `f229db4` (panel y accesibilidad): `src/components/shared/campo-busqueda.tsx` y `src/components/shared/validacion-en-espanol.tsx` (nuevos), `src/app/(sitio)/sitio.css`. Resto de archivos no informado en el parte.
 
 ## Notas
 
+- 2026-12-10: Falta probar con un lector de pantalla real y con un usuario de un solo módulo.
 - 2026-12-04: Se vio una vez un aviso de hidratación en `/productos` en escritorio, intermitente; no se pudo repetir. Queda en observación.
 - 2026-12-03: Pendiente de CATSA: el logo en vector (SVG, AI o EPS) y si tiene licencia web de la tipografía Gotham que pide el Libro de marca; mientras tanto se mantiene Poppins. Están como pendientes 11 y 12 en la bitácora técnica del cliente (versión 0.7, decisión D-021 y DD-011).
 - 2026-12-03: Las fotos de Comunidad (`/rse`) son de reemplazo temático, no muestran los programas mismos; conviene pedir a CATSA fotos de los programas.
