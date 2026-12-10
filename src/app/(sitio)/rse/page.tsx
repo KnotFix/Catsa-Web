@@ -6,7 +6,7 @@ import { Cierre } from "@/components/sitio/cierre";
 import { ConEspacio } from "@/features/contenido/components/con-espacio";
 import { espacioRseEncabezado, espacioRseCierre } from "@/features/contenido/espacios";
 import { Titular } from "@/components/sitio/titular";
-import { fondo, fotos } from "@/features/sitio/imagenes";
+import { fotos } from "@/features/sitio/imagenes";
 import { cn } from "@/lib/utils";
 import "./estilos.css";
 
@@ -105,11 +105,16 @@ export default function RsePage() {
           <div key={p.titulo} className={`pz-banda ${p.tono}`}>
             <div className={cn("pz", i % 2 === 1 && "flip")}>
               <div className="pz-visual">
-                <div
-                  className="pz-img"
-                  data-px="54"
-                  style={{ ...fondo(p.foto), backgroundPosition: p.encuadre ?? "center" }}
-                />
+                <div className="pz-img" data-px="54">
+                  <Image
+                    src={p.foto}
+                    alt=""
+                    fill
+                    sizes="(max-width: 900px) 100vw, 50vw"
+                    className="object-cover"
+                    style={{ objectPosition: p.encuadre ?? "center" }}
+                  />
+                </div>
                 <div className="gh" aria-hidden>
                   {String(i + 1).padStart(2, "0")}
                 </div>

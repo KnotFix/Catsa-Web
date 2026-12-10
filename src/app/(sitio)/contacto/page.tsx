@@ -6,6 +6,7 @@ import { espacioContactoEncabezado, espacioContactoCierre } from "@/features/con
 import { Titular } from "@/components/sitio/titular";
 import { correos, sedes, sitio } from "@/config/sitio";
 import { obtenerAjustes } from "@/features/contenido/ajustes";
+import { MapaDiferido } from "@/features/sitio/components/mapa-diferido";
 import "./estilos.css";
 
 export const metadata: Metadata = {
@@ -162,14 +163,7 @@ export default async function ContactoPage() {
               </article>
             ))}
           </div>
-          <iframe
-            className="mapa-planta"
-            src={mapaPlanta}
-            title={`Mapa: ${sedes[0].mapa}`}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            data-reveal
-          />
+          <MapaDiferido className="mapa-planta" src={mapaPlanta} titulo={`Mapa: ${sedes[0].mapa}`} />
         </div>
       </section>
 

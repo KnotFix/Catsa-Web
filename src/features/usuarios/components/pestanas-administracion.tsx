@@ -14,7 +14,7 @@ export function PestanasAdministracion({ activa }: { activa: (typeof PESTANAS)[n
   return (
     <nav
       aria-label="Administración"
-      className="mb-6 flex w-fit max-w-full gap-1 overflow-x-auto rounded-lg bg-card p-1"
+      className="mb-6 flex w-fit max-w-full flex-wrap gap-1 rounded-lg bg-card p-1"
     >
       {PESTANAS.map((p) => (
         <Link

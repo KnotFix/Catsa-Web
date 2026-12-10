@@ -1,10 +1,10 @@
+import { CampoBusqueda } from "@/components/shared/campo-busqueda";
 import { Suspense } from "react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { EstadoVacio } from "@/components/shared/estado-vacio";
 import { leerPagina, Paginacion } from "@/components/shared/paginacion";
-import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
@@ -58,14 +58,14 @@ async function Registro({ searchParams }: Pick<PageProps<"/admin/usuarios/acceso
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <nav aria-label="Tipo de evento" className="flex gap-1 rounded-lg bg-card p-1">
+        <nav aria-label="Tipo de evento" className="flex max-w-full flex-wrap gap-1 rounded-lg bg-card p-1">
           {[undefined, ...EVENTOS].map((e) => (
             <Link
               key={e ?? "todos"}
               href={enlace({ evento: e, pagina: undefined })}
               aria-current={evento === e ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-3 text-sm font-semibold movil:py-1.5",
+                "rounded-md px-3 py-3 text-sm font-semibold whitespace-nowrap movil:py-1.5",
                 evento === e ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
               )}
             >
@@ -75,8 +75,7 @@ async function Registro({ searchParams }: Pick<PageProps<"/admin/usuarios/acceso
         </nav>
         <form action="/admin/usuarios/accesos" className="w-full movil:w-72">
           {evento && <input type="hidden" name="evento" value={evento} />}
-          <Input
-            type="search"
+          <CampoBusqueda
             name="buscar"
             defaultValue={buscar}
             placeholder="Correo o IP"

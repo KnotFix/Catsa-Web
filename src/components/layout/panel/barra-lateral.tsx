@@ -12,7 +12,10 @@ import { MenuUsuario } from "./menu-usuario";
 // los mismos módulos se abren con el botón de menú (<MenuMovil>).
 export function BarraLateral() {
   return (
-    <aside className="hidden w-64 shrink-0 flex-col bg-sidebar px-4 py-6 text-sidebar-foreground tablet:flex">
+    <aside
+      aria-label="Panel administrativo"
+      className="hidden w-64 shrink-0 flex-col bg-sidebar px-4 py-6 text-sidebar-foreground tablet:flex"
+    >
       <div className="flex items-center gap-3 px-3">
         <LogoCatsa tono="blanco" alto={44} />
         <p className="text-xs text-sidebar-foreground/60">Panel administrativo</p>

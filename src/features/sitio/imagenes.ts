@@ -221,6 +221,3 @@ export const sellos = [
     alto: 119,
   },
 ] as const;
-
-/** Para fondos con CSS (tarjetas, mosaicos, parallax). */
-export const fondo = (src: string) => ({ backgroundImage: `url('${src}')` });

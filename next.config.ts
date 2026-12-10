@@ -4,7 +4,33 @@ import type { NextConfig } from "next";
 // desarrollo y en /media del mismo dominio en producción (Traefik lo enruta).
 const MEDIA_URL = process.env.MEDIA_URL ?? "http://localhost:8000";
 
+const desarrollo = process.env.NODE_ENV === "development";
+
+// CSP sin nonces: con Cache Components la página sale estática y un nonce
+// obligaría a renderizar cada visita (la guía de Next lo marca incompatible
+// con el prerender parcial). Por eso los scripts propios van con
+// 'unsafe-inline'; lo demás queda cerrado a nuestro dominio, al de las
+// imágenes subidas (MEDIA_URL) y al mapa de Google de Contáctenos.
+const politicaContenido = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${desarrollo ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' blob: data: ${new URL(MEDIA_URL).origin}`,
+  "font-src 'self'",
+  "media-src 'self'",
+  `connect-src 'self'${desarrollo ? " ws:" : ""}`,
+  "frame-src https://www.google.com https://maps.google.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(desarrollo ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
 const cabecerasSeguridad = [
+  { key: "Content-Security-Policy", value: politicaContenido },
+  // Solo tiene efecto sobre HTTPS; en local por http el navegador la ignora.
+  ...(desarrollo ? [] : [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }]),
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

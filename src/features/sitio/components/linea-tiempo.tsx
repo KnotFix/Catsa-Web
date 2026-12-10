@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Titular } from "@/components/sitio/titular";
-import { fondo } from "../imagenes";
+import Image from "next/image";
 
 export type Hito = { anio: string; antetitulo: string; titulo: string; texto: string; foto: string };
 
@@ -58,7 +58,14 @@ export function LineaTiempo({ hitos }: { hitos: Hito[] }) {
         <div key={h.anio} className={`tl-item ${i % 2 ? "right" : "left"}`}>
           <div className="tl-node" />
           <div className="tl-card">
-            <div className="cimg" style={fondo(h.foto)}>
+            <div className="cimg">
+              <Image
+                src={h.foto}
+                alt=""
+                fill
+                sizes="(max-width: 900px) 90vw, 480px"
+                className="object-cover"
+              />
               <span className="cy">{h.anio}</span>
             </div>
             <div className="cbody">

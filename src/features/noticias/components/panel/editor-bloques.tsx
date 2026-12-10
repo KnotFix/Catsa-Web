@@ -191,7 +191,10 @@ function ContenidoBloque({
             const cambiar = (cambio: Partial<typeof cifra>) =>
               onCambio({ ...bloque, items: bloque.items.with(i, { ...cifra, ...cambio }) });
             return (
-              <div key={i} className="grid items-end gap-3 movil:grid-cols-[10rem_1fr_auto]">
+              <div
+                key={i}
+                className="grid grid-cols-[1fr_auto] items-end gap-3 border-b pb-3 last:border-b-0 last:pb-0 movil:grid-cols-[10rem_1fr_auto] movil:border-b-0 movil:pb-0"
+              >
                 <Campo id={`${id}-valor-${i}`} etiqueta="Cifra" ayuda="Ej.: 2 400 ha">
                   <Input
                     id={`${id}-valor-${i}`}
@@ -200,7 +203,12 @@ function ContenidoBloque({
                     onChange={(e) => cambiar({ valor: e.target.value })}
                   />
                 </Campo>
-                <Campo id={`${id}-etiqueta-${i}`} etiqueta="Qué significa" ayuda="Ej.: listas para cosecha">
+                <Campo
+                  id={`${id}-etiqueta-${i}`}
+                  etiqueta="Qué significa"
+                  ayuda="Ej.: listas para cosecha"
+                  className="col-span-2 movil:col-span-1"
+                >
                   <Input
                     id={`${id}-etiqueta-${i}`}
                     maxLength={60}
@@ -215,7 +223,7 @@ function ContenidoBloque({
                   aria-label={`Quitar cifra ${i + 1}`}
                   disabled={bloque.items.length === 1}
                   onClick={() => onCambio({ ...bloque, items: bloque.items.filter((_, j) => j !== i) })}
-                  className="mb-5"
+                  className="col-start-2 row-start-1 mb-5 movil:col-start-auto movil:row-start-auto"
                 >
                   <Trash2 />
                 </Button>

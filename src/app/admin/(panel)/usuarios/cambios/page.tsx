@@ -1,10 +1,10 @@
+import { CampoBusqueda } from "@/components/shared/campo-busqueda";
 import { Suspense } from "react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { EstadoVacio } from "@/components/shared/estado-vacio";
 import { leerPagina, Paginacion } from "@/components/shared/paginacion";
-import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { descripcionModulos, MODULOS } from "@/config/modulos";
 import { CargandoPagina } from "@/features/auth/components/protegido";
@@ -73,7 +73,7 @@ async function Historial({ searchParams }: Pick<PageProps<"/admin/usuarios/cambi
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <nav aria-label="Módulo" className="flex max-w-full gap-1 overflow-x-auto rounded-lg bg-card p-1">
+        <nav aria-label="Módulo" className="flex max-w-full flex-wrap gap-1 rounded-lg bg-card p-1">
           {[undefined, ...MODULOS].map((m) => (
             <Link
               key={m ?? "todos"}
@@ -90,8 +90,7 @@ async function Historial({ searchParams }: Pick<PageProps<"/admin/usuarios/cambi
         </nav>
         <form action="/admin/usuarios/cambios" className="w-full movil:w-72">
           {modulo && <input type="hidden" name="modulo" value={modulo} />}
-          <Input
-            type="search"
+          <CampoBusqueda
             name="buscar"
             defaultValue={buscar}
             placeholder="Persona o elemento"

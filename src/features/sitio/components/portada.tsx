@@ -44,9 +44,17 @@ export function Portada({
   const [corriendo, setCorriendo] = useState(false);
   const [pausado, setPausado] = useState(false);
 
+  // El video arranca cuando la página terminó de cargar: antes competía con la
+  // foto de portada (el LCP) por la conexión, sobre todo en el celular.
   useEffect(() => {
     if (!usarVideo) return;
-    ref.current?.play().catch(() => setPausado(true));
+    const arrancar = () => void ref.current?.play().catch(() => setPausado(true));
+    if (document.readyState === "complete") {
+      arrancar();
+      return;
+    }
+    window.addEventListener("load", arrancar, { once: true });
+    return () => window.removeEventListener("load", arrancar);
   }, [usarVideo]);
 
   function alternar() {
@@ -81,7 +89,7 @@ export function Portada({
             muted
             loop
             playsInline
-            preload="auto"
+            preload="none"
             aria-hidden
             onPlaying={() => setCorriendo(true)}
           >

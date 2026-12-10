@@ -145,8 +145,8 @@ export function FormularioPuesto({
         iniciar(async () => void (await guardar()));
       }}
     >
-      <h1 className="sr-only">{puesto ? `Editar puesto: ${puesto.titulo}` : "Nuevo puesto"}</h1>
-      <div className="sticky top-0 z-10 -mx-8 -mt-8 flex flex-wrap items-center justify-between gap-3 border-b bg-catsa-field/95 px-8 py-3 backdrop-blur">
+      {puesto && <h1 className="sr-only">Editar puesto: {puesto.titulo}</h1>}
+      <div className="sticky top-[68px] z-10 -mx-4 -mt-4 flex flex-wrap items-center justify-between gap-3 border-b bg-catsa-field/95 px-4 py-3 backdrop-blur movil:-mx-6 movil:-mt-6 movil:px-6 tablet:top-0 tablet:-mx-8 tablet:-mt-8 tablet:px-8">
         <div className="flex items-center gap-3">
           <Button asChild variant="ghost" size="sm">
             <Link href="/admin/puestos">
@@ -233,6 +233,13 @@ export function FormularioPuesto({
           )}
         </div>
       </div>
+
+      {!puesto && (
+        <header className="-mb-2">
+          <h1 className="text-2xl text-catsa-ink">Nuevo puesto</h1>
+          <p className="mt-1 text-catsa-muted">Se guarda como borrador y nadie lo ve hasta que lo abra.</p>
+        </header>
+      )}
 
       {estado === "abierto" && (
         <p className="rounded-lg bg-catsa-amber-bg px-4 py-3 text-sm text-catsa-amber-ink">

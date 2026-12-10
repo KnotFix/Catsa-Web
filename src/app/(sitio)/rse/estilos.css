@@ -61,8 +61,6 @@
   .pz-img {
     position: absolute;
     inset: -14% 0;
-    background-size: cover;
-    background-position: center;
     will-change: transform;
   }
   .pz-visual .gh {

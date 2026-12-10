@@ -45,6 +45,11 @@
   outline-offset: 2px;
   border-radius: 4px;
 }
+/* Un iframe (el mapa) recibe :focus pero no :focus-visible. */
+:where(iframe):focus {
+  outline: 2px solid var(--catsa-green);
+  outline-offset: 2px;
+}
 
 /* Solo para lectores de pantalla. Sirve para dar nombre a una región cuando el
    diseño no lleva un título visible —los filtros de una página de listado, por
@@ -62,9 +67,7 @@
   border: 0;
 }
 
-/* Buttons — un nombre por variante, el mismo en el sitio y en el panel.
-   .btn-ghost significaba cosas opuestas en cada hoja (claro sobre oscuro aquí,
-   gris sobre claro allá); ahora son .btn-ondark y .btn-quiet. */
+/* Botones: un nombre por variante, el mismo en el sitio y en el panel. */
 .btn {
   font-size: 14px;
   font-weight: 600;
@@ -99,15 +102,7 @@
   box-shadow: 0 10px 24px color-mix(in srgb, var(--catsa-green) 28%, transparent);
   transform: translateY(-2px);
 }
-.btn-ondark {
-  border: 1.5px solid var(--catsa-sprout);
-  color: var(--catsa-cream);
-  background: transparent;
-}
-.btn-ondark:hover {
-  background: rgba(255, 255, 255, 0.12);
-  transform: translateY(-2px);
-}
+
 .btn-line {
   border: 1.5px solid var(--catsa-green);
   color: var(--catsa-green);
@@ -580,19 +575,7 @@
 .ph-crumb .sep {
   opacity: 0.5;
 }
-/* Ficha de dato bajo el título (fecha, autor, ubicación…). */
-.ph-meta {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin-top: 18px;
-  font-size: 14px;
-  color: var(--catsa-muted);
-}
-.ph-meta b {
-  font-weight: 600;
-  color: var(--catsa-ink);
-}
+
 /* La regla es de dos tramos: un trazo corto y macizo que ancla la columna de
    texto, y una prolongación punteada que se apaga hacia la derecha. Se dibuja
    de izquierda a derecha al cargar; el clip-path va en el contenedor para que
@@ -720,28 +703,6 @@
   }
 }
 
-.ph-pill {
-  margin-top: 24px;
-}
-.ph-pill .open-pill {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--catsa-green);
-  background: var(--catsa-sprout-bg);
-  border: 1px solid color-mix(in srgb, var(--catsa-green) 14%, transparent);
-  padding: 9px 16px;
-  border-radius: 22px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.ph-pill .open-pill .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--catsa-green);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--catsa-green) 15%, transparent);
-}
 /* Respiro tras el encabezado. Vive solo aquí: esta regla tiene especificidad
    (0,1,1) y ganaba siempre a los padding-top que cada página declaraba con una
    sola clase, así que aquellos cinco valores (96/90/88/88) eran código muerto
@@ -1108,68 +1069,6 @@
   color: var(--catsa-muted);
 }
 
-/* Colores de categoría de noticia. Son los mismos cuatro que el panel deja
-   elegir en admin/categorias.html, aquí como pareja texto/fondo para que el
-   par pase AA a 11px en negrita —el color de marca a secas no lo pasaba sobre
-   papel—. Una clase por categoría y no dos variantes genéricas: cuando esto lo
-   sirva un CMS, el color viaja del dato al CSS por --cat/--cat-bg. */
-.cat-institucional {
-  --cat: var(--catsa-green);
-  --cat-bg: var(--catsa-sprout-bg);
-}
-.cat-rse {
-  --cat: #7a4e23;
-  --cat-bg: #efe2cf;
-}
-.cat-operaciones {
-  --cat: #7a5410;
-  --cat-bg: #f7ebd3;
-}
-.cat-comunidad {
-  --cat: #33600f;
-  --cat-bg: #e8f0de;
-}
-
-/* Píldora de filtro · una sola. Había tres implementaciones del mismo patrón
-   visual con tres marcados y tres radios: .chip en noticias (span, radio 22),
-   .fbtn en puestos (button, radio 9) y .ptab en el panel (button, radio 10).
-   Es <button> y no <span>: se activa con Enter y lo anuncia el lector de
-   pantalla. aria-pressed dice cuál está puesto. */
-.pill {
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 8px 15px;
-  border-radius: 22px;
-  border: 1px solid var(--catsa-line);
-  color: var(--catsa-muted);
-  background: var(--catsa-paper);
-  cursor: pointer;
-  transition:
-    background 0.18s,
-    color 0.18s,
-    border-color 0.18s;
-}
-.pill:hover {
-  border-color: var(--catsa-green);
-  color: var(--catsa-green);
-}
-.pill[aria-pressed="true"] {
-  background: var(--catsa-green);
-  color: var(--catsa-cream);
-  border-color: var(--catsa-green);
-}
-.pill .ct {
-  opacity: 0.62;
-  font-weight: 600;
-  margin-left: 5px;
-}
-.pillrow {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
 /* Pestañas subrayadas · una sola definición. El explorador de productos y los
    ajustes del panel tenían el mismo componente con todos los números movidos
    un punto: gap 6/4, padding 14·18/12·16, tipo 14/13.5, subrayado a 12/10. */
@@ -1179,114 +1078,11 @@
   margin: 28px 0 0;
   border-bottom: 1px solid var(--catsa-line);
 }
-.tab {
-  font-family: var(--font-poppins);
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--catsa-muted);
-  background: none;
-  border: none;
-  padding: 14px 18px;
-  cursor: pointer;
-  position: relative;
-  transition: color 0.2s;
-  white-space: nowrap;
-}
-.tab:hover {
-  color: var(--catsa-ink);
-}
-.tab[aria-selected="true"] {
-  color: var(--catsa-green);
-}
-.tab[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: -1px;
-  height: 3px;
-  background: var(--catsa-green);
-  border-radius: 3px;
-}
+
 @media (max-width: 900px) {
   .tabs {
     overflow-x: auto;
   }
-}
-
-/* Compartir · lo usan la noticia y la ficha de vacante, que hasta ahora
-   repetían el componente y escribían a mano los dos colores de marca.
-   Son <button> y no <span>: hacen algo al pulsarlos. */
-.share {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.share b {
-  font-size: 13px;
-  color: var(--catsa-muted);
-  font-weight: 600;
-}
-.sbtn {
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 10px 15px;
-  border-radius: 9px;
-  border: 1px solid var(--catsa-line);
-  color: var(--catsa-ink);
-  background: var(--catsa-paper);
-  cursor: pointer;
-  transition:
-    background 0.18s,
-    border-color 0.18s,
-    color 0.18s;
-}
-.sbtn:hover {
-  border-color: var(--catsa-green);
-  color: var(--catsa-green);
-}
-.sbtn.fb {
-  border-color: #3b5998;
-  color: #3b5998;
-}
-.sbtn.fb:hover {
-  background: #3b5998;
-  color: var(--catsa-cream);
-}
-.sbtn.li {
-  border-color: #0a66c2;
-  color: #0a66c2;
-}
-.sbtn.li:hover {
-  background: #0a66c2;
-  color: var(--catsa-cream);
-}
-/* En columna, para la barra lateral de la vacante. */
-.share.col {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
-}
-
-/* Estado vacío · lo comparten los listados del sitio y las tablas del panel. */
-.empty {
-  text-align: center;
-  padding: 56px 24px;
-  color: var(--catsa-muted);
-  font-size: 15px;
-  border: 1px dashed var(--catsa-line);
-  border-radius: 14px;
-  background: var(--catsa-paper);
-}
-.empty strong {
-  display: block;
-  font-family: var(--font-poppins);
-  font-weight: 600;
-  font-size: 17px;
-  color: var(--catsa-ink);
-  margin-bottom: 6px;
 }
 
 /* ---------- Pie ----------

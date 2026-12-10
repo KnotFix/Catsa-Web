@@ -84,7 +84,14 @@ export function CarruselFotos({ fotos, etiqueta }: { fotos: Foto[]; etiqueta: st
         if (!e.currentTarget.contains(e.relatedTarget)) setPausado(false);
       }}
     >
-      <div className="car-pista" ref={pista} onTouchStart={() => setUsado(true)}>
+      {/* Con tabIndex se puede enfocar y recorrer con las flechas del teclado. */}
+      <div
+        className="car-pista"
+        ref={pista}
+        tabIndex={0}
+        aria-label="Fotos (use las flechas para recorrerlas)"
+        onTouchStart={() => setUsado(true)}
+      >
         {fotos.map((f, i) => (
           <figure
             key={f.src}

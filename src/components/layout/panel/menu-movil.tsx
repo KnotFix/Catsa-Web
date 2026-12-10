@@ -14,7 +14,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 export function MenuMovil({ children }: { children: ReactNode }) {
   const [abierto, setAbierto] = useState(false);
   return (
-    <div className="sticky top-0 z-40 flex items-center gap-3 bg-sidebar px-4 py-3 text-sidebar-foreground tablet:hidden">
+    <header className="sticky top-0 z-40 flex items-center gap-3 bg-sidebar px-4 py-3 text-sidebar-foreground tablet:hidden">
       {/* La ruta es dato de la petición en las páginas con [id]: va aparte y
           detrás de Suspense para no frenar el prerender del marco. */}
       <Suspense>
@@ -47,7 +47,7 @@ export function MenuMovil({ children }: { children: ReactNode }) {
         <LogoCatsa tono="blanco" alto={36} />
         <p className="text-xs text-sidebar-foreground/60">Panel administrativo</p>
       </div>
-    </div>
+    </header>
   );
 }
 

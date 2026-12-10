@@ -77,7 +77,6 @@ export function PanelesAreas() {
             key={a.nombre}
             href="/sobre-nosotros#areas"
             className={cn("panel", activo && "abierto")}
-            aria-label={`${a.nombre}: ${a.texto}`}
             onPointerEnter={() => conMouse() && setAbierto(i)}
             onFocus={() => setAbierto(i)}
             onClick={(e) => {
@@ -98,7 +97,8 @@ export function PanelesAreas() {
             <span className="panel-n" aria-hidden>
               {String(i + 1).padStart(2, "0")}
             </span>
-            <span className="panel-nombre-vertical" aria-hidden>
+            {/* Cerrado, el nombre vertical es lo que se ve y lo que se lee; abierto, se lee el cuerpo. */}
+            <span className="panel-nombre-vertical" aria-hidden={activo}>
               {a.nombre}
             </span>
             <span className="panel-cuerpo" aria-hidden={!activo}>

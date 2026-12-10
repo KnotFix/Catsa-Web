@@ -1,10 +1,10 @@
+import { CampoBusqueda } from "@/components/shared/campo-busqueda";
 import { Suspense } from "react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { EstadoVacio } from "@/components/shared/estado-vacio";
 import { leerPagina, Paginacion } from "@/components/shared/paginacion";
-import { Input } from "@/components/ui/input";
 import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { BotonSubir } from "@/features/medios/components/boton-subir";
@@ -69,8 +69,7 @@ async function Biblioteca({ searchParams }: Pick<PageProps<"/admin/medios">, "se
         </nav>
         <form action="/admin/medios" className="w-full movil:w-72">
           {tipo && <input type="hidden" name="tipo" value={tipo} />}
-          <Input
-            type="search"
+          <CampoBusqueda
             name="buscar"
             defaultValue={buscar}
             placeholder="Buscar"

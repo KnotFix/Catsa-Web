@@ -185,7 +185,7 @@ export function EditorNoticia({
   return (
     <div className="grid gap-8">
       <h1 className="sr-only">Editar noticia: {noticia.titulo || "sin título"}</h1>
-      <div className="sticky top-0 z-10 -mx-8 -mt-8 flex flex-wrap items-center justify-between gap-3 border-b bg-catsa-field/95 px-8 py-3 backdrop-blur">
+      <div className="sticky top-[68px] z-10 -mx-4 -mt-4 flex flex-wrap items-center justify-between gap-3 border-b bg-catsa-field/95 px-4 py-3 backdrop-blur movil:-mx-6 movil:-mt-6 movil:px-6 tablet:top-0 tablet:-mx-8 tablet:-mt-8 tablet:px-8">
         <div className="flex items-center gap-3">
           <Button asChild variant="ghost" size="sm">
             <Link href="/admin/noticias">

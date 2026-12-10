@@ -1,3 +1,4 @@
+import { CampoBusqueda } from "@/components/shared/campo-busqueda";
 import { Suspense } from "react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
@@ -7,7 +8,6 @@ import { EstadoVacio } from "@/components/shared/estado-vacio";
 import { leerPagina, Paginacion } from "@/components/shared/paginacion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
@@ -87,8 +87,7 @@ async function Listado({ searchParams }: Pick<PageProps<"/admin/noticias">, "sea
         </nav>
         <form action="/admin/noticias" className="w-full movil:w-72">
           {estado && <input type="hidden" name="estado" value={estado} />}
-          <Input
-            type="search"
+          <CampoBusqueda
             name="buscar"
             defaultValue={buscar}
             placeholder="Buscar"

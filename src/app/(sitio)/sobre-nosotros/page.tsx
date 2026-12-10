@@ -13,7 +13,7 @@ import {
 import { Titular } from "@/components/sitio/titular";
 import { CapitulosAreas } from "@/features/sitio/components/capitulos-areas";
 import { LineaTiempo, type Hito } from "@/features/sitio/components/linea-tiempo";
-import { fondo, fotos } from "@/features/sitio/imagenes";
+import { fotos } from "@/features/sitio/imagenes";
 import "./estilos.css";
 
 export const metadata: Metadata = {
@@ -296,7 +296,9 @@ export default function SobreNosotrosPage() {
       </section>
 
       <section className="mv">
-        <div className="mbg" data-px="70" style={fondo(fotos.camposAereo.src)} />
+        <div className="mbg" data-px="70">
+          <Image src={fotos.camposAereo.src} alt="" fill sizes="100vw" className="object-cover" />
+        </div>
         <div className="wrap">
           <ConEspacio espacio={espacioSobreMisionVision}>
             {({ mision, vision }) => (

@@ -122,28 +122,39 @@ function Fila({
         />
         {error && <p className="text-sm text-catsa-danger">{error}</p>}
       </div>
-      <Select value={datos.color} onValueChange={(color) => setDatos({ ...datos, color: color as Color })}>
-        <SelectTrigger aria-label="Color" className="w-full">
-          {/* El valor va explícito: Radix lo pinta solo después de abrir la lista una vez. */}
-          <SelectValue>
-            {datos.color && <Etiqueta color={datos.color}>{COLORES[datos.color]}</Etiqueta>}
-          </SelectValue>
-        </SelectTrigger>
-        <SelectContent>
-          {(Object.keys(COLORES) as Color[]).map((c) => (
-            <SelectItem key={c} value={c}>
-              <Etiqueta color={c}>{COLORES[c]}</Etiqueta>
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      <Input
-        aria-label="Orden"
-        type="number"
-        min={0}
-        value={datos.orden ?? 0}
-        onChange={(e) => setDatos({ ...datos, orden: Number(e.target.value) })}
-      />
+      {/* En el celular no hay títulos de columna: cada campo lleva el suyo a la vista. */}
+      <div className="grid gap-1">
+        <span aria-hidden className="text-xs font-semibold text-catsa-muted tablet:hidden">
+          Color
+        </span>
+        <Select value={datos.color} onValueChange={(color) => setDatos({ ...datos, color: color as Color })}>
+          <SelectTrigger aria-label="Color" className="w-full">
+            {/* El valor va explícito: Radix lo pinta solo después de abrir la lista una vez. */}
+            <SelectValue>
+              {datos.color && <Etiqueta color={datos.color}>{COLORES[datos.color]}</Etiqueta>}
+            </SelectValue>
+          </SelectTrigger>
+          <SelectContent>
+            {(Object.keys(COLORES) as Color[]).map((c) => (
+              <SelectItem key={c} value={c}>
+                <Etiqueta color={c}>{COLORES[c]}</Etiqueta>
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+      <div className="grid gap-1">
+        <span aria-hidden className="text-xs font-semibold text-catsa-muted tablet:hidden">
+          Orden
+        </span>
+        <Input
+          aria-label="Orden"
+          type="number"
+          min={0}
+          value={datos.orden ?? 0}
+          onChange={(e) => setDatos({ ...datos, orden: Number(e.target.value) })}
+        />
+      </div>
       {conVisible ? (
         <label htmlFor={`${prefijo}-visible`} className="flex items-center gap-2 text-sm">
           <Checkbox

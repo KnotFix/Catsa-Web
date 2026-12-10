@@ -1,3 +1,4 @@
+import { CampoBusqueda } from "@/components/shared/campo-busqueda";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -5,7 +6,6 @@ import { UserPlus } from "lucide-react";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { descripcionModulos } from "@/config/modulos";
 import { CargandoPagina } from "@/features/auth/components/protegido";
@@ -56,13 +56,7 @@ async function Listado({ searchParams }: Pick<PageProps<"/admin/usuarios">, "sea
   return (
     <>
       <form action="/admin/usuarios" className="mb-6 w-full movil:w-72">
-        <Input
-          type="search"
-          name="buscar"
-          defaultValue={texto}
-          placeholder="Buscar"
-          aria-label="Buscar usuarios"
-        />
+        <CampoBusqueda name="buscar" defaultValue={texto} placeholder="Buscar" aria-label="Buscar usuarios" />
       </form>
       <div className="rounded-xl border bg-card">
         <Table>
