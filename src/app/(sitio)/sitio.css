@@ -463,7 +463,7 @@
 /* Sin overflow:hidden: ya no hay foto que sangre y la loma del cierre necesita
    desbordar el borde inferior. */
 /* clip solo en horizontal: la retícula entra desplazada 18px (fxGrid) y
-   desbordaba la página; la costura de abajo sí tiene que salir del borde. */
+   desbordaba la página. */
 .ph {
   position: relative;
   isolation: isolate;
@@ -471,35 +471,19 @@
   padding: 118px 0 62px;
   overflow-x: clip;
 }
-/* Cierre del encabezado: en vez de un borde de filo a filo, la hairline se
-   apaga en los dos extremos y al centro se levanta en una loma con un punto
-   café en la cima. La línea nunca se parte: los 180px centrales los dibuja el
-   SVG y el degradado deja ese hueco transparente para que empalmen. El SVG
-   traza su tramo recto en y=15, el mismo centro vertical de la caja. */
+/* Cierre del encabezado: sin línea. Los últimos 140px se funden con el papel
+   (tapan el degradado y la retícula), así el encabezado pasa a la sección
+   siguiente sin un corte. Va sobre las capas de fondo y bajo el texto. */
 .ph::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -15px;
-  height: 30px;
+  bottom: 0;
+  height: 140px;
   z-index: 1;
   pointer-events: none;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 30'%3E%3Cpath d='M0 15H60c12 0 14-11 30-11s18 11 30 11h60' fill='none' stroke='%23E4DFD5' stroke-width='1'/%3E%3Ccircle cx='90' cy='4.6' r='2.6' fill='%238A5A2B'/%3E%3C/svg%3E")
-      center/180px 30px no-repeat,
-    linear-gradient(
-        90deg,
-        transparent 0,
-        var(--catsa-line) 13%,
-        var(--catsa-line) calc(50% - 90px),
-        transparent calc(50% - 90px),
-        transparent calc(50% + 90px),
-        var(--catsa-line) calc(50% + 90px),
-        var(--catsa-line) 87%,
-        transparent 100%
-      )
-      center/100% 1px no-repeat;
+  background: linear-gradient(to bottom, transparent, var(--catsa-paper));
 }
 /* Retícula: 22px es lo bastante abierta para leerse como textura y no como
    trama. La máscara diagonal la apaga sobre la columna de texto. */
@@ -517,8 +501,8 @@
   mask-image: linear-gradient(105deg, transparent 26%, #000 96%);
 }
 /* Degradado suave de la paleta: verde claro arriba a la derecha (detrás del
-   disco), ámbar tenue abajo a la izquierda, y al papel hacia la costura. Va en
-   su propia capa para poder entrar con la costura (ver .ph-fx .ph-degradado). */
+   disco), ámbar tenue abajo a la izquierda, y al papel hacia abajo. Va en
+   su propia capa para poder entrar sola (ver .ph-fx .ph-degradado). */
 .ph-degradado {
   position: absolute;
   inset: 0;
@@ -769,24 +753,6 @@
   .ph {
     padding: 104px 0 38px;
   }
-  /* La loma se estrecha a 120px: a 180px se comía media pantalla. */
-  .ph::after {
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Cpath d='M0 15H38c9 0 11-9 22-9s13 9 22 9h38' fill='none' stroke='%23E4DFD5' stroke-width='1'/%3E%3Ccircle cx='60' cy='6.4' r='2.4' fill='%238A5A2B'/%3E%3C/svg%3E")
-        center/120px 30px no-repeat,
-      linear-gradient(
-          90deg,
-          transparent 0,
-          var(--catsa-line) 10%,
-          var(--catsa-line) calc(50% - 60px),
-          transparent calc(50% - 60px),
-          transparent calc(50% + 60px),
-          var(--catsa-line) calc(50% + 60px),
-          var(--catsa-line) 90%,
-          transparent 100%
-        )
-        center/100% 1px no-repeat;
-  }
   /* En una columna la retícula quedaría bajo el título: se desvanece de arriba
      abajo, no en diagonal. */
   .ph::before {
@@ -829,7 +795,7 @@
 
      .ph-fx   entrada del encabezado al cargar (capas + palabras + icono)
      .words   titulares del cuerpo, palabra por palabra, al hacer scroll
-     .seam    el cierre de sección cosido, con el punto recorriendo la curva
+     [data-reveal]  lo que entra al hacer scroll
 
    Regla que no se rompe: todo el movimiento va dentro de
    prefers-reduced-motion:no-preference. Si el sistema pide menos movimiento,
@@ -984,8 +950,7 @@
   .ph-fx .rule {
     animation-delay: 0.74s;
   }
-  /* El degradado entra como la costura: de izquierda a derecha, con su misma
-     duración, retardo y curva mecánica. Un borde suave (la máscara) avanza
+  /* El degradado entra de izquierda a derecha, después del título. Un borde suave (la máscara) avanza
      sobre el papel en lugar de un corte duro. */
   .ph-fx .ph-degradado {
     -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
@@ -1119,213 +1084,6 @@
     .words:not(.on) .w > i {
       transform: translateY(112%);
     }
-  }
-}
-
-/* --- El cierre de sección, cosido a mano ---
-   El punto recorre exactamente la misma curva que la línea (offset-path sobre
-   el mismo path) mientras el trazo se dibuja detrás. Solo en escritorio; en
-   móvil manda el cierre de fondo de .ph::after, que ahí se ve igual y no gasta
-   un SVG. Se pone dentro de cualquier .ph, con o sin .ph-fx. */
-@media (min-width: 901px) {
-  /* El fondo se queda solo con los tramos rectos de los costados: los 380px
-     del centro los dibuja el SVG. La ventana se abre a ±188 y no a ±190, así
-     el degradado pasa 2px por debajo de las puntas del SVG y la juntura no
-     deja un píxel claro. */
-  .ph-fx::after,
-  .divider::after {
-    background: linear-gradient(
-        90deg,
-        transparent 0,
-        var(--catsa-line) 13%,
-        var(--catsa-line) calc(50% - 188px),
-        transparent calc(50% - 188px),
-        transparent calc(50% + 188px),
-        var(--catsa-line) calc(50% + 188px),
-        var(--catsa-line) 87%,
-        transparent 100%
-      )
-      center/100% 1px no-repeat;
-  }
-  .seam {
-    position: absolute;
-    left: 50%;
-    bottom: -15px;
-    translate: -50% 0;
-    width: 380px;
-    height: 30px;
-    z-index: 2;
-    pointer-events: none;
-  }
-  .seam svg {
-    display: block;
-    overflow: visible;
-  }
-  .seam .ln {
-    fill: none;
-    stroke: var(--catsa-line);
-    stroke-width: 1;
-  }
-  /* offset-distance:50% es la cima: ahí queda el punto si nadie lo anima. */
-  .seam .bead {
-    fill: var(--catsa-brown);
-    offset-distance: 50%;
-    offset-path: path("M0 15.5H160c12 0 14-11 30-11s18 11 30 11h160");
-    filter: drop-shadow(0 1px 2px rgba(138, 90, 43, 0.3));
-  }
-  .seam .pulse {
-    fill: none;
-    stroke: var(--catsa-brown);
-    stroke-width: 1;
-    opacity: 0;
-  }
-}
-@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-  /* Trazo y punto comparten duración, retardo y curva; por eso el punto va
-     siempre en la cabeza de la línea. En el 63% llega a la cima y se queda:
-     el tramo que falta se dibuja solo, ya sin aguja. La curva es la mecánica
-     (.33,0,.2,1) y no la de la casa: coser es un gesto de máquina. */
-  .seam .ln {
-    stroke-dasharray: 1;
-    animation: fxSew 1.5s 0.85s cubic-bezier(0.33, 0, 0.2, 1) both;
-  }
-  .seam .bead {
-    animation: fxBead 1.5s 0.85s cubic-bezier(0.33, 0, 0.2, 1) both;
-  }
-  @keyframes fxSew {
-    0% {
-      stroke-dashoffset: 1;
-    }
-    63% {
-      stroke-dashoffset: 0.5;
-    }
-    100% {
-      stroke-dashoffset: 0;
-    }
-  }
-  @keyframes fxBead {
-    0% {
-      offset-distance: 0%;
-      opacity: 0;
-    }
-    6% {
-      opacity: 1;
-    }
-    63%,
-    100% {
-      offset-distance: 50%;
-      opacity: 1;
-    }
-  }
-  /* Al aterrizar, un anillo se abre desde la cima y se apaga. Con forwards y
-     no both: con both, el estado inicial del keyframe se pinta durante el
-     retardo y el anillo se veía parado en la cima desde el segundo cero. */
-  .seam .pulse {
-    animation: fxPulse 0.9s 1.78s ease-out forwards;
-  }
-  @keyframes fxPulse {
-    from {
-      r: 3;
-      opacity: 0.5;
-    }
-    to {
-      r: 14;
-      opacity: 0;
-    }
-  }
-  /* Los costados aparecen cuando la costura ya pasó por el centro. */
-  .ph-fx::after {
-    animation: fxSides 0.7s 1.9s ease both;
-  }
-  @keyframes fxSides {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-}
-@media (max-width: 900px) {
-  .seam {
-    display: none;
-  }
-}
-@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
-  /* En móvil se mantiene el cierre de fondo, dibujándose del centro afuera. */
-  .ph-fx::after {
-    animation: fxSeam 0.9s 0.88s var(--catsa-ease) both;
-  }
-  @keyframes fxSeam {
-    from {
-      clip-path: inset(0 50% 0 50%);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-}
-
-/* Divisor entre secciones del cuerpo: la misma costura del encabezado, pero
-   disparada por scroll en vez de por la carga. <Movimiento> le pone .on al entrar en
-   pantalla. Se pone entre dos <section> y no dentro de ninguna. */
-.divider {
-  position: relative;
-  height: 30px;
-  margin: 0;
-  pointer-events: none;
-}
-/* Los tramos rectos de los costados, con el hueco central que rellena el SVG.
-   Bajo 901px el .seam se oculta y este ::after pasa a ser la línea entera. */
-.divider::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 30px;
-  margin-top: -15px;
-  pointer-events: none;
-  background: linear-gradient(
-      90deg,
-      transparent 0,
-      var(--catsa-line) 13%,
-      var(--catsa-line) 87%,
-      transparent 100%
-    )
-    center/100% 1px no-repeat;
-}
-.divider .seam {
-  top: 50%;
-  bottom: auto;
-  translate: -50% -50%;
-}
-@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-  /* En pausa hasta que el divisor entra en pantalla. El retardo se pone a 0:
-     el del encabezado (0,85s) existe para dejar pasar la entrada del título,
-     y aquí no hay entrada que esperar. */
-  .divider .ln,
-  .divider .bead {
-    animation-delay: 0s;
-    animation-play-state: paused;
-  }
-  .divider.on .ln,
-  .divider.on .bead {
-    animation-play-state: running;
-  }
-  .divider .pulse {
-    animation: none;
-  }
-  .divider.on .pulse {
-    animation: fxPulse 0.9s 0.93s ease-out forwards;
-  }
-  /* Los costados, igual que en el encabezado, entran detrás de la aguja. */
-  .divider::after {
-    opacity: 0;
-    transition: opacity 0.7s 1.05s ease;
-  }
-  .divider.on::after {
-    opacity: 1;
   }
 }
 
@@ -2125,70 +1883,6 @@
   }
   .bc-pie {
     font-size: 14px;
-  }
-}
-
-/* Tarjetas con sombreado (certificaciones), a la manera de knotfix.com: sombra
-   en capas, un brillo verde arriba (::before) y una luz que sigue al puntero
-   (::after, con --fx/--fy que escribe <Foco>). Sin puntero fino queda la sombra. */
-.foco {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--catsa-paper);
-  border: 1px solid var(--catsa-line);
-  box-shadow:
-    0 1px 2px color-mix(in srgb, var(--catsa-ink) 5%, transparent),
-    0 8px 24px -12px color-mix(in srgb, var(--catsa-ink) 18%, transparent);
-  /* opacity: si la tarjeta también entra con [data-reveal], esta lista reemplaza la suya. */
-  transition:
-    opacity 0.6s var(--catsa-ease),
-    transform 0.35s var(--catsa-ease),
-    box-shadow 0.35s var(--catsa-ease),
-    border-color 0.35s var(--catsa-ease);
-}
-.foco::before,
-.foco::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-.foco::before {
-  background: radial-gradient(
-    80% 70% at 50% -20%,
-    color-mix(in srgb, var(--catsa-sprout) 35%, transparent),
-    transparent 70%
-  );
-}
-.foco::after {
-  background: radial-gradient(
-    260px circle at var(--fx, 50%) var(--fy, -200px),
-    color-mix(in srgb, var(--catsa-green) 14%, transparent),
-    transparent 65%
-  );
-  opacity: 0;
-  transition: opacity 0.35s var(--catsa-ease);
-}
-@media (hover: hover) {
-  .foco:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--catsa-green) 30%, var(--catsa-line));
-    box-shadow:
-      0 2px 4px color-mix(in srgb, var(--catsa-ink) 6%, transparent),
-      0 28px 48px -20px color-mix(in srgb, var(--catsa-green) 35%, transparent);
-  }
-  /* La luz se enciende en todo el grupo: así se ve pasar de una tarjeta a otra. */
-  :hover > .foco::after,
-  .foco:hover::after {
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .foco,
-  .foco:hover {
-    transform: none;
   }
 }
 

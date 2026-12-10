@@ -1,7 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { fotos, type Foto } from "../imagenes";
 
 /**
  * Las siete fases de Cómo trabajamos.
@@ -204,6 +206,18 @@ export function Fases() {
                 <div className="st-num">FASE {numero(i)}</div>
                 <h3>{f.titulo}</h3>
                 <p>{f.texto}</p>
+                {f.foto && (
+                  <div className="fase-foto" data-reveal="foto">
+                    <Image
+                      src={f.foto.src}
+                      alt={f.foto.alt}
+                      width={f.foto.ancho}
+                      height={f.foto.alto}
+                      sizes="(max-width: 900px) 90vw, 440px"
+                      style={{ objectPosition: f.encuadre ?? "center" }}
+                    />
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -261,8 +275,17 @@ function medir(cont: HTMLElement): Trazo {
   return { d, ancho, alto, movil, nodos };
 }
 
-const FASES = [
+/** Algunas fases llevan una foto de CATSA bajo el texto; encuadre la centra en 4:3. */
+const FASES: {
+  titulo: string;
+  texto: string;
+  ilustracion: ReactNode;
+  insignia: ReactNode;
+  foto?: Foto;
+  encuadre?: string;
+}[] = [
   {
+    foto: fotos.carretas,
     titulo: "Cosecha",
     texto:
       "Todo empieza en el cañal. De diciembre a principios de abril cosechamos la caña, el 95 % con máquinas que la cortan en trozos y la limpian. Al llegar al ingenio se pesa y se muestrea con un Core Sampler para medir su azúcar y sus impurezas.",
@@ -284,6 +307,7 @@ const FASES = [
     ),
   },
   {
+    foto: fotos.canas,
     titulo: "Molienda",
     texto:
       "Picadoras y una desfibradora abren la caña y un tándem de seis molinos extrae su jugo: 7.500 toneladas de caña al día. El bagazo que queda alimenta las calderas que dan vapor y energía a toda la planta.",
@@ -348,6 +372,8 @@ const FASES = [
     ),
   },
   {
+    foto: fotos.azucarCuchara,
+    encuadre: "50% 70%",
     titulo: "Refinación",
     texto:
       "En la refinería, el azúcar blanco se disuelve, se decolora con carbón activado y pasa por doble filtración antes de cristalizar de nuevo. Así se obtienen los refinos, hasta el de 35 UI de color.",

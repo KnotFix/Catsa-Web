@@ -55,6 +55,8 @@ const PUENTES = [
       "Paradas de autobús de Irigaray",
     ],
     foto: fotos.desarrolloComunal.src,
+    // La vecina en bicicleta va a la izquierda de la foto.
+    encuadre: "30% 50%",
   },
   {
     programa: "Programa de Reforestación y Voluntariado",
@@ -103,7 +105,11 @@ export default function RsePage() {
           <div key={p.titulo} className={`pz-banda ${p.tono}`}>
             <div className={cn("pz", i % 2 === 1 && "flip")}>
               <div className="pz-visual">
-                <div className="pz-img" data-px="54" style={fondo(p.foto)} />
+                <div
+                  className="pz-img"
+                  data-px="54"
+                  style={{ ...fondo(p.foto), backgroundPosition: p.encuadre ?? "center" }}
+                />
                 <div className="gh" aria-hidden>
                   {String(i + 1).padStart(2, "0")}
                 </div>

@@ -26,13 +26,25 @@ export const fotos = {
   rotulo: foto("empresa/rotulo", "Colaboradores de CATSA junto al rótulo de la entrada", 1920, 1280),
   equipo: foto("empresa/equipo", "Equipo de colaboradores de CATSA", 556, 460),
   plantaAerea: foto("empresa/planta-aerea", "Vista aérea del ingenio de CATSA", 1200, 600),
+  ingenioAereo: foto(
+    "empresa/ingenio-aereo",
+    "Vista aérea del ingenio de CATSA, con los cañales y la llanura guanacasteca al fondo",
+    1920,
+    1080,
+  ),
   laboratorio: foto("empresa/laboratorio", "Colaboradoras empacando muestras en la planta", 1920, 1080),
 
   // Áreas
-  administracion: foto("areas/administracion", "Oficinas del Área Administrativa de CATSA", 960, 638),
-  agricola: foto("areas/agricola", "Cosechadora y carreta en un lote de caña", 960, 720),
-  industrial: foto("areas/industrial", "Edificio de la fábrica de azúcar de CATSA", 960, 540),
-  taller: foto("areas/taller", "Tractor del Taller de Maquinaria en el campo", 960, 638),
+  // Las cuatro primeras son de la entrega de CATSA de diciembre de 2026.
+  administracion: foto(
+    "areas/administracion-oficinas",
+    "Oficinas de CATSA entre árboles, con las montañas de Guanacaste al fondo",
+    1920,
+    1080,
+  ),
+  agricola: foto("areas/agricola-riego", "Pivote de riego sobre un lote de caña joven", 1920, 1080),
+  industrial: foto("areas/industrial-fabrica", "La fábrica de azúcar de CATSA al atardecer", 1280, 960),
+  taller: foto("areas/taller-cosechadoras", "Cosechadoras de caña de CATSA en fila en el taller", 1600, 1200),
   maquinaria: foto("areas/maquinaria-agricola", "Maquinaria agrícola de CATSA en un cañal", 960, 540),
   refineria: foto("areas/refineria", "Edificio de la Refinería de CATSA", 1200, 650),
   destileria: foto("areas/destileria", "Torre de la Destilería de CATSA", 1200, 650),
@@ -47,6 +59,11 @@ export const fotos = {
     900,
   ),
   soldadura: foto("areas/soldadura", "Soldador del Taller de Maquinaria", 1920, 2880),
+
+  // Proceso (Cómo trabajamos), de la entrega de CATSA.
+  carretas: foto("proceso/carretas-cana", "Carretas cargadas de caña cosechada, en fila", 1920, 1080),
+  canas: foto("proceso/canas-cortadas", "Trozos de caña de azúcar recién cortados", 600, 800),
+  azucarCuchara: foto("proceso/azucar-cuchara", "Azúcar blanco cayendo de una cuchara de madera", 500, 736),
 
   // Productos
   azucarCrudo: foto("productos/azucar-crudo", "Azúcar crudo en una pala", 1000, 600),
@@ -69,17 +86,15 @@ export const fotos = {
   ),
   miel: foto("productos/miel", "Miel de caña", 1000, 600),
 
-  // Responsabilidad social
-  // Las cuatro de los programas son de la entrega de CATSA (no hay fotos de cada
-  // programa): agua para salud, equipo en el campo, un colaborador y el río.
-  salud: foto("rse/laguna-armadillo", "Laguna Armadillo rodeada de bosque seco", 900, 1120),
-  saludAsada: foto("rse/salud-asada", "Placa del terreno de la ASADA financiado por CATSA", 320, 240),
-  educacion: foto(
-    "rse/equipo-campo",
-    "Colaboradores de CATSA conversando en un lote recién preparado",
-    900,
-    1120,
+  // Responsabilidad social: una foto por programa, de la entrega de CATSA.
+  salud: foto(
+    "rse/salud-consultorio",
+    "Odontóloga y colaborador de CATSA en el consultorio dental",
+    1920,
+    1440,
   ),
+  saludAsada: foto("rse/salud-asada", "Placa del terreno de la ASADA financiado por CATSA", 320, 240),
+  educacion: foto("rse/educacion-lectura", "Estudiante leyendo su libro de Español", 960, 1280),
   educacionLibros: foto(
     "rse/educacion-libros",
     "Estudiantes con sus libros del programa Libros para Todos",
@@ -87,12 +102,17 @@ export const fotos = {
     366,
   ),
   desarrolloComunal: foto(
-    "rse/colaborador-bicicleta",
-    "Colaborador de CATSA con su bicicleta a la orilla de un cañal",
-    900,
-    1120,
+    "rse/comunidad-puente",
+    "Vecina cruzando en bicicleta un puente peatonal",
+    1920,
+    1280,
   ),
-  reforestacion: foto("rse/rio-colorado", "El río Colorado entre el bosque, junto a los cañales", 900, 1120),
+  reforestacion: foto(
+    "rse/arbol-canal",
+    "Árbol frondoso a la orilla de un canal, entre los cañales",
+    1920,
+    1080,
+  ),
   voluntariado: foto("rse/voluntariado", "Grupo de voluntarios de Gente CATSA", 550, 270),
 
   // Ambiente

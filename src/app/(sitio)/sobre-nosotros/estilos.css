@@ -24,6 +24,28 @@
     line-height: 1.8;
     margin-bottom: 18px;
   }
+  /* El ingenio desde el aire, de borde a borde del contenido. */
+  .sn-foto {
+    margin-top: 56px;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .sn-foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+  }
+  @media (max-width: 600px) {
+    .sn-foto {
+      margin-top: 32px;
+      border-radius: 14px;
+    }
+    .sn-foto img {
+      aspect-ratio: 4 / 3;
+    }
+  }
   /* Historia · timeline animada */
   /* clip: en móvil las tarjetas entran desde la derecha y desbordarían la página. */
   .hist {

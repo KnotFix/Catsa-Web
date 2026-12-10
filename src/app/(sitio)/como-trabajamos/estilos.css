@@ -3,18 +3,28 @@
        fondo distinto al del panel bajo el mismo nombre.
        Las fases usan el prefijo .fase-: `ph-` es el del encabezado de página y
        tener .fase-step junto a .ph-copy invitaba a confundirlos. */
+  /* El título abre las fases: en dos líneas y, debajo, una línea punteada que
+     baja hasta donde se juntan las dos mitades del recorrido (el centro). */
   .cw-intro {
-    padding-bottom: 20px;
+    padding-bottom: 0;
     text-align: center;
   }
   .cw-intro h2 {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: clamp(28px, 3.6vw, 42px);
+    font-size: clamp(26px, 3vw, 36px);
     color: var(--catsa-green);
-    max-width: 22ch;
+    max-width: 30ch;
     margin: 14px auto 0;
-    line-height: 1.18;
+    line-height: 1.2;
+  }
+  .cw-intro .wrap::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 72px;
+    margin: 28px auto 0;
+    border-left: 1.5px dashed color-mix(in srgb, var(--catsa-brown) 35%, transparent);
   }
   /* Índice lateral */
   .fase-idx {
@@ -83,6 +93,18 @@
     background: linear-gradient(90deg, var(--fase-fondo) 50%, white 50%);
     transition: --fase-fondo 0.9s var(--catsa-ease);
   }
+  /* Las dos mitades no empiezan con un filo: salen del papel en los primeros
+     180px. Va bajo el contenido (.grid lleva z-index 1). */
+  .phases::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 180px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, var(--catsa-paper), transparent);
+  }
   .phases[data-fase="1"] {
     --fase-fondo: var(--fase-1);
   }
@@ -127,6 +149,7 @@
   }
   .phases .grid {
     position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
     max-width: 1360px;
@@ -390,6 +413,20 @@
     line-height: 1.75;
     max-width: 44ch;
   }
+  .fase-foto {
+    max-width: 440px;
+    margin-top: 28px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px color-mix(in srgb, var(--catsa-green-d) 12%, transparent);
+  }
+  .fase-foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
   /* .cw-close borrado: otra versión más del CTA de cierre, sin uso. */
   @media (max-width: 900px) {
     /* En móvil no hay mapa: fondo blanco y cada insignia toma el tono de su
@@ -397,8 +434,10 @@
     .phases {
       background: white;
     }
+    /* minmax(0, 1fr): con 1fr la columna tomaba el ancho mínimo del contenido y a
+       320px la página se corría 3px de lado. */
     .phases .grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .fase-visual {
       display: none;
@@ -450,7 +489,11 @@
   /* Blanco sencillo, con una línea que la separa de las fases; la política
      que sigue va en verde oscuro. */
   .certs-ct {
-    background: #fff;
+    --fondo-cert: #fff;
+    --linea-cert: color-mix(in srgb, var(--catsa-green) 16%, var(--catsa-line));
+    background: var(--fondo-cert);
+    /* Las líneas horizontales cruzan toda la pantalla: sin scroll lateral. */
+    overflow-x: clip;
     border-top: 1px solid var(--catsa-line);
     padding: 96px 0;
     scroll-margin-top: 80px;
@@ -479,59 +522,103 @@
       padding-block: 64px;
     }
   }
+  /* Las dos verticales de los lados, que se alargan arriba y abajo de la
+     lista y se desvanecen en las puntas. */
   .clist {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
+    position: relative;
   }
-  /* Fondo, borde, sombra y luz al pasar: .foco (sitio.css). */
+  .clist::before {
+    content: "";
+    position: absolute;
+    inset: -72px 0;
+    border-inline: 1px solid var(--linea-cert);
+    mask-image: linear-gradient(transparent, black 72px, black calc(100% - 72px), transparent);
+    pointer-events: none;
+  }
   .crow {
+    --corte: 300px;
+    position: relative;
     display: grid;
-    grid-template-columns: 300px 1fr;
-    border-radius: 20px;
+    grid-template-columns: var(--corte) 1fr;
     scroll-margin-top: 110px;
   }
-  .crow::before {
+  /* La línea de arriba de cada renglón (y la del final) va de borde a borde
+     de la pantalla y se desvanece hacia los lados. */
+  .crow::before,
+  .crow-fin::before {
     content: "";
     position: absolute;
     top: 0;
-    bottom: 0;
-    left: 0;
-    width: 4px;
-    background: linear-gradient(var(--catsa-sprout), var(--catsa-green));
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 0.3s;
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--linea-cert) 12%,
+      var(--linea-cert) 88%,
+      transparent
+    );
   }
-  .crow:hover::before {
-    transform: scaleY(1);
+  .crow-fin {
+    --corte: 300px;
+    position: relative;
+    height: 0;
+  }
+  /* Un punto en cada cruce: los dos lados y la vertical junto al logo. */
+  .cpunto {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--catsa-sprout);
+    box-shadow: 0 0 0 6px var(--fondo-cert);
+    translate: -50% -50%;
+    transition:
+      background 0.3s var(--catsa-ease),
+      scale 0.3s var(--catsa-ease);
+  }
+  .cpunto:nth-of-type(1) {
+    left: 0;
+  }
+  .cpunto:nth-of-type(2) {
+    left: var(--corte);
+  }
+  .cpunto:nth-of-type(3) {
+    left: 100%;
+  }
+  .crow:hover .cpunto {
+    background: var(--catsa-green);
+    scale: 1.3;
   }
   .crow .logo {
-    background: var(--catsa-sprout-bg);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    padding: 48px 40px;
   }
   .crow .logo img {
     max-height: 120px;
-    max-width: 200px;
+    max-width: 190px;
     width: auto;
     height: auto;
+    /* Algunos sellos (Kosher) traen fondo blanco. */
+    mix-blend-mode: multiply;
   }
   .crow .cb {
-    padding: 40px 44px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    padding: 52px 56px;
+    border-left: 1px solid var(--linea-cert);
   }
   .crow .num {
     font-family: var(--font-poppins);
     font-weight: 700;
-    font-size: 13px;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--catsa-brown);
-    letter-spacing: 0.05em;
-    margin-bottom: 8px;
+    margin: 0 0 8px;
   }
   /* h3: cuelgan del h2 de la sección. */
   .crow h3 {
@@ -545,8 +632,15 @@
     font-size: 16px;
     color: var(--catsa-muted);
     line-height: 1.65;
-    margin-bottom: 20px;
-    max-width: 70ch;
+    margin-bottom: 18px;
+    max-width: 68ch;
+  }
+  .crow .alcance {
+    font-size: 14.5px;
+    color: var(--catsa-ink);
+  }
+  .crow .alcance b {
+    color: var(--catsa-green);
   }
   .cert-link {
     font-weight: 700;
@@ -555,10 +649,10 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    align-self: flex-start;
+    min-height: 44px;
   }
   .cert-link .arw {
-    transition: transform 0.2s;
+    transition: transform 0.25s var(--catsa-ease);
   }
   .cert-link:hover .arw {
     transform: translateX(5px);
@@ -568,20 +662,26 @@
       grid-template-columns: 1fr;
     }
     .crow .logo {
-      padding: 32px;
-      min-height: 150px;
+      justify-content: flex-start;
+      padding: 36px 24px 0;
+    }
+    .crow .logo img {
+      max-height: 80px;
     }
     .crow .cb {
-      padding: 28px;
+      padding: 24px 24px 40px;
+      border-left: 0;
+    }
+    /* Sin la vertical del logo: solo los puntos de los lados. */
+    .cpunto:nth-of-type(2) {
+      display: none;
     }
   }
-  .crow .alcance {
-    font-size: 14.5px;
-    color: var(--catsa-ink);
-    margin-top: 10px;
-  }
-  .crow .alcance b {
-    color: var(--catsa-green);
+  @media (prefers-reduced-motion: reduce) {
+    .cert-link .arw,
+    .cpunto {
+      transition: none;
+    }
   }
   /* Política de calidad e inocuidad, tal como la publica CATSA. */
   .politica {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Award, HeartHandshake, Lightbulb, ListChecks, ShieldCheck } from "lucide-react";
 import { BandaCifras, type Cifra } from "@/components/sitio/banda-cifras";
 import { CabeceraPagina } from "@/components/sitio/cabecera-pagina";
@@ -218,6 +219,17 @@ export default function SobreNosotrosPage() {
               desarrollo comunal.
             </p>
           </div>
+        </div>
+        <div className="wrap">
+          <figure className="sn-foto" data-reveal="foto">
+            <Image
+              src={fotos.ingenioAereo.src}
+              alt={fotos.ingenioAereo.alt}
+              width={fotos.ingenioAereo.ancho}
+              height={fotos.ingenioAereo.alto}
+              sizes="(max-width: 1160px) 100vw, 1104px"
+            />
+          </figure>
         </div>
       </section>
 

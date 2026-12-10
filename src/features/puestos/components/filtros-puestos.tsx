@@ -54,7 +54,10 @@ export async function FiltrosPuestos({ elegidos }: { elegidos: FiltrosElegidos }
 function Grupo({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <nav aria-label={titulo} className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 w-20 text-sm font-semibold text-catsa-muted">{titulo}</span>
+      {/* En el teléfono el nombre va en su propia línea: al lado, las opciones se partían en filas desparejas. */}
+      <span className="mr-1 basis-full text-sm font-semibold text-catsa-muted movil:w-20 movil:basis-auto">
+        {titulo}
+      </span>
       {children}
     </nav>
   );

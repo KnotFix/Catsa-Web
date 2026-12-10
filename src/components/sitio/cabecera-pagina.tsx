@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { Route } from "next";
 import Link from "next/link";
-import { Costura } from "./costura";
 import { PorPalabras } from "./titular";
 
 /**
@@ -83,7 +82,6 @@ export function CabeceraPagina({
           </div>
         </div>
       </div>
-      <Costura />
     </section>
   );
 }

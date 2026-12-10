@@ -9,7 +9,6 @@ import { usePathname } from "next/navigation";
  *   [data-reveal]  entra al aparecer y vuelve a entrar si se regresa a él bajando
  *                  (la cascada entre hermanos la pone el CSS; ="foto" se destapa)
  *   .words         titulares palabra por palabra (los parte <Titular>), igual
- *   .divider       la costura entre secciones
  *   [data-count]   cifra que sube hasta su valor
  *   [data-px]      capa con parallax respecto al centro de la pantalla
  *   .ph-fx         la composición del encabezado sigue al puntero
@@ -50,9 +49,8 @@ export function Movimiento() {
       );
     const ioReveal = alternar(0.16);
     const ioPalabras = alternar(0.3);
-    const ioDivisor = encender(0.6, (el) => el.classList.add("on"));
     const ioCifra = encender(0.5, (el) => subir(el as HTMLElement, reducido));
-    limpiezas.push(() => [ioReveal, ioPalabras, ioDivisor, ioCifra].forEach((io) => io.disconnect()));
+    limpiezas.push(() => [ioReveal, ioPalabras, ioCifra].forEach((io) => io.disconnect()));
 
     const capas: HTMLElement[] = [];
 
@@ -65,7 +63,6 @@ export function Movimiento() {
         });
       una("[data-reveal]", ioReveal);
       una(".words", ioPalabras);
-      una(".divider", ioDivisor);
       una("[data-count]", ioCifra);
       if (!reducido)
         document.querySelectorAll<HTMLElement>("[data-px]").forEach((el) => {

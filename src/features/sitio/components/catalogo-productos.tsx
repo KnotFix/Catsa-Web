@@ -18,8 +18,7 @@ const CATEGORIAS: { nombre: Categoria; texto: string }[] = [
 ];
 
 /**
- * Catálogo completo de un vistazo: un índice de categorías arriba y, debajo,
- * una sección por categoría con sus productos en tarjetas. Cada tarjeta abre
+ * Catálogo completo de un vistazo: una sección por categoría con sus productos en tarjetas. Cada tarjeta abre
  * su ficha técnica en un panel lateral (<PanelFichas>), sin salir del catálogo.
  * Las secciones tienen el ancla de su categoría (/productos#azucares), a donde
  * apuntan los enlaces del pie, y cada tarjeta la de su producto
@@ -45,14 +44,6 @@ export function CatalogoProductos() {
   return (
     <PanelFichas fichas={fichas}>
       <div className="catalogo">
-        <nav className="cat-indice" aria-label="Categorías del catálogo">
-          {grupos.map((g) => (
-            <a key={g.ancla} href={`#${g.ancla}`} className="area-toque">
-              {g.nombre} <span>{g.productos.length}</span>
-            </a>
-          ))}
-        </nav>
-
         {grupos.map((g) => (
           <section key={g.ancla} id={g.ancla} className="cat-sec" aria-labelledby={`cat-${g.ancla}`}>
             <header className="cat-cabeza" data-reveal>

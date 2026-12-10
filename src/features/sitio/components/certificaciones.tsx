@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Foco } from "@/components/sitio/foco";
 import { Titular } from "@/components/sitio/titular";
 import { sellos } from "../imagenes";
 
@@ -40,7 +39,7 @@ const TEXTOS: Record<(typeof sellos)[number]["clave"], { titulo: string; texto: 
 
 /**
  * Certificaciones en Cómo trabajamos (antes eran una página aparte): un
- * renglón por sello con quién certifica y su alcance, y debajo la política de
+ * renglón entre líneas por sello con quién certifica y su alcance, y debajo la política de
  * calidad e inocuidad. Cada renglón tiene el ancla de su sello
  * (/como-trabajamos#fssc-22000), a donde apunta la cinta del inicio.
  */
@@ -58,28 +57,42 @@ export function Certificaciones() {
             de cada producto.
           </p>
         </div>
-        <Foco className="wrap clist">
-          {sellos.map((s, i) => (
-            <article key={s.clave} id={s.clave} className="crow foco" data-reveal>
-              <div className="logo">
-                <Image src={s.src} alt={s.nombre} width={200} height={120} />
-              </div>
-              <div className="cb">
-                <div className="num">{String(i + 1).padStart(2, "0")}</div>
-                <Titular como="h3" texto={TEXTOS[s.clave].titulo} />
-                <p>{TEXTOS[s.clave].texto}</p>
-                {TEXTOS[s.clave].alcance && (
-                  <p className="alcance">
-                    <b>Alcance:</b> {TEXTOS[s.clave].alcance}
+        {/* Sin tarjetas: cada sello entre líneas que cruzan la pantalla, dos
+            verticales a los lados y una al lado del logo, con un punto en cada cruce. */}
+        <div className="wrap">
+          <div className="clist">
+            {sellos.map((s, i) => (
+              <article key={s.clave} id={s.clave} className="crow" data-reveal>
+                <span className="cpunto" aria-hidden />
+                <span className="cpunto" aria-hidden />
+                <span className="cpunto" aria-hidden />
+                <div className="logo">
+                  <Image src={s.src} alt={s.nombre} width={200} height={120} />
+                </div>
+                <div className="cb">
+                  <p className="num">
+                    {String(i + 1).padStart(2, "0")} · {s.tema}
                   </p>
-                )}
-                <Link className="cert-link" href="/contacto">
-                  Solicitar el certificado <span className="arw">→</span>
-                </Link>
-              </div>
-            </article>
-          ))}
-        </Foco>
+                  <Titular como="h3" texto={TEXTOS[s.clave].titulo} />
+                  <p>{TEXTOS[s.clave].texto}</p>
+                  {TEXTOS[s.clave].alcance && (
+                    <p className="alcance">
+                      <b>Alcance:</b> {TEXTOS[s.clave].alcance}
+                    </p>
+                  )}
+                  <Link className="cert-link" href="/contacto">
+                    Solicitar el certificado <span className="arw">→</span>
+                  </Link>
+                </div>
+              </article>
+            ))}
+            <div className="crow-fin" aria-hidden>
+              <span className="cpunto" />
+              <span className="cpunto" />
+              <span className="cpunto" />
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="politica">

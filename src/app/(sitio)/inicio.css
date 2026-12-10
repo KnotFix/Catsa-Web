@@ -1032,6 +1032,19 @@
     color: var(--catsa-ink);
     transition: color 0.3s var(--catsa-ease);
   }
+  /* En escritorio el nombre y el dato guardan siempre dos líneas: al ensancharse una foto
+     las otras se angostan y "Azúcar Refinado Nacional" pasaba a dos líneas,
+     y la fila entera crecía y empujaba la página. */
+  @media (min-width: 901px) {
+    .pflex-nombre {
+      min-height: 2.3em;
+      text-wrap: balance;
+    }
+    .pflex-dato {
+      min-height: 3em;
+      line-height: 1.5;
+    }
+  }
   .pflex-card:hover .pflex-nombre {
     color: var(--catsa-green-d);
   }

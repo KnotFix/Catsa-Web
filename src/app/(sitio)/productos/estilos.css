@@ -1,49 +1,15 @@
 .pg-productos {
-  /* Catálogo por categoría: índice arriba y tarjetas que llevan a la ficha. */
+  /* Catálogo por categoría: tarjetas que llevan a la ficha. Sin índice: son
+     tres categorías y pocos productos, se recorren bajando. */
   .catalogo {
     padding-bottom: 96px;
   }
-  .cat-indice {
-    position: sticky;
-    top: 96px;
-    z-index: 5;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    width: fit-content;
-    max-width: 100%;
-    margin: 0 auto 8px;
-    padding: 6px;
-    border: 1px solid var(--catsa-line);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--catsa-paper) 88%, transparent);
-    backdrop-filter: blur(12px);
-  }
-  .cat-indice a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-size: 14.5px;
-    font-weight: 600;
-    color: var(--catsa-ink);
-    transition:
-      background 0.2s,
-      color 0.2s;
-  }
-  .cat-indice a span {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--catsa-muted);
-  }
-  .cat-indice a:hover {
-    background: var(--catsa-sprout-bg);
-    color: var(--catsa-green);
-  }
   .cat-sec {
     padding-top: 64px;
-    scroll-margin-top: 140px;
+    scroll-margin-top: 110px;
+  }
+  .cat-sec:first-child {
+    padding-top: 0;
   }
   .cat-cabeza {
     display: flex;
@@ -182,22 +148,6 @@
     }
   }
   @media (max-width: 600px) {
-    /* Una sola fila que se desliza: en dos filas la píldora quedaba ovalada. */
-    .cat-indice {
-      top: 84px;
-      flex-wrap: nowrap;
-      gap: 2px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .cat-indice::-webkit-scrollbar {
-      display: none;
-    }
-    .cat-indice a {
-      flex: none;
-      padding: 7px 12px;
-      font-size: 14px;
-    }
     .cat-sec {
       padding-top: 48px;
     }
