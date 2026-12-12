@@ -58,6 +58,9 @@ export function SubirMedio({ tipo, onSubido }: { tipo?: TipoMedio; onSubido?: (m
       onSubmit={(e) => {
         // Sin `action`: React vaciaría el formulario aunque la subida falle.
         e.preventDefault();
+        // El diálogo vive en un portal, pero React propaga el submit por el árbol de
+        // componentes: sin esto, subir una ficha también guardaba el puesto de atrás.
+        e.stopPropagation();
         enviar(new FormData(e.currentTarget));
       }}
     >
