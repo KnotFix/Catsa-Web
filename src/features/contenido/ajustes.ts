@@ -71,3 +71,18 @@ export async function openGraphSitio(propio: OpenGraph = {}): Promise<OpenGraph>
     images: propio.images ?? porDefecto,
   } as OpenGraph;
 }
+
+/**
+ * Metadatos de una página del sitio: su dirección canónica y la misma en
+ * `og:url`, más la imagen por defecto al compartir si la página no trae la suya.
+ */
+export async function metadatosPagina(
+  ruta: string,
+  { openGraph, ...resto }: Metadata = {},
+): Promise<Metadata> {
+  return {
+    ...resto,
+    alternates: { canonical: ruta },
+    openGraph: await openGraphSitio({ ...openGraph, url: ruta }),
+  };
+}

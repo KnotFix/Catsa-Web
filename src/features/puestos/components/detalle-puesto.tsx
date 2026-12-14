@@ -20,6 +20,7 @@ import { enlacePostulacion } from "../postular";
 import type { Puesto } from "../types";
 import { AvisoCierre } from "./aviso-cierre";
 import { CompartirPuesto } from "./compartir-puesto";
+import { PestanaNueva } from "@/components/shared/pestana-nueva";
 
 /**
  * El puesto tal como se ve en el sitio. La usa también la vista previa del
@@ -219,6 +220,7 @@ function Ficha({ puesto, enPanel }: { puesto: Puesto; enPanel: boolean }) {
                   <a href={puesto.ficha.url} target="_blank" rel="noopener noreferrer">
                     <Download aria-hidden />
                     Descargar ficha (PDF)
+                    <PestanaNueva />
                   </a>
                 </Button>
               )}

@@ -3,6 +3,7 @@ import { pieSitio, sitio } from "@/config/sitio";
 import { Canas } from "@/components/sitio/pradera/canas";
 import { LogoCatsa } from "@/components/sitio/logo-catsa";
 import { obtenerAjustes } from "@/features/contenido/ajustes";
+import { PestanaNueva } from "@/components/shared/pestana-nueva";
 
 // Íconos de línea al estilo de lucide, que ya no trae marcas.
 const REDES = [
@@ -74,6 +75,7 @@ export async function PieSitio() {
                   <li>
                     <a href={`https://wa.me/${ajustes.whatsapp}`} target="_blank" rel="noopener noreferrer">
                       WhatsApp
+                      <PestanaNueva />
                     </a>
                   </li>
                 )}
@@ -111,7 +113,7 @@ export async function PieSitio() {
                   href={ajustes[r.clave]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${r.nombre} de CATSA`}
+                  aria-label={`${r.nombre} de CATSA (abre en una pestaña nueva)`}
                   title={r.nombre}
                 >
                   <svg viewBox="0 0 24 24" aria-hidden>

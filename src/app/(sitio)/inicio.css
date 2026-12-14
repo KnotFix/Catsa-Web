@@ -488,7 +488,8 @@
     font-weight: 600;
     font-size: 13px;
     letter-spacing: 0.08em;
-    color: var(--catsa-sprout);
+    /* El verde brote solo daba 4.2:1 sobre la tarjeta; aclarado pasa de 4.5:1. */
+    color: color-mix(in srgb, var(--catsa-sprout) 60%, var(--catsa-paper));
     margin-bottom: 22px;
   }
   .rcol h3 {

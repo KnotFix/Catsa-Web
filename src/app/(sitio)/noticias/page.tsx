@@ -7,13 +7,15 @@ import { ConEspacio } from "@/features/contenido/components/con-espacio";
 import { espacioNoticiasEncabezado } from "@/features/contenido/espacios";
 import { FiltroCategorias } from "@/features/noticias/components/filtro-categorias";
 import { CargandoNoticias, ListaNoticias } from "@/features/noticias/components/lista-noticias";
+import { metadatosPagina } from "@/features/contenido/ajustes";
 
-export const metadata: Metadata = {
-  title: "Noticias",
-  description:
-    "Noticias y comunicados de CATSA: la zafra, la planta, las certificaciones y el trabajo con las comunidades de Guanacaste.",
-  alternates: { canonical: "/noticias" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metadatosPagina("/noticias", {
+    title: "Noticias",
+    description:
+      "Noticias y comunicados de CATSA: la zafra, la planta, las certificaciones y el trabajo con las comunidades de Guanacaste.",
+  });
+}
 
 export default function NoticiasPage({ searchParams }: PageProps<"/noticias">) {
   return (

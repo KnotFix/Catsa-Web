@@ -1,3 +1,4 @@
+import { useId } from "react";
 /**
  * Matas de caña dibujadas, para los costados de una sección. Cada tallo es un
  * canuto grueso con sus nudos y, arriba, la corona de hojas largas y angostas que
@@ -98,7 +99,8 @@ function hoja(p: Punto, d: 1 | -1, largo: number) {
 }
 
 export function CanaLateral({ lado, className = "" }: { lado: "izq" | "der"; className?: string }) {
-  const degradado = `cana-canuto-${lado}`;
+  // La portada pone dos cañas de cada lado: el id del degradado tiene que ser único.
+  const degradado = `cana-canuto-${lado}${useId().replace(/[^\w-]/g, "")}`;
   return (
     <div className={`cana cana-${lado} ${className}`} data-reveal aria-hidden>
       <svg viewBox={`${CAJA.x} ${CAJA.y} ${CAJA.ancho} ${CAJA.alto}`} preserveAspectRatio="xMinYMax meet">

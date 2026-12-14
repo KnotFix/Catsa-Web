@@ -15,13 +15,14 @@ import { fotoDeArea } from "@/features/sitio/imagenes";
 
 export async function generateMetadata({ params }: PageProps<"/puestos/[slug]">): Promise<Metadata> {
   const puesto = await obtenerPuesto((await params).slug);
-  if (!puesto) return {};
+  if (!puesto) return { title: "Página no encontrada" };
   const foto = fotoDeArea(puesto.area.slug);
   return {
     title: puesto.titulo,
     description: puesto.resumen,
     alternates: { canonical: `/puestos/${puesto.slug}` },
     openGraph: await openGraphSitio({
+      url: `/puestos/${puesto.slug}`,
       title: `${puesto.titulo} · CATSA`,
       description: puesto.resumen,
       images: [{ url: foto.src, alt: foto.alt }],

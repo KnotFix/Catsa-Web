@@ -53,6 +53,9 @@ const nextConfig: NextConfig = {
     // En desarrollo las imágenes vienen de Django en localhost, que Next bloquea
     // por defecto (protección SSRF). En producción vienen de un dominio público.
     dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
+    // Las fotos del sitio y las subidas no cambian con el mismo nombre (las
+    // subidas reciben uno aleatorio): la versión optimizada dura 30 días.
+    minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   // Nuestras áreas y Certificaciones pasaron a ser secciones de Sobre nosotros
   // y Cómo trabajamos. Las direcciones viejas siguen llevando al mismo contenido.
@@ -65,7 +68,15 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return [{ source: "/:path*", headers: cabecerasSeguridad }];
+    return [
+      { source: "/:path*", headers: cabecerasSeguridad },
+      // El video de la portada no se vuelve a descargar en cada visita. Si cambia,
+      // el archivo nuevo lleva otro nombre (features/sitio/imagenes.ts).
+      {
+        source: "/sitio/video/:archivo*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
   },
   turbopack: {
     rules: {

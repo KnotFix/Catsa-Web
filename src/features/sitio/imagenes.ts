@@ -165,15 +165,17 @@ export function fotoDeArea(slug: string): Foto {
  * Video de la portada ("CATSA Atardecer", de CATSA): la laguna con el sol
  * reflejado y el ingenio a contraluz. Del original de 44 s se tomaron los
  * primeros 34 (antes de las aves en el tendido), sin las franjas negras y sin
- * sonido, a 24 cuadros: AV1 1920 px (5,3 MB), H.264 1920 px (7 MB) y H.264
- * 1280 px para móvil (2,7 MB). El anterior ("Inicio época invierno") sigue en
- * public/sitio/video/portada-*. El póster es el cuadro del segundo 23 (el sol
+ * sonido, a 24 cuadros: AV1 1600 px (1 MB), H.264 1600 px (2,3 MB) para los
+ * navegadores sin AV1 y H.264 960 px para móvil (1,3 MB). Detrás del titular
+ * no se nota la diferencia con 1920 px y la portada bajó de 5,3 MB a 1 MB.
+ * Los archivos se guardan en caché un año (next.config.ts): si el video cambia,
+ * el archivo nuevo lleva otro nombre. El póster es el cuadro del segundo 23 (el sol
  * junto al ingenio): lo que se ve mientras carga y con movimiento reducido.
  */
 export const video = {
-  av1: "/sitio/video/atardecer-1920.av1.mp4",
-  grande: "/sitio/video/atardecer-1920.mp4",
-  movil: "/sitio/video/atardecer-1280.mp4",
+  av1: "/sitio/video/atardecer-1600.av1.mp4",
+  grande: "/sitio/video/atardecer-1600.mp4",
+  movil: "/sitio/video/atardecer-960.mp4",
   poster: foto("video/atardecer-ingenio", "", 1920, 912),
 } as const;
 

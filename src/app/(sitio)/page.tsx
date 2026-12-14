@@ -19,11 +19,12 @@ import { PanelesAreas } from "@/features/sitio/components/paneles-areas";
 import { Portada } from "@/features/sitio/components/portada";
 import { ProductosInicio } from "@/features/sitio/components/productos-inicio";
 import { fotos, sellos } from "@/features/sitio/imagenes";
+import { metadatosPagina } from "@/features/contenido/ajustes";
 import "./inicio.css";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metadatosPagina("/");
+}
 
 const PUENTES = [
   {

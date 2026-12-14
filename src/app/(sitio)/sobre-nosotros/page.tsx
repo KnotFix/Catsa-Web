@@ -14,14 +14,16 @@ import { Titular } from "@/components/sitio/titular";
 import { CapitulosAreas } from "@/features/sitio/components/capitulos-areas";
 import { LineaTiempo, type Hito } from "@/features/sitio/components/linea-tiempo";
 import { fotos } from "@/features/sitio/imagenes";
+import { metadatosPagina } from "@/features/contenido/ajustes";
 import "./estilos.css";
 
-export const metadata: Metadata = {
-  title: "Sobre nosotros",
-  description:
-    "CATSA, Central Azucarera Tempisque: desde 1975 en Guardia de Liberia, Guanacaste. Nuestras cuatro áreas (Industrial, Agrícola, Administración y Taller), historia, misión y valores.",
-  alternates: { canonical: "/sobre-nosotros" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metadatosPagina("/sobre-nosotros", {
+    title: "Sobre nosotros",
+    description:
+      "CATSA, Central Azucarera Tempisque: desde 1975 en Guardia de Liberia, Guanacaste. Nuestras áreas, historia, misión y valores.",
+  });
+}
 
 // CATSA en cifras, en dos partes: la gente y el recorrido de la caña en un
 // día de zafra, en orden. Suben desde cero al aparecer
@@ -129,7 +131,7 @@ const HITOS: Hito[] = [
     titulo: "Se funda CATSA en Guardia de Liberia",
     texto:
       "Nace como subsidiaria de CODESA, empresa gubernamental fundada en 1972 bajo un esquema de capital mixto con características de sociedad anónima.",
-    foto: fotos.rotulo.src,
+    foto: fotos.rotulo,
   },
   {
     anio: "1984–89",
@@ -137,7 +139,7 @@ const HITOS: Hito[] = [
     titulo: "Cambio de manos y consolidación",
     texto:
       "En 1984 la Ley 6955 permite vender las acciones de las subsidiarias de CODESA. En 1987 CATSA pasa a FINTRA y en 1989 sus acciones las adquiere el Sector Cooperativo Nacional.",
-    foto: fotos.plantaAerea.src,
+    foto: fotos.plantaAerea,
   },
   {
     anio: "1997",
@@ -145,7 +147,7 @@ const HITOS: Hito[] = [
     titulo: "Inversión de capital privado centroamericano",
     texto:
       "CATSA pasa a ser parte de un grupo de capital privado centroamericano, con importante inversión en la empresa, sus colaboradores y las comunidades cercanas.",
-    foto: fotos.destileria.src,
+    foto: fotos.destileria,
   },
   {
     anio: "Hoy",
@@ -153,7 +155,7 @@ const HITOS: Hito[] = [
     titulo: "Más de 450 colaboradores y calidad certificada",
     texto:
       "Procesamos la caña de 10.551 hectáreas propias y de unos 400 productores independientes, bajo ISO 9001, FSSC 22000, Kosher, ISCC y Esencial Costa Rica.",
-    foto: fotos.equipo.src,
+    foto: fotos.equipo,
   },
 ];
 

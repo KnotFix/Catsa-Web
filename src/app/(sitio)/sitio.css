@@ -39,16 +39,21 @@
 
 /* Foco visible, una sola vez y para todo. Antes había una única regla de foco
    en todo el sitio y seis que lo quitaban activamente. :focus-visible solo
-   dispara con teclado, así que el ratón no ve el contorno. */
+   dispara con teclado, así que el ratón no ve el contorno. El anillo es doble:
+   verde y, por fuera, un halo crema. Sobre fondo claro se ve el verde; sobre
+   el pie o el video (oscuros) el crema da el contraste de 3:1 que el verde
+   solo no alcanza. */
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--catsa-green);
   outline-offset: 2px;
   border-radius: 4px;
+  box-shadow: 0 0 0 6px var(--catsa-cream);
 }
 /* Un iframe (el mapa) recibe :focus pero no :focus-visible. */
 :where(iframe):focus {
   outline: 2px solid var(--catsa-green);
   outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--catsa-cream);
 }
 
 /* Solo para lectores de pantalla. Sirve para dar nombre a una región cuando el
@@ -720,17 +725,17 @@
     -webkit-mask-image: linear-gradient(180deg, transparent 34%, #000 100%);
     mask-image: linear-gradient(180deg, transparent 34%, #000 100%);
   }
+  /* En tablet la composición sigue a la derecha del título, a media escala:
+     debajo quedaba suelta, sin alinearse con nada. */
   .ph-in {
-    grid-template-columns: 1fr;
-    gap: 22px;
+    grid-template-columns: minmax(0, 1fr) 170px;
+    gap: 28px;
   }
   .ph-copy {
     max-width: none;
   }
-  /* La composición baja a la izquierda, a media escala, para no competir con
-     el título ni comerse el alto de pantalla. */
   .ph-art {
-    justify-self: start;
+    justify-self: end;
     width: 170px;
   }
   .ph-art::after {
@@ -744,6 +749,9 @@
    contenido (filtros incluidos) fuera de la primera pantalla. Es decorativo:
    se queda solo la retícula. */
 @media (max-width: 600px) {
+  .ph-in {
+    grid-template-columns: 1fr;
+  }
   .ph-art {
     display: none;
   }
@@ -1413,9 +1421,29 @@
   }
 }
 @media (max-width: 600px) {
+  /* Marca y contacto arriba, a todo lo ancho; los grupos de enlaces en dos
+     columnas debajo, en vez de una sola columna larga. */
   .fgrid {
-    grid-template-columns: 1fr;
-    gap: 26px;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+  }
+  .fgrid > :first-child {
+    grid-column: 1 / -1;
+  }
+  /* Empresa (la lista larga) a la izquierda; Productos y Más, cortas, una
+     sobre otra a la derecha: las dos columnas terminan casi a la par. */
+  .fgrid > :nth-child(2) {
+    grid-row: span 2;
+  }
+  /* Enlaces del pie con 44 px de alto para el dedo. */
+  .pie-sitio ul {
+    line-height: 1.4;
+  }
+  .pie-sitio ul a {
+    padding-block: 12px;
+  }
+  .pie-sitio h2 {
+    margin-bottom: 2px;
   }
   .cta-final {
     min-height: 680px;

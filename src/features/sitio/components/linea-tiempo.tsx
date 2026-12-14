@@ -3,8 +3,9 @@
 import { useEffect, useRef } from "react";
 import { Titular } from "@/components/sitio/titular";
 import Image from "next/image";
+import type { Foto } from "../imagenes";
 
-export type Hito = { anio: string; antetitulo: string; titulo: string; texto: string; foto: string };
+export type Hito = { anio: string; antetitulo: string; titulo: string; texto: string; foto: Foto };
 
 /**
  * Historia de Sobre nosotros: la línea se rellena al bajar y cada nodo se
@@ -60,8 +61,8 @@ export function LineaTiempo({ hitos }: { hitos: Hito[] }) {
           <div className="tl-card">
             <div className="cimg">
               <Image
-                src={h.foto}
-                alt=""
+                src={h.foto.src}
+                alt={h.foto.alt}
                 fill
                 sizes="(max-width: 900px) 90vw, 480px"
                 className="object-cover"

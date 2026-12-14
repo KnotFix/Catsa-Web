@@ -5,16 +5,18 @@ import { ConEspacio } from "@/features/contenido/components/con-espacio";
 import { espacioContactoEncabezado, espacioContactoCierre } from "@/features/contenido/espacios";
 import { Titular } from "@/components/sitio/titular";
 import { correos, sedes, sitio } from "@/config/sitio";
-import { obtenerAjustes } from "@/features/contenido/ajustes";
+import { metadatosPagina, obtenerAjustes } from "@/features/contenido/ajustes";
 import { MapaDiferido } from "@/features/sitio/components/mapa-diferido";
 import "./estilos.css";
+import { PestanaNueva } from "@/components/shared/pestana-nueva";
 
-export const metadata: Metadata = {
-  title: "Contáctenos",
-  description:
-    "Escríbanos para consultas comerciales, de calidad o institucionales. Planta en Guardia de Liberia, Guanacaste, y oficinas en San José.",
-  alternates: { canonical: "/contacto" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metadatosPagina("/contacto", {
+    title: "Contáctenos",
+    description:
+      "Escríbanos para consultas comerciales, de calidad o institucionales. Planta en Guardia de Liberia, Guanacaste, y oficinas en San José.",
+  });
+}
 
 const telefono = (t: string) => `tel:${t.replace(/[^\d+]/g, "")}`;
 const googleMaps = (lugar: string) =>
@@ -70,6 +72,7 @@ export default async function ContactoPage() {
                     rel="noopener noreferrer"
                   >
                     Escribir por WhatsApp
+                    <PestanaNueva />
                   </a>
                 )}
               </div>
@@ -91,6 +94,7 @@ export default async function ContactoPage() {
             )}
             <a className="mapa mt-7" href={sitio.sugerencias} target="_blank" rel="noopener noreferrer">
               Buzón de sugerencias o quejas <span className="arw">→</span>
+              <PestanaNueva />
             </a>
           </div>
 
@@ -155,9 +159,11 @@ export default async function ContactoPage() {
                   <span>Cómo llegar:</span>
                   <a className="mapa" href={googleMaps(s.mapa)} target="_blank" rel="noopener noreferrer">
                     Google Maps <span className="arw">→</span>
+                    <PestanaNueva />
                   </a>
                   <a className="mapa" href={waze(s.mapa)} target="_blank" rel="noopener noreferrer">
                     Waze <span className="arw">→</span>
+                    <PestanaNueva />
                   </a>
                 </div>
               </article>

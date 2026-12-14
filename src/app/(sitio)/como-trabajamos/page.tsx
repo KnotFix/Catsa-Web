@@ -6,14 +6,16 @@ import { espacioComoEncabezado, espacioComoCierre } from "@/features/contenido/e
 import { Titular } from "@/components/sitio/titular";
 import { Certificaciones } from "@/features/sitio/components/certificaciones";
 import { Fases } from "@/features/sitio/components/fases";
+import { metadatosPagina } from "@/features/contenido/ajustes";
 import "./estilos.css";
 
-export const metadata: Metadata = {
-  title: "Cómo trabajamos",
-  description:
-    "Las siete fases de producción de CATSA, de la cosecha al despacho, y las certificaciones que las respaldan: ISO 9001, FSSC 22000, Kosher, ISCC y Esencial Costa Rica.",
-  alternates: { canonical: "/como-trabajamos" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metadatosPagina("/como-trabajamos", {
+    title: "Cómo trabajamos",
+    description:
+      "Las siete fases de producción de CATSA, de la cosecha al despacho, y las certificaciones que las respaldan, como ISO 9001 y FSSC 22000.",
+  });
+}
 
 export default function ComoTrabajamosPage() {
   return (

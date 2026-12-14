@@ -8,14 +8,16 @@ import { espacioRseEncabezado, espacioRseCierre } from "@/features/contenido/esp
 import { Titular } from "@/components/sitio/titular";
 import { fotos } from "@/features/sitio/imagenes";
 import { cn } from "@/lib/utils";
+import { metadatosPagina } from "@/features/contenido/ajustes";
 import "./estilos.css";
 
-export const metadata: Metadata = {
-  title: "Comunidad y responsabilidad social",
-  description:
-    "Salud, educación, desarrollo comunal, reforestación y ambiente: los programas con los que CATSA trabaja junto a Guardia, Palmira, El Paso Tempisque e Irigaray.",
-  alternates: { canonical: "/rse" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metadatosPagina("/rse", {
+    title: "Comunidad y responsabilidad social",
+    description:
+      "Salud, educación, desarrollo comunal, reforestación y ambiente: los programas con los que CATSA trabaja junto a Guardia, Palmira, El Paso Tempisque e Irigaray.",
+  });
+}
 
 const PUENTES = [
   {
@@ -26,7 +28,7 @@ const PUENTES = [
     texto:
       "Apoyamos a las comunidades en iniciativas para el bienestar y la salud de la población. Elegimos cada proyecto por su impacto, la población beneficiada y el aporte de la propia comunidad.",
     logros: ["Proyecto de la ASADA de El Paso Tempisque"],
-    foto: fotos.salud.src,
+    foto: fotos.salud,
   },
   {
     programa: "Programa de Educación",
@@ -41,7 +43,7 @@ const PUENTES = [
       "Donación de terreno para la Escuela de Guardia",
       "Becas de útiles escolares por excelencia académica, «Llenemos Mochilas»",
     ],
-    foto: fotos.educacion.src,
+    foto: fotos.educacion,
   },
   {
     programa: "Programa de Desarrollo Comunal",
@@ -54,7 +56,7 @@ const PUENTES = [
       "Remodelación de la Ermita de Nuestro Señor de la Agonía, en Liberia, con participación de los colaboradores",
       "Paradas de autobús de Irigaray",
     ],
-    foto: fotos.desarrolloComunal.src,
+    foto: fotos.desarrolloComunal,
     // La vecina en bicicleta va a la izquierda de la foto.
     encuadre: "30% 50%",
   },
@@ -69,7 +71,7 @@ const PUENTES = [
       "Gente CATSA: colaboradores que donan tres horas al mes a sembrar árboles",
       "Voluntariado gerencial con el Banco de Alimentos de Guanacaste",
     ],
-    foto: fotos.reforestacion.src,
+    foto: fotos.reforestacion,
   },
 ];
 
@@ -107,8 +109,8 @@ export default function RsePage() {
               <div className="pz-visual">
                 <div className="pz-img" data-px="54">
                   <Image
-                    src={p.foto}
-                    alt=""
+                    src={p.foto.src}
+                    alt={p.foto.alt}
                     fill
                     sizes="(max-width: 900px) 100vw, 50vw"
                     className="object-cover"

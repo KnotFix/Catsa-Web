@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { existeEnApi } from "@/lib/api/existe";
 
 // Revisión optimista: solo mira si existe la cookie, sin llamar a Django.
 // La validación real está en features/auth/server/dal.ts.
@@ -6,7 +7,28 @@ const COOKIE_SESION = "catsa_sesion";
 const COOKIE_PENDIENTE = "catsa_sesion_pendiente";
 const RUTAS_ACCESO = ["/admin/login", "/admin/verificar", "/admin/olvide", "/admin/restablecer"];
 
-export function proxy(request: NextRequest) {
+// Detalle de noticias y puestos: la ruta del sitio y la de Catsa-Api que la respalda.
+const DETALLES = [
+  { patron: /^\/noticias\/([^/]+)\/?$/, api: (slug: string) => `/api/noticias/${slug}/` },
+  { patron: /^\/puestos\/([^/]+)\/?$/, api: (slug: string) => `/api/puestos/${slug}/` },
+];
+
+export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  if (pathname.startsWith("/admin")) return revisarPanel(request);
+
+  // Una noticia o un puesto que no existe responde 404 antes de renderizar: con
+  // Cache Components la página empieza a enviarse con 200 y ya no se puede cambiar.
+  for (const { patron, api } of DETALLES) {
+    const slug = patron.exec(pathname)?.[1];
+    if (slug && !(await existeEnApi(api(slug)))) {
+      return NextResponse.rewrite(new URL("/_no-encontrada", request.url), { status: 404 });
+    }
+  }
+  return NextResponse.next();
+}
+
+function revisarPanel(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const tieneSesion = request.cookies.has(COOKIE_SESION);
   const enAcceso = RUTAS_ACCESO.some((r) => pathname.startsWith(r));
@@ -21,5 +43,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/admin/:path*", "/noticias/:slug", "/puestos/:slug"],
 };

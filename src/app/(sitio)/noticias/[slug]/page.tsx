@@ -7,17 +7,27 @@ import { Contenedor } from "@/components/shared/contenedor";
 import { Cierre } from "@/components/sitio/cierre";
 import { Skeleton } from "@/components/ui/skeleton";
 import { openGraphSitio } from "@/features/contenido/ajustes";
-import { obtenerNoticia } from "@/features/noticias/api";
+import { listarNoticias, obtenerNoticia } from "@/features/noticias/api";
 import { ArticuloNoticia } from "@/features/noticias/components/articulo-noticia";
+
+// Las noticias más recientes salen completas al construir: sin esto la página
+// llegaba con un esqueleto y el artículo, al aparecer, empujaba el cierre (CLS).
+// Las que se publiquen después se arman al pedirlas. Cache Components exige al
+// menos un parámetro: si la API no responde al construir, uno que no existe.
+export async function generateStaticParams() {
+  const { results } = await listarNoticias();
+  return results.length ? results.map(({ slug }) => ({ slug })) : [{ slug: "sin-noticias" }];
+}
 
 export async function generateMetadata({ params }: PageProps<"/noticias/[slug]">): Promise<Metadata> {
   const noticia = await obtenerNoticia((await params).slug);
-  if (!noticia) return {};
+  if (!noticia) return { title: "Página no encontrada" };
   return {
     title: noticia.titulo,
     description: noticia.resumen,
     alternates: { canonical: `/noticias/${noticia.slug}` },
     openGraph: await openGraphSitio({
+      url: `/noticias/${noticia.slug}`,
       type: "article",
       publishedTime: noticia.publicada_en,
       authors: noticia.autor ? [noticia.autor] : undefined,

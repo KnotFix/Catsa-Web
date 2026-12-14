@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -47,6 +47,7 @@ function Barra({ ruta }: { ruta: string | null }) {
   const [bajo, setBajo] = useState(false);
   const [oculto, setOculto] = useState(false);
   const [abierto, setAbierto] = useState(false);
+  const idMenus = useId();
   // Desplegables de escritorio. El hover los abre por CSS; grupoAbierto es el
   // que se abrió con clic o teclado, y grupoCerrado el que se plegó (Escape,
   // segundo clic o tras navegar) y no debe abrirse con el puntero encima.
@@ -209,6 +210,7 @@ function Barra({ ruta }: { ruta: string | null }) {
                   type="button"
                   className={cn(entrada.enlaces.some((e) => activo(e.href)) && "active")}
                   aria-expanded={grupoAbierto === entrada.titulo}
+                  aria-controls={`${idMenus}-${i}`}
                   onClick={() => {
                     // Clic, Enter o espacio abren y pliegan. Al plegar, gana al hover.
                     const abrir = grupoAbierto !== entrada.titulo;
@@ -221,7 +223,7 @@ function Barra({ ruta }: { ruta: string | null }) {
                     ▾
                   </span>
                 </button>
-                <div className="dropdown-menu">
+                <div id={`${idMenus}-${i}`} className="dropdown-menu">
                   <div className="inner">
                     <div className="dd-lista">
                       {entrada.enlaces.map((e) => {

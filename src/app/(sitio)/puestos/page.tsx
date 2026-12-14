@@ -11,13 +11,15 @@ import { ListaPuestos } from "@/features/puestos/components/lista-puestos";
 import { PasosPostulacion } from "@/features/puestos/components/pasos-postulacion";
 import { CORREO_EMPLEO, enlaceCorreoEmpleo } from "@/features/puestos/contacto";
 import { listarPuestos } from "@/features/puestos/api";
+import { metadatosPagina } from "@/features/contenido/ajustes";
 
-export const metadata: Metadata = {
-  title: "Trabaje con nosotros",
-  description:
-    "Puestos abiertos en CATSA, en Guardia de Liberia, Guanacaste: requisitos, cómo postularse y los beneficios de trabajar con nosotros.",
-  alternates: { canonical: "/puestos" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return metadatosPagina("/puestos", {
+    title: "Trabaje con nosotros",
+    description:
+      "Puestos abiertos en CATSA, en Guardia de Liberia, Guanacaste: requisitos, cómo postularse y los beneficios de trabajar con nosotros.",
+  });
+}
 
 export default function PuestosPage({ searchParams }: PageProps<"/puestos">) {
   return (
