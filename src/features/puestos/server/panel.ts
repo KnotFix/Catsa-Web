@@ -1,7 +1,7 @@
 import "server-only";
 import { apiPanel } from "@/features/auth/server/panel";
 import type { Pagina } from "@/lib/api/tipos";
-import type { AreaPanel, EstadoPuesto, Puesto, PuestoDetallePanel, PuestoPanel } from "../types";
+import type { AreaPanel, FiltroPuesto, Puesto, PuestoDetallePanel, PuestoPanel } from "../types";
 
 // Lecturas del panel: por usuario y siempre frescas (sin "use cache").
 
@@ -9,7 +9,7 @@ export function listarPuestosPanel({
   estado,
   buscar,
   pagina = 1,
-}: { estado?: EstadoPuesto; buscar?: string; pagina?: number } = {}) {
+}: { estado?: FiltroPuesto; buscar?: string; pagina?: number } = {}) {
   const consulta = new URLSearchParams({
     page: String(pagina),
     ...(estado && { estado }),

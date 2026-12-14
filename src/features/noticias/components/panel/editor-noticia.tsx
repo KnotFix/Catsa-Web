@@ -23,6 +23,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { SelectorMedio } from "@/features/medios/components/selector-medio";
 import type { Medio } from "@/features/medios/types";
+import { useAvisoAlSalir } from "@/lib/aviso-al-salir";
 import { archivarNoticia, eliminarNoticia, guardarNoticia, publicarNoticia } from "../../actions";
 import {
   estadosNoticia,
@@ -146,12 +147,7 @@ export function EditorNoticia({
   }, [sucio, esBorrador, titulo, guardar]);
 
   // Aviso del navegador si se sale con cambios sin guardar.
-  useEffect(() => {
-    if (!sucio) return;
-    const avisar = (e: BeforeUnloadEvent) => e.preventDefault();
-    window.addEventListener("beforeunload", avisar);
-    return () => window.removeEventListener("beforeunload", avisar);
-  }, [sucio]);
+  useAvisoAlSalir(sucio);
 
   function publicar() {
     iniciar(async () => {

@@ -12,7 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { listarPuestosPanel } from "@/features/puestos/server/panel";
-import { estadosPuesto, filtrosPuesto, type EstadoPuesto } from "@/features/puestos/types";
+import { estadosPuesto, filtrosPuesto, type FiltroPuesto } from "@/features/puestos/types";
 import { formatearFecha } from "@/lib/formato";
 import { cn } from "@/lib/utils";
 
@@ -48,7 +48,7 @@ export default function PuestosPanelPage({ searchParams }: PageProps<"/admin/pue
   );
 }
 
-const ESTADOS = Object.keys(estadosPuesto) as EstadoPuesto[];
+const ESTADOS = Object.keys(filtrosPuesto) as FiltroPuesto[];
 
 async function Listado({ searchParams }: Pick<PageProps<"/admin/puestos">, "searchParams">) {
   await exigirModulo("puestos");
@@ -70,14 +70,14 @@ async function Listado({ searchParams }: Pick<PageProps<"/admin/puestos">, "sear
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <nav aria-label="Estado" className="flex gap-1 rounded-lg bg-card p-1">
+        <nav aria-label="Estado" className="flex max-w-full flex-wrap gap-1 rounded-lg bg-card p-1">
           {[undefined, ...ESTADOS].map((e) => (
             <Link
               key={e ?? "todos"}
               href={enlace({ estado: e, pagina: undefined })}
               aria-current={estado === e ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-3 text-sm font-semibold movil:py-1.5",
+                "rounded-md px-3 py-3 text-sm font-semibold whitespace-nowrap movil:py-1.5",
                 estado === e ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
               )}
             >

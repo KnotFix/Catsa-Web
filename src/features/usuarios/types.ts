@@ -10,6 +10,7 @@ export const eventosAcceso: Record<EventoAcceso, string> = {
   entrada: "Inicio de sesión",
   salida: "Cierre de sesión",
   fallido: "Intento fallido",
+  bloqueo: "Cuenta bloqueada",
 };
 
 /** Cómo está la cuenta, en una palabra para el listado. */

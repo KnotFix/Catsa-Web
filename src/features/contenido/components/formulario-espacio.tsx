@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { SelectorMedio } from "@/features/medios/components/selector-medio";
 import type { Medio } from "@/features/medios/types";
+import { useAvisoAlSalir } from "@/lib/aviso-al-salir";
 import { guardarEspacio } from "../actions";
 import type { EspacioPanel } from "../types";
 
@@ -42,6 +43,7 @@ export function FormularioEspacio({
   const [errores, setErrores] = useState<Record<string, string>>({});
   const [sucio, setSucio] = useState(false);
   const [ocupado, iniciar] = useTransition();
+  useAvisoAlSalir(sucio);
 
   function guardar() {
     const datos = Object.fromEntries(

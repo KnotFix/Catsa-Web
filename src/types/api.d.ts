@@ -604,7 +604,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Para el healthcheck de Docker y el monitoreo: responde 200 si la base de datos contesta. */
+        /**
+         * @description Para el healthcheck de Docker y el monitoreo: responde 200 si la base de datos contesta.
+         *
+         *     Con SALUD_REVISA_BASE = False solo confirma que Django responde, sin tocar la base, para
+         *     que una base que se apaga por inactividad (Neon en dev) pueda apagarse.
+         */
         get: operations["salud_retrieve"];
         put?: never;
         post?: never;
@@ -823,9 +828,10 @@ export interface components {
          * @description * `entrada` - Inicio de sesión
          *     * `salida` - Cierre de sesión
          *     * `fallido` - Intento fallido
+         *     * `bloqueo` - Cuenta bloqueada
          * @enum {string}
          */
-        EventoAcceso: "entrada" | "salida" | "fallido";
+        EventoAcceso: "entrada" | "salida" | "fallido" | "bloqueo";
         FiltrosDisponibles: {
             areas: components["schemas"]["AreaPublica"][];
             ubicaciones: string[];
@@ -1339,8 +1345,9 @@ export interface operations {
                  * @description * `entrada` - Inicio de sesión
                  *     * `salida` - Cierre de sesión
                  *     * `fallido` - Intento fallido
+                 *     * `bloqueo` - Cuenta bloqueada
                  */
-                evento?: "entrada" | "salida" | "fallido";
+                evento?: "entrada" | "salida" | "fallido" | "bloqueo";
             };
             header?: never;
             path?: never;
@@ -1911,11 +1918,14 @@ export interface operations {
                 area?: number;
                 buscar?: string;
                 /**
-                 * @description * `borrador` - Borrador
+                 * @description `abierto`: los que el sitio muestra. `vencido`: abiertos con la fecha de cierre pasada.
+                 *
+                 *     * `borrador` - Borrador
                  *     * `abierto` - Abierto
                  *     * `cerrado` - Cerrado
+                 *     * `vencido` - Vencido
                  */
-                estado?: "borrador" | "abierto" | "cerrado";
+                estado?: "borrador" | "abierto" | "cerrado" | "vencido";
             };
             header?: never;
             path?: never;

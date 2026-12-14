@@ -4,6 +4,17 @@ import { useState, useTransition } from "react";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Etiqueta } from "@/components/shared/etiqueta";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -177,21 +188,41 @@ function Fila({
           {nueva ? "Agregar" : "Guardar"}
         </Button>
         {eliminar && (
-          <Button
-            type="button"
-            size="icon-sm"
-            variant="ghost"
-            aria-label={`Eliminar ${item.nombre}`}
-            disabled={ocupado}
-            onClick={() =>
-              iniciar(async () => {
-                const resultado = await eliminar(item.id);
-                if (!resultado.ok) toast.error(resultado.error);
-              })
-            }
-          >
-            <Trash2 />
-          </Button>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button
+                type="button"
+                size="icon-sm"
+                variant="ghost"
+                aria-label={`Eliminar ${item.nombre}`}
+                disabled={ocupado}
+              >
+                <Trash2 />
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>¿Eliminar «{item.nombre}»?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Deja de aparecer en el panel y en el sitio. Si todavía tiene elementos asignados, no se
+                  elimina: primero cámbielos de grupo.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={() =>
+                    iniciar(async () => {
+                      const resultado = await eliminar(item.id);
+                      if (!resultado.ok) toast.error(resultado.error);
+                    })
+                  }
+                >
+                  Eliminar
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         )}
       </div>
     </form>

@@ -26,7 +26,7 @@ export default function AccesosPage({ searchParams }: PageProps<"/admin/usuarios
     <>
       <EncabezadoPagina
         titulo="Administración"
-        descripcion="Cada inicio y cierre de sesión, y cada intento fallido. No se puede editar ni borrar."
+        descripcion="Cada inicio y cierre de sesión, cada intento fallido y cada bloqueo. No se puede editar ni borrar."
       />
       <PestanasAdministracion activa="accesos" />
       <Suspense fallback={<CargandoPagina />}>
@@ -106,7 +106,12 @@ async function Registro({ searchParams }: Pick<PageProps<"/admin/usuarios/acceso
                     {hora.format(new Date(a.fecha))}
                   </TableCell>
                   <TableCell className="whitespace-normal tablet:whitespace-nowrap">
-                    <span className={cn(a.evento === "fallido" && "font-semibold text-catsa-danger")}>
+                    <span
+                      className={cn(
+                        (a.evento === "fallido" || a.evento === "bloqueo") &&
+                          "font-semibold text-catsa-danger",
+                      )}
+                    >
                       {eventosAcceso[a.evento]}
                     </span>
                   </TableCell>

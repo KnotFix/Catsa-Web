@@ -6,7 +6,7 @@
 | Repo        | Catsa-Web                        |
 | Entregable  | Control de calidad y publicación |
 | Responsable | KnotFix                          |
-| Actualizada | 2026-12-11                       |
+| Actualizada | 2026-12-14                       |
 | Depende de  | WEB-10, WEB-11, WEB-12           |
 
 ## Qué es
@@ -28,11 +28,37 @@ Verificación de salida: todas las páginas, panel, accesibilidad, rendimiento, 
   - `Content-Security-Policy` sin nonces (con Cache Components los nonces obligan a renderizar cada visita) y `Strict-Transport-Security` fuera de desarrollo, en `next.config.ts`. Probado en el build de producción: 0 bloqueos en 17 páginas, el mapa de Google carga y sin sesión el panel manda al login.
   - Se creó `docs/pendientes.md` con la lista de pendientes del front (traducciones, imágenes, rendimiento, seguridad, panel, datos de CATSA y publicación).
 - 2026-12-11 · `MEDIA_URL` apunta a la dirección pública de Cloudflare R2 en `.env.local` y en Dokploy (variable de entorno y argumento de build), porque los archivos subidos del ambiente de pruebas pasaron a R2 (API-12 en Catsa-Api, D-023). La CSP `img-src` y `next/image` la toman de ahí sin cambios de código. Verificado en el servidor de pruebas: la CSP incluye `r2.dev` y `/_next/image` con imágenes de R2 responde 200.
+- 2026-12-14 · Correcciones del informe de QA externo del ambiente de pruebas (Alejandro, KnotFix, 2026-12-12 y 2026-12-13). Verificado en local con build de producción (`next build` + `next start` contra la API local): pasan format:check, lint, typecheck y build. Sin commit todavía (pendiente del OK).
+  - E-01/E-02: `/noticias/<inexistente>` y `/puestos/<inexistente>` responden HTTP 404 con el título "Página no encontrada · CATSA" y un solo encabezado y pie. `src/proxy.ts` consulta el slug en Catsa-Api (HEAD, con el nuevo `src/lib/api/existe.ts`; recuerda 5 min si existe y 20 s si no; si la API no responde, deja pasar la página) y reescribe al 404 antes de renderizar, porque con Cache Components la página empieza a transmitirse con 200. Nuevos `src/app/(sitio)/not-found.tsx` y `src/components/sitio/no-encontrada.tsx` (compartido); `generateMetadata` devuelve ese título.
+  - P-01/P-03/P-04/E-03: video de la portada recodificado: AV1 de 1600 px en 0,99 MB (antes 5,3 MB), H.264 de 1600 px en 2,3 MB como respaldo y H.264 de 960 px en 1,3 MB para móvil (antes 2,7 MB). Archivos `atardecer-1600.av1.mp4`, `atardecer-1600.mp4` y `atardecer-960.mp4`. Se quitaron de `public/` los `atardecer-1920*` y `atardecer-1280` anteriores y los videos `portada-*` sin uso (unos 15 MB; quedan en el historial de git). `/sitio/video/*` sale con `Cache-Control` de 1 año `immutable` (`next.config.ts`).
+  - P-02: las noticias recientes se prerenderizan en el build (`generateStaticParams` en `noticias/[slug]`); CLS medido 0 y sin esqueleto.
+  - P-06: `minimumCacheTTL` de `next/image` a 30 días.
+  - A-01: anillo de foco verde con halo exterior crema (`sitio.css`), para que se vea sobre fondos oscuros.
+  - A-02: el botón "Nosotros" lleva `aria-controls` hacia su submenú.
+  - A-03: texto alternativo en las fotos de la línea de tiempo (Sobre nosotros) y en las 4 fotos de programas de RSE.
+  - A-05: los enlaces que abren pestaña nueva lo anuncian al lector de pantalla (nuevo `src/components/shared/pestana-nueva.tsx`) en Contáctenos, el pie y el PDF del puesto.
+  - A-06: los id de degradados SVG de los dibujos de caña ya no se repiten (`useId`); sin id duplicados en el DOM del inicio.
+  - A-07: números 01 a 04 de RSE con un color más claro para el contraste.
+  - S-01: `og:url` en todas las páginas con el nuevo `metadatosPagina()` en `features/contenido/ajustes.ts` (canonical, `og:url` e imagen para compartir por defecto).
+  - S-04: meta descripciones de Sobre nosotros y Cómo trabajamos recortadas a menos de 160 caracteres.
+  - F-03: se agregó `/favicon.ico` (marca de CATSA); respondía 404.
+  - R-01/R-02: pie en móvil con el bloque de marca a todo el ancho y los grupos de enlaces en dos columnas (Empresa a la izquierda, Productos y Más a la derecha), enlaces de 44 px de alto.
+  - R-03: en tablet la figura del encabezado de las páginas internas se queda a la derecha del título.
+  - Sin cambio, con motivo: F-01 (`rrhh@catsa.test`) y C-01 ("Nombre de quien habla · Cargo") son datos de ejemplo (`sembrar_ejemplos` y noticias de prueba), la plantilla muestra lo que está cargado. P-07: el mapa ya carga diferido (`MapaDiferido`). S-03: `robots.txt` referencia el sitemap en producción (`INDEXAR=true`) y se omite a propósito en pruebas. SEC-02: `unsafe-inline` es decisión, los nonces obligan a renderizar cada visita con Cache Components. A-04: los sellos del inicio mantienen `alt=""` porque el texto del enlace ya nombra el sello; en Cómo trabajamos tienen alt. R-01 (correos y puntos del carrusel): los correos ya tienen área táctil de 44 px con `.area-toque`; los puntos miden 24 px (mínimo de WCAG 2.2 AA) con flechas de 44 px. P-05: las fotos de los paneles de áreas se ven grandes al abrir un panel; se mantienen los tamaños.
+  - Pendiente del administrador del servidor (no es código): cambiar la contraseña de Dokploy y activar ahí la 2FA; desactivar la expiración de la llave de Tailscale.
+- 2026-12-14 · Revisión del panel administrativo en el navegador: 14 páginas, móvil a 375 px, sin errores de consola. Va con la revisión del backend registrada como API-14 en Catsa-Api. Pasan format:check, lint, typecheck y build; probado en el build de producción local. Sin commit todavía (pendiente del OK).
+  - ADM-02: el registro de accesos muestra y filtra "Cuenta bloqueada" (`src/features/usuarios/types.ts`, `src/app/admin/(panel)/usuarios/accesos/page.tsx`).
+  - ADM-04: pestaña "Vencidos" en Puestos (`FiltroPuesto` en `src/features/puestos/types.ts`, `src/features/puestos/server/panel.ts`, `src/app/admin/(panel)/puestos/page.tsx`); en móvil las pestañas pasan a la línea siguiente.
+  - ADM-05: nuevo `src/lib/aviso-al-salir.ts` (`useAvisoAlSalir`), usado en el editor de noticias, el formulario de puestos y ahora también en Contenido del sitio y Ajustes, que antes no avisaban al salir con cambios sin guardar.
+  - ADM-06: borrar una categoría o un área pide confirmación (`src/components/shared/gestor-etiquetas.tsx`).
+  - `src/types/api.d.ts` regenerado con `npm run api:tipos`.
 
 ## Artefactos
 
 - `Dockerfile` y configuración de build (commit `11a35a3`)
 - Commit `f229db4`: `src/features/sitio/components/mapa-diferido.tsx` (nuevo), `next.config.ts`, `docs/pendientes.md` (nuevo). Resto de archivos no informado en el parte.
+- Correcciones del QA externo (2026-12-14, sin commit): `src/proxy.ts`, `src/lib/api/existe.ts` (nuevo), `src/app/(sitio)/not-found.tsx` (nuevo), `src/components/sitio/no-encontrada.tsx` (nuevo), `src/components/shared/pestana-nueva.tsx` (nuevo), `src/features/contenido/ajustes.ts` (`metadatosPagina()`), `src/app/(sitio)/sitio.css`, `next.config.ts`, `public/sitio/video/atardecer-1600.av1.mp4`, `atardecer-1600.mp4`, `atardecer-960.mp4` (nuevos), `public/favicon.ico` (nuevo). Resto de archivos no informado en el parte.
+- Revisión del panel (2026-12-14, sin commit): `src/features/usuarios/types.ts`, `src/app/admin/(panel)/usuarios/accesos/page.tsx`, `src/features/puestos/types.ts`, `src/features/puestos/server/panel.ts`, `src/app/admin/(panel)/puestos/page.tsx`, `src/lib/aviso-al-salir.ts` (nuevo), `src/components/shared/gestor-etiquetas.tsx`, `src/types/api.d.ts` (regenerado). Los formularios de noticias, puestos, Contenido del sitio y Ajustes usan `useAvisoAlSalir`; sus archivos no se informan en el parte.
 
 ## Notas
 
@@ -40,5 +66,8 @@ Verificación de salida: todas las páginas, panel, accesibilidad, rendimiento, 
 - 2026-12-10: Falta revisar la CSP con el `MEDIA_URL` real.
 - 2026-12-11: Resuelto para el ambiente de pruebas: la CSP ya toma el `MEDIA_URL` de R2. En producción hay que repetir la revisión con su `MEDIA_URL`.
 - 2026-12-10: Por decidir: si se borran unos 25 MB sin uso en `public/sitio/` (el video `portada-*` y 10 fotos).
+- 2026-12-14: Se quitaron los videos `portada-*` y los `atardecer-*` anteriores (unos 15 MB). Las 10 fotos sin uso no se mencionan en el parte.
+- 2026-12-14: `/sitio/video/*` se guarda un año en caché (`immutable`): un video que cambie debe llevar un nombre nuevo.
+- 2026-12-14: El 404 de noticias y puestos depende de que `src/proxy.ts` consulte el slug en la API; si la API no responde, la página pasa y no hay 404 real.
 
 - Va de la mano con API-11 y API-12 en Catsa-Api.

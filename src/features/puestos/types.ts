@@ -37,10 +37,14 @@ export const estadosPuesto: Record<EstadoPuesto, string> = {
   cerrado: "Cerrado",
 };
 
+/** Pestañas del panel: los estados más "vencido" (abierto con la fecha de cierre pasada). */
+export type FiltroPuesto = EstadoPuesto | "vencido";
+
 /** Títulos de las pestañas del panel. Escritos tal cual: "Borrador" + "s" no da el plural. */
-export const filtrosPuesto: Record<EstadoPuesto, string> = {
+export const filtrosPuesto: Record<FiltroPuesto, string> = {
   borrador: "Borradores",
   abierto: "Abiertos",
+  vencido: "Vencidos",
   cerrado: "Cerrados",
 };
 

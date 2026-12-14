@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import Link from "next/link";
 import { ArrowLeft, Eye } from "lucide-react";
 import { toast } from "sonner";
@@ -24,6 +24,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { SelectorMedio } from "@/features/medios/components/selector-medio";
 import type { Medio } from "@/features/medios/types";
+import { useAvisoAlSalir } from "@/lib/aviso-al-salir";
 import { abrirPuesto, cerrarPuesto, crearPuesto, eliminarPuesto, guardarPuesto } from "../../actions";
 import {
   estadosPuesto,
@@ -85,12 +86,7 @@ export function FormularioPuesto({
       setSucio(true);
     };
 
-  useEffect(() => {
-    if (!sucio) return;
-    const avisar = (e: BeforeUnloadEvent) => e.preventDefault();
-    window.addEventListener("beforeunload", avisar);
-    return () => window.removeEventListener("beforeunload", avisar);
-  }, [sucio]);
+  useAvisoAlSalir(sucio);
 
   function entrada(): PuestoEntrada | null {
     if (valores.area === null) {
