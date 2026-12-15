@@ -13,14 +13,22 @@ import { ArticuloNoticia } from "@/features/noticias/components/articulo-noticia
 // Las noticias más recientes salen completas al construir: sin esto la página
 // llegaba con un esqueleto y el artículo, al aparecer, empujaba el cierre (CLS).
 // Las que se publiquen después se arman al pedirlas. Cache Components exige al
-// menos un parámetro: si la API no responde al construir, uno que no existe.
+// menos un parámetro: si la API no responde al construir (Dokploy construye sin
+// ella), uno de relleno que no consulta a Django. Django nunca genera un slug que
+// empiece con guion bajo, así que no choca con una noticia real.
+const RELLENO = "_sin-noticias";
+
 export async function generateStaticParams() {
   const { results } = await listarNoticias();
-  return results.length ? results.map(({ slug }) => ({ slug })) : [{ slug: "sin-noticias" }];
+  return results.length ? results.map(({ slug }) => ({ slug })) : [{ slug: RELLENO }];
+}
+
+function leerNoticia(slug: string) {
+  return slug === RELLENO ? Promise.resolve(null) : obtenerNoticia(slug);
 }
 
 export async function generateMetadata({ params }: PageProps<"/noticias/[slug]">): Promise<Metadata> {
-  const noticia = await obtenerNoticia((await params).slug);
+  const noticia = await leerNoticia((await params).slug);
   if (!noticia) return { title: "Página no encontrada" };
   return {
     title: noticia.titulo,
@@ -59,7 +67,7 @@ export default function NoticiaPage({ params }: PageProps<"/noticias/[slug]">) {
 }
 
 async function Articulo({ params }: Pick<PageProps<"/noticias/[slug]">, "params">) {
-  const noticia = await obtenerNoticia((await params).slug);
+  const noticia = await leerNoticia((await params).slug);
   if (!noticia) notFound();
 
   return <ArticuloNoticia noticia={noticia} />;
