@@ -13,10 +13,11 @@ import { video } from "../imagenes";
  * Lo primero que se ve es el póster (una imagen optimizada por Next, el LCP).
  * El video se pide después de montar y aparece encima cuando ya corre. No se
  * reproduce con movimiento reducido ni con ahorro de datos: queda el póster.
- * En escritorio va en AV1 (o H.264 si el navegador no lo lee); en móvil, una
- * versión de 1280 px. El botón lo pausa (WCAG 2.2.2: lo que se mueve más de
+ * Va en AV1 (o H.264 si el navegador no lo lee), y con la pantalla en vertical,
+ * en un recorte propio. El botón lo pausa (WCAG 2.2.2: lo que se mueve más de
  * 5 s se tiene que poder detener).
  */
+const VERTICAL = "(max-width: 899px) and (orientation: portrait)";
 const MENOS_MOVIMIENTO = "(prefers-reduced-motion: reduce)";
 
 function suscribirPreferencias(avisar: () => void) {
@@ -76,7 +77,7 @@ export function Portada({
           src={video.poster.src}
           alt=""
           fill
-          sizes="100vw"
+          sizes={`${VERTICAL} 211vh, 100vw`}
           loading="eager"
           fetchPriority="high"
           className="poster"
@@ -93,9 +94,10 @@ export function Portada({
             aria-hidden
             onPlaying={() => setCorriendo(true)}
           >
-            <source src={video.av1} type='video/mp4; codecs="av01.0.08M.10"' media="(min-width: 900px)" />
-            <source src={video.grande} type="video/mp4" media="(min-width: 900px)" />
-            <source src={video.movil} type="video/mp4" />
+            <source src={video.verticalAv1} type='video/mp4; codecs="av01.0.04M.10"' media={VERTICAL} />
+            <source src={video.verticalH264} type="video/mp4" media={VERTICAL} />
+            <source src={video.av1} type='video/mp4; codecs="av01.0.08M.10"' />
+            <source src={video.h264} type="video/mp4" />
           </video>
         )}
         <div className="veil" />
