@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState, useTransition } from "
 import Link from "next/link";
 import { ArrowLeft, Eye } from "lucide-react";
 import { toast } from "sonner";
+import { AvisoAlSalir } from "@/components/shared/aviso-al-salir";
 import { Campo, conError } from "@/components/shared/campo";
 import {
   AlertDialog,
@@ -23,7 +24,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { SelectorMedio } from "@/features/medios/components/selector-medio";
 import type { Medio } from "@/features/medios/types";
-import { useAvisoAlSalir } from "@/lib/aviso-al-salir";
 import { archivarNoticia, eliminarNoticia, guardarNoticia, publicarNoticia } from "../../actions";
 import {
   estadosNoticia,
@@ -146,9 +146,6 @@ export function EditorNoticia({
     return () => clearTimeout(espera);
   }, [sucio, esBorrador, titulo, guardar]);
 
-  // Aviso del navegador si se sale con cambios sin guardar.
-  useAvisoAlSalir(sucio);
-
   function publicar() {
     iniciar(async () => {
       if (!(await guardar({ silencioso: true }))) return void toast.error("Revise los campos marcados.");
@@ -180,6 +177,7 @@ export function EditorNoticia({
 
   return (
     <div className="grid gap-8">
+      <AvisoAlSalir activo={sucio} />
       <h1 className="sr-only">Editar noticia: {noticia.titulo || "sin título"}</h1>
       <div className="sticky top-[68px] z-10 -mx-4 -mt-4 flex flex-wrap items-center justify-between gap-3 border-b bg-catsa-field/95 px-4 py-3 backdrop-blur movil:-mx-6 movil:-mt-6 movil:px-6 tablet:top-0 tablet:-mx-8 tablet:-mt-8 tablet:px-8">
         <div className="flex items-center gap-3">
