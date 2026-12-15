@@ -77,6 +77,7 @@ export function CodigosRespaldo({ codigos }: { codigos: string[] }) {
 
       {/* Navegación completa: el panel vuelve a leer la sesión, ya con la 2FA activa. */}
       <Button asChild size="lg" className={guardados ? "" : "pointer-events-none opacity-50"}>
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- recarga completa a propósito */}
         <a href="/admin" aria-disabled={!guardados} tabIndex={guardados ? undefined : -1}>
           Entrar al panel
         </a>
