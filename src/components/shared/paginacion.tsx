@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Route } from "next";
+import { EnlaceCargando } from "@/components/shared/enlace-cargando";
 import { POR_PAGINA } from "@/lib/api/tipos";
 
 /**
@@ -20,12 +21,14 @@ export function Paginacion({
   const paginas = Math.ceil(total / porPagina);
   if (paginas <= 1) return null;
 
-  const clase = "rounded-lg border px-4 py-2 text-sm font-semibold transition-colors hover:bg-catsa-cream";
+  const clase =
+    "relative rounded-lg border px-4 py-2 text-sm font-semibold transition-colors hover:bg-catsa-cream";
   return (
     <nav aria-label="Paginación" className="mt-10 flex items-center justify-between gap-4">
       {pagina > 1 ? (
         <Link href={enlace(pagina - 1)} className={clase} rel="prev">
           Anterior
+          <EnlaceCargando />
         </Link>
       ) : (
         <span />
@@ -36,6 +39,7 @@ export function Paginacion({
       {pagina < paginas ? (
         <Link href={enlace(pagina + 1)} className={clase} rel="next">
           Siguiente
+          <EnlaceCargando />
         </Link>
       ) : (
         <span />

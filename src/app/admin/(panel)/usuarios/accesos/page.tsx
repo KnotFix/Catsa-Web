@@ -1,12 +1,13 @@
+import { CargandoListado, CargandoTabla } from "@/components/shared/cargando";
 import { CampoBusqueda } from "@/components/shared/campo-busqueda";
 import { Suspense } from "react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
+import { EnlaceCargando } from "@/components/shared/enlace-cargando";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { EstadoVacio } from "@/components/shared/estado-vacio";
 import { leerPagina, Paginacion } from "@/components/shared/paginacion";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { PestanasAdministracion } from "@/features/usuarios/components/pestanas-administracion";
 import { listarAccesos } from "@/features/usuarios/server/api";
@@ -29,7 +30,7 @@ export default function AccesosPage({ searchParams }: PageProps<"/admin/usuarios
         descripcion="Cada inicio y cierre de sesión, cada intento fallido y cada bloqueo. No se puede editar ni borrar."
       />
       <PestanasAdministracion activa="accesos" />
-      <Suspense fallback={<CargandoPagina />}>
+      <Suspense fallback={<CargandoListado />}>
         <Registro searchParams={searchParams} />
       </Suspense>
     </>
@@ -44,7 +45,6 @@ async function Registro({ searchParams }: Pick<PageProps<"/admin/usuarios/acceso
   const evento = EVENTOS.find((e) => e === consulta.evento);
   const buscar = typeof consulta.buscar === "string" ? consulta.buscar : undefined;
   const pagina = leerPagina(consulta.pagina);
-  const { count, results } = await listarAccesos({ evento, buscar, pagina });
 
   const enlace = (cambios: Record<string, string | undefined>): Route => {
     const p = new URLSearchParams(
@@ -65,11 +65,12 @@ async function Registro({ searchParams }: Pick<PageProps<"/admin/usuarios/acceso
               href={enlace({ evento: e, pagina: undefined })}
               aria-current={evento === e ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-3 text-sm font-semibold whitespace-nowrap movil:py-1.5",
+                "relative rounded-md px-3 py-3 text-sm font-semibold whitespace-nowrap movil:py-1.5",
                 evento === e ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
               )}
             >
               {e ? eventosAcceso[e] : "Todos"}
+              <EnlaceCargando />
             </Link>
           ))}
         </nav>
@@ -84,6 +85,28 @@ async function Registro({ searchParams }: Pick<PageProps<"/admin/usuarios/acceso
         </form>
       </div>
 
+      {/* La clave cambia con el filtro y la página: el esqueleto sale en cada cambio, no solo al entrar. */}
+      <Suspense key={enlace({ pagina: String(pagina) })} fallback={<CargandoTabla filas={12} />}>
+        <Resultados evento={evento} buscar={buscar} pagina={pagina} enlace={enlace} />
+      </Suspense>
+    </>
+  );
+}
+
+async function Resultados({
+  evento,
+  buscar,
+  pagina,
+  enlace,
+}: {
+  evento?: EventoAcceso;
+  buscar?: string;
+  pagina: number;
+  enlace: (cambios: Record<string, string | undefined>) => Route;
+}) {
+  const { count, results } = await listarAccesos({ evento, buscar, pagina });
+  return (
+    <>
       {results.length === 0 ? (
         <EstadoVacio titulo="No hay registros con ese filtro" />
       ) : (

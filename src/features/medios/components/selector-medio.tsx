@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
+import { CargandoSelector } from "@/components/shared/cargando";
 import { idEtiqueta } from "@/components/shared/campo";
 import { Button } from "@/components/ui/button";
 import {
@@ -139,6 +140,7 @@ function Explorador({ tipo, onElegir }: { tipo: TipoMedio; onElegir: (medio: Med
         onChange={(e) => setBuscar(e.target.value)}
       />
       {error && <p className="text-sm text-catsa-danger">{error}</p>}
+      {medios === null && !error && <CargandoSelector />}
       {medios?.length === 0 && <p className="py-8 text-center text-sm text-catsa-muted">No hay archivos.</p>}
       <ul className="grid max-h-[50vh] grid-cols-3 gap-3 overflow-y-auto movil:grid-cols-4">
         {medios?.map((medio) => (

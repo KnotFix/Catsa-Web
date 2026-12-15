@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Skeleton } from "@/components/ui/skeleton";
 import { FormularioOlvide } from "@/features/auth/components/formulario-olvide";
 
 export const metadata: Metadata = { title: "Recuperar contraseña" };
@@ -10,7 +11,7 @@ export default function OlvidePage({ searchParams }: PageProps<"/admin/olvide">)
   return (
     <>
       <h1 className="mt-6 text-xl text-catsa-ink">¿Olvidó su contraseña?</h1>
-      <Suspense>
+      <Suspense fallback={<Skeleton className="mt-2 h-48 w-full" />}>
         <Contenido searchParams={searchParams} />
       </Suspense>
       <p className="mt-6 text-center text-sm">

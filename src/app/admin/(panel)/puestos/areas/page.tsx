@@ -2,10 +2,10 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { CargandoEtiquetas } from "@/components/shared/cargando";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { GestorEtiquetas } from "@/components/shared/gestor-etiquetas";
 import { Button } from "@/components/ui/button";
-import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { eliminarArea, guardarArea } from "@/features/puestos/actions";
 import { listarAreasPanel } from "@/features/puestos/server/panel";
@@ -25,7 +25,7 @@ export default function AreasPage() {
         titulo="Áreas"
         descripcion="Agrupan los puestos y sirven de filtro en el sitio. Un área con puestos no se puede eliminar."
       />
-      <Suspense fallback={<CargandoPagina />}>
+      <Suspense fallback={<CargandoEtiquetas />}>
         <Lista />
       </Suspense>
     </>

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { CargandoFormulario } from "@/components/shared/cargando";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
-import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { FormularioAjustes } from "@/features/contenido/components/formulario-ajustes";
 import { obtenerAjustesPanel } from "@/features/contenido/server/panel";
@@ -19,7 +19,7 @@ export default function AjustesPage() {
         descripcion="Datos de contacto, horario, redes e imagen para compartir. Se editan aquí y cambian en todo el sitio a la vez."
       />
       <PestanasAdministracion activa="ajustes" />
-      <Suspense fallback={<CargandoPagina />}>
+      <Suspense fallback={<CargandoFormulario campos={6} />}>
         <Editor />
       </Suspense>
     </>

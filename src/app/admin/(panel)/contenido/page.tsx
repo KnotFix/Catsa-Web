@@ -2,8 +2,8 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { CargandoEspacios } from "@/components/shared/cargando";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
-import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { listarEspacios } from "@/features/contenido/server/panel";
 import type { EspacioPanel } from "@/features/contenido/types";
@@ -18,7 +18,7 @@ export default function ContenidoPanelPage() {
         titulo="Contenido del sitio"
         descripcion="Cambie textos e imágenes de las páginas sin tocar el diseño."
       />
-      <Suspense fallback={<CargandoPagina />}>
+      <Suspense fallback={<CargandoEspacios />}>
         <Espacios />
       </Suspense>
     </>

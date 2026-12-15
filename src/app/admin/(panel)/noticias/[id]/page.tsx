@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CargandoPagina } from "@/features/auth/components/protegido";
+import { CargandoEditor } from "@/components/shared/cargando";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { obtenerMedio } from "@/features/medios/server/api";
 import type { Medio } from "@/features/medios/types";
@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Editar noticia" };
 
 export default function EditarNoticiaPage({ params }: PageProps<"/admin/noticias/[id]">) {
   return (
-    <Suspense fallback={<CargandoPagina />}>
+    <Suspense fallback={<CargandoEditor />}>
       <Editor params={params} />
     </Suspense>
   );

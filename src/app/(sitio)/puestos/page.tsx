@@ -88,12 +88,21 @@ async function Listado({ searchParams }: Pick<PageProps<"/puestos">, "searchPara
   );
 }
 
+// Misma forma que el listado: aviso, filtros y, en escritorio, el puesto elegido a la derecha.
 function CargandoListado() {
   return (
-    <div className="grid gap-3">
-      <Skeleton className="h-24 rounded-xl" />
-      <Skeleton className="h-24 rounded-xl" />
-      <Skeleton className="h-24 rounded-xl" />
+    <div role="status">
+      <span className="sr-only">Cargando puestos…</span>
+      <Skeleton className="mb-8 h-24 rounded-2xl" />
+      <Skeleton className="mb-8 h-11 max-w-xl rounded-xl" />
+      <div className="grid gap-6 tablet:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
+        <div className="grid content-start gap-3">
+          <Skeleton className="h-36 rounded-2xl" />
+          <Skeleton className="h-36 rounded-2xl" />
+          <Skeleton className="h-36 rounded-2xl" />
+        </div>
+        <Skeleton className="hidden h-[calc(100dvh-8.5rem)] rounded-2xl tablet:block" />
+      </div>
     </div>
   );
 }

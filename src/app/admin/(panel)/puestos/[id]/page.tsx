@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CargandoPagina } from "@/features/auth/components/protegido";
+import { CargandoEditor } from "@/components/shared/cargando";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { FormularioPuesto } from "@/features/puestos/components/panel/formulario-puesto";
 import { listarAreasPanel, obtenerPuestoPanel, ubicacionesUsadas } from "@/features/puestos/server/panel";
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Editar puesto" };
 
 export default function EditarPuestoPage({ params }: PageProps<"/admin/puestos/[id]">) {
   return (
-    <Suspense fallback={<CargandoPagina />}>
+    <Suspense fallback={<CargandoEditor />}>
       <Editor params={params} />
     </Suspense>
   );

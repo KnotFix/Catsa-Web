@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { CargandoPagina } from "@/features/auth/components/protegido";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Configurar2fa } from "@/features/auth/components/configurar-2fa";
 import { obtenerTotp } from "@/features/auth/server/allauth";
 import { obtenerUsuario, tokenParaApi } from "@/features/auth/server/dal";
@@ -17,7 +17,7 @@ export default function Configurar2faPage() {
       <p className="mt-1 mb-6 text-sm text-catsa-muted">
         Para entrar al panel, cada usuario protege su cuenta con un código de su teléfono.
       </p>
-      <Suspense fallback={<CargandoPagina />}>
+      <Suspense fallback={<Skeleton className="h-80 w-full" />}>
         <Contenido />
       </Suspense>
     </>

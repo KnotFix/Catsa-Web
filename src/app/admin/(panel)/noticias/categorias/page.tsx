@@ -2,10 +2,10 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { CargandoEtiquetas } from "@/components/shared/cargando";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { GestorEtiquetas } from "@/components/shared/gestor-etiquetas";
 import { Button } from "@/components/ui/button";
-import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { eliminarCategoria, guardarCategoria } from "@/features/noticias/actions";
 import { listarCategoriasPanel } from "@/features/noticias/server/panel";
@@ -25,7 +25,7 @@ export default function CategoriasPage() {
         titulo="Categorías"
         descripcion="Agrupan las noticias. Las visibles aparecen como filtro en el sitio. Una categoría con noticias no se puede eliminar."
       />
-      <Suspense fallback={<CargandoPagina />}>
+      <Suspense fallback={<CargandoEtiquetas />}>
         <Lista />
       </Suspense>
     </>

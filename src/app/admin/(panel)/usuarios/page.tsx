@@ -1,3 +1,4 @@
+import { CargandoListado } from "@/components/shared/cargando";
 import { CampoBusqueda } from "@/components/shared/campo-busqueda";
 import { Suspense } from "react";
 import type { Metadata } from "next";
@@ -8,7 +9,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { descripcionModulos } from "@/config/modulos";
-import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { PestanasAdministracion } from "@/features/usuarios/components/pestanas-administracion";
 import { listarUsuarios } from "@/features/usuarios/server/api";
@@ -34,7 +34,7 @@ export default function UsuariosPanelPage({ searchParams }: PageProps<"/admin/us
         }
       />
       <PestanasAdministracion activa="usuarios" />
-      <Suspense fallback={<CargandoPagina />}>
+      <Suspense fallback={<CargandoListado pestanas={false} />}>
         <Listado searchParams={searchParams} />
       </Suspense>
     </>

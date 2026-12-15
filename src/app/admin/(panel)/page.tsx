@@ -1,14 +1,14 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CargandoInicio } from "@/components/shared/cargando";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
-import { Skeleton } from "@/components/ui/skeleton";
 import { accesosPanel, descripcionModulos, navegacionPanel } from "@/config/modulos";
 import { exigirPanel } from "@/features/auth/server/dal";
 
 export default function PanelInicioPage() {
   return (
-    <Suspense fallback={<Skeleton className="h-16 w-80" />}>
+    <Suspense fallback={<CargandoInicio />}>
       <Bienvenida />
     </Suspense>
   );

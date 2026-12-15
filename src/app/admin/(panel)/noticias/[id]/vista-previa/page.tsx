@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CargandoPagina } from "@/features/auth/components/protegido";
+import { CargandoArticulo } from "@/components/shared/cargando";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { ArticuloNoticia } from "@/features/noticias/components/articulo-noticia";
 import { vistaPreviaNoticia } from "@/features/noticias/server/panel";
@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Vista previa" };
 
 export default function VistaPreviaNoticiaPage({ params }: PageProps<"/admin/noticias/[id]/vista-previa">) {
   return (
-    <Suspense fallback={<CargandoPagina />}>
+    <Suspense fallback={<CargandoArticulo className="mx-auto max-w-3xl" />}>
       <VistaPrevia params={params} />
     </Suspense>
   );

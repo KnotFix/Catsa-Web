@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Contenedor } from "@/components/shared/contenedor";
 import { Button } from "@/components/ui/button";
 
-export default function ErrorSitio({ reset }: { error: Error; reset: () => void }) {
+export default function ErrorSitio({ retry }: { error: Error; retry: () => void }) {
   return (
     <Contenedor className="pt-36 pb-24 text-center">
       <h1 className="text-3xl text-catsa-ink">No pudimos cargar esta página</h1>
@@ -12,7 +12,7 @@ export default function ErrorSitio({ reset }: { error: Error; reset: () => void 
         Es un problema pasajero de nuestro lado. Intente de nuevo en un momento o siga por otra sección del
         sitio.
       </p>
-      <Button className="mt-8" onClick={reset}>
+      <Button className="mt-8" onClick={retry}>
         Reintentar
       </Button>
       <p className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px] font-bold text-catsa-green">

@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { CargandoFormulario } from "@/components/shared/cargando";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { Button } from "@/components/ui/button";
-import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { FormularioEspacio } from "@/features/contenido/components/formulario-espacio";
 import { porDefectoDeEspacios } from "@/features/contenido/espacios";
@@ -25,7 +25,7 @@ export default function EspacioPage({ params }: PageProps<"/admin/contenido/[cla
           Contenido del sitio
         </Link>
       </Button>
-      <Suspense fallback={<CargandoPagina />}>
+      <Suspense fallback={<CargandoFormulario encabezado />}>
         <Editor params={params} />
       </Suspense>
     </>

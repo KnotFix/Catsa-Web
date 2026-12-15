@@ -1,15 +1,16 @@
+import { CargandoListado, CargandoTabla } from "@/components/shared/cargando";
 import { CampoBusqueda } from "@/components/shared/campo-busqueda";
 import { Suspense } from "react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { Plus, Tags } from "lucide-react";
+import { EnlaceCargando } from "@/components/shared/enlace-cargando";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { EstadoVacio } from "@/components/shared/estado-vacio";
 import { leerPagina, Paginacion } from "@/components/shared/paginacion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { listarNoticiasPanel } from "@/features/noticias/server/panel";
 import { estadosNoticia, filtrosNoticia, type EstadoNoticia } from "@/features/noticias/types";
@@ -41,7 +42,7 @@ export default function NoticiasPanelPage({ searchParams }: PageProps<"/admin/no
           </div>
         }
       />
-      <Suspense fallback={<CargandoPagina />}>
+      <Suspense fallback={<CargandoListado />}>
         <Listado searchParams={searchParams} />
       </Suspense>
     </>
@@ -56,7 +57,6 @@ async function Listado({ searchParams }: Pick<PageProps<"/admin/noticias">, "sea
   const estado = ESTADOS.find((e) => e === consulta.estado);
   const buscar = typeof consulta.buscar === "string" ? consulta.buscar : undefined;
   const pagina = leerPagina(consulta.pagina);
-  const { count, results } = await listarNoticiasPanel({ estado, buscar, pagina });
 
   const enlace = (cambios: Record<string, string | undefined>): Route => {
     const p = new URLSearchParams(
@@ -77,11 +77,12 @@ async function Listado({ searchParams }: Pick<PageProps<"/admin/noticias">, "sea
               href={enlace({ estado: e, pagina: undefined })}
               aria-current={estado === e ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-3 text-sm font-semibold movil:py-1.5",
+                "relative rounded-md px-3 py-3 text-sm font-semibold movil:py-1.5",
                 estado === e ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
               )}
             >
               {e ? filtrosNoticia[e] : "Todas"}
+              <EnlaceCargando />
             </Link>
           ))}
         </nav>
@@ -96,6 +97,28 @@ async function Listado({ searchParams }: Pick<PageProps<"/admin/noticias">, "sea
         </form>
       </div>
 
+      {/* La clave cambia con el filtro y la página: el esqueleto sale en cada cambio, no solo al entrar. */}
+      <Suspense key={enlace({ pagina: String(pagina) })} fallback={<CargandoTabla />}>
+        <Resultados estado={estado} buscar={buscar} pagina={pagina} enlace={enlace} />
+      </Suspense>
+    </>
+  );
+}
+
+async function Resultados({
+  estado,
+  buscar,
+  pagina,
+  enlace,
+}: {
+  estado?: EstadoNoticia;
+  buscar?: string;
+  pagina: number;
+  enlace: (cambios: Record<string, string | undefined>) => Route;
+}) {
+  const { count, results } = await listarNoticiasPanel({ estado, buscar, pagina });
+  return (
+    <>
       {results.length === 0 ? (
         <EstadoVacio
           titulo={estado || buscar ? "No hay noticias con ese filtro" : "Todavía no hay noticias"}

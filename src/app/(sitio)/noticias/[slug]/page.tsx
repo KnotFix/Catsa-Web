@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Contenedor } from "@/components/shared/contenedor";
 import { Cierre } from "@/components/sitio/cierre";
-import { Skeleton } from "@/components/ui/skeleton";
+import { CargandoArticulo } from "@/components/shared/cargando";
 import { openGraphSitio } from "@/features/contenido/ajustes";
 import { listarNoticias, obtenerNoticia } from "@/features/noticias/api";
 import { ArticuloNoticia } from "@/features/noticias/components/articulo-noticia";
@@ -51,7 +51,7 @@ export default function NoticiaPage({ params }: PageProps<"/noticias/[slug]">) {
     <>
       <Contenedor className="max-w-3xl pt-32 pb-16 tablet:pt-36 tablet:pb-24">
         <VolverANoticias className="mb-6" />
-        <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+        <Suspense fallback={<CargandoArticulo />}>
           <Articulo params={params} />
         </Suspense>
       </Contenedor>

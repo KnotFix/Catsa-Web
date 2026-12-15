@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import type { Modulo } from "@/config/modulos";
-import { Skeleton } from "@/components/ui/skeleton";
+import { CargandoFormulario } from "@/components/shared/cargando";
 import { exigirModulo } from "../server/dal";
 
 /**
@@ -10,7 +10,7 @@ import { exigirModulo } from "../server/dal";
  */
 export function Protegido({ modulo, children }: { modulo: Modulo; children: ReactNode }) {
   return (
-    <Suspense fallback={<CargandoPagina />}>
+    <Suspense fallback={<CargandoFormulario encabezado campos={2} />}>
       <Verificar modulo={modulo}>{children}</Verificar>
     </Suspense>
   );
@@ -19,14 +19,4 @@ export function Protegido({ modulo, children }: { modulo: Modulo; children: Reac
 async function Verificar({ modulo, children }: { modulo: Modulo; children: ReactNode }) {
   await exigirModulo(modulo);
   return children;
-}
-
-export function CargandoPagina() {
-  return (
-    <div className="grid gap-4" aria-busy="true" aria-label="Cargando">
-      <Skeleton className="h-8 w-64" />
-      <Skeleton className="h-4 w-full max-w-96" />
-      <Skeleton className="h-48 w-full" />
-    </div>
-  );
 }

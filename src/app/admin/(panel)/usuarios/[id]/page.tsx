@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { CargandoFormulario } from "@/components/shared/cargando";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { AccionesUsuario } from "@/features/usuarios/components/acciones-usuario";
 import { FormularioUsuario } from "@/features/usuarios/components/formulario-usuario";
@@ -26,7 +26,7 @@ export default function UsuarioPage({ params, searchParams }: PageProps<"/admin/
           Usuarios
         </Link>
       </Button>
-      <Suspense fallback={<CargandoPagina />}>
+      <Suspense fallback={<CargandoFormulario encabezado />}>
         <Detalle params={params} searchParams={searchParams} />
       </Suspense>
     </>

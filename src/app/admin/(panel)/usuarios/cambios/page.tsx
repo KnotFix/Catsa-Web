@@ -1,13 +1,14 @@
+import { CargandoListado, CargandoTabla } from "@/components/shared/cargando";
 import { CampoBusqueda } from "@/components/shared/campo-busqueda";
 import { Suspense } from "react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
+import { EnlaceCargando } from "@/components/shared/enlace-cargando";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { EstadoVacio } from "@/components/shared/estado-vacio";
 import { leerPagina, Paginacion } from "@/components/shared/paginacion";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { descripcionModulos, MODULOS } from "@/config/modulos";
-import { CargandoPagina } from "@/features/auth/components/protegido";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { PestanasAdministracion } from "@/features/usuarios/components/pestanas-administracion";
 import { listarCambios } from "@/features/usuarios/server/api";
@@ -30,7 +31,7 @@ export default function CambiosPage({ searchParams }: PageProps<"/admin/usuarios
         descripcion="Quién publicó, editó o borró qué en el panel. No se puede editar ni borrar."
       />
       <PestanasAdministracion activa="cambios" />
-      <Suspense fallback={<CargandoPagina />}>
+      <Suspense fallback={<CargandoListado />}>
         <Historial searchParams={searchParams} />
       </Suspense>
     </>
@@ -59,7 +60,6 @@ async function Historial({ searchParams }: Pick<PageProps<"/admin/usuarios/cambi
   const modulo = MODULOS.find((m) => m === consulta.modulo);
   const buscar = typeof consulta.buscar === "string" ? consulta.buscar : undefined;
   const pagina = leerPagina(consulta.pagina);
-  const { count, results } = await listarCambios({ modulo, buscar, pagina });
 
   const enlace = (cambios: Record<string, string | undefined>): Route => {
     const p = new URLSearchParams(
@@ -80,11 +80,12 @@ async function Historial({ searchParams }: Pick<PageProps<"/admin/usuarios/cambi
               href={enlace({ modulo: m, pagina: undefined })}
               aria-current={modulo === m ? "page" : undefined}
               className={cn(
-                "shrink-0 rounded-md px-3 py-3 text-sm font-semibold movil:py-1.5",
+                "relative shrink-0 rounded-md px-3 py-3 text-sm font-semibold movil:py-1.5",
                 modulo === m ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
               )}
             >
               {m ? descripcionModulos[m].titulo : "Todos"}
+              <EnlaceCargando />
             </Link>
           ))}
         </nav>
@@ -99,6 +100,28 @@ async function Historial({ searchParams }: Pick<PageProps<"/admin/usuarios/cambi
         </form>
       </div>
 
+      {/* La clave cambia con el filtro y la página: el esqueleto sale en cada cambio, no solo al entrar. */}
+      <Suspense key={enlace({ pagina: String(pagina) })} fallback={<CargandoTabla filas={12} />}>
+        <Resultados modulo={modulo} buscar={buscar} pagina={pagina} enlace={enlace} />
+      </Suspense>
+    </>
+  );
+}
+
+async function Resultados({
+  modulo,
+  buscar,
+  pagina,
+  enlace,
+}: {
+  modulo?: (typeof MODULOS)[number];
+  buscar?: string;
+  pagina: number;
+  enlace: (cambios: Record<string, string | undefined>) => Route;
+}) {
+  const { count, results } = await listarCambios({ modulo, buscar, pagina });
+  return (
+    <>
       {results.length === 0 ? (
         <EstadoVacio titulo={modulo || buscar ? "No hay cambios con ese filtro" : "Todavía no hay cambios"} />
       ) : (
