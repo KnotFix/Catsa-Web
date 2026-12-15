@@ -4,6 +4,9 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Barra lateral del panel minimizada (solo iconos). No alcanza al menú de celular, que va aparte. */
+@custom-variant barra-mini (&:is(html[data-barra="mini"] .barra-lateral, html[data-barra="mini"] .barra-lateral *));
+
 @theme inline {
   /* Utilidades con la paleta CATSA: bg-catsa-green, text-catsa-muted, etc. */
   --color-catsa-green: var(--catsa-green);

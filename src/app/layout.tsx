@@ -30,7 +30,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-CR" className={`${poppins.variable} ${sourceSans.variable} h-full antialiased`}>
+    // suppressHydrationWarning: admin/layout.tsx le pone data-barra antes de que React hidrate.
+    <html
+      lang="es-CR"
+      className={`${poppins.variable} ${sourceSans.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
