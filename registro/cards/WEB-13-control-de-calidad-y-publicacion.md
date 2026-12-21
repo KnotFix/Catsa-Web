@@ -6,7 +6,7 @@
 | Repo        | Catsa-Web                        |
 | Entregable  | Control de calidad y publicación |
 | Responsable | KnotFix                          |
-| Actualizada | 2026-12-14                       |
+| Actualizada | 2026-12-21                       |
 | Depende de  | WEB-10, WEB-11, WEB-12           |
 
 ## Qué es
@@ -52,13 +52,18 @@ Verificación de salida: todas las páginas, panel, accesibilidad, rendimiento, 
   - ADM-05: nuevo `src/lib/aviso-al-salir.ts` (`useAvisoAlSalir`), usado en el editor de noticias, el formulario de puestos y ahora también en Contenido del sitio y Ajustes, que antes no avisaban al salir con cambios sin guardar.
   - ADM-06: borrar una categoría o un área pide confirmación (`src/components/shared/gestor-etiquetas.tsx`).
   - `src/types/api.d.ts` regenerado con `npm run api:tipos`.
+- 2026-12-21 · Lo anotado el 2026-12-14 como "sin commit" quedó en `dev`, con CI en verde y desplegado en el sitio de pruebas: `dadc141` (404 real, video, accesibilidad, datos para compartir) y `05f3a3c` (bloqueos, vencidos, aviso al salir, confirmaciones). También del 2026-12-14: `8f11f33` (el sitio se construye en Dokploy aunque la API no responda) y `3d6de98` (el panel tiene su propia página 404).
+- 2026-12-21 · QA completo del 2026-12-17: 16 hallazgos (Q1 a Q16) y prueba responsive en 21 anchos de 320 a 2560 px: 8 hallazgos (R1 a R8). Informes en `Documentación de Proyecto/Informe_QA_2026-12-17_INTERNO.md` e `Informe_Responsive_2026-12-17_INTERNO.md` (fuera del repo). Corregidos en `8d5afdd`: Q1, Q2, Q3, Q7 y R1 a R8 (ventanas del panel que no cabían en el teléfono, dirección larga en el editor, Contacto y How we work a 320 px, nombres de áreas cortados, filtros de Noticias, zonas de toque).
+- 2026-12-21 · Verificado en el sitio de pruebas: 17 páginas a 320 y 1280 px sin errores, imágenes rotas ni scroll horizontal; en el panel, un borrador de noticia se guardó dos veces y se eliminó.
+- 2026-12-21 · Pendiente: hallazgos Q4 a Q6 y Q8 a Q16; probar en Safari, Firefox y teléfonos reales; reactivar la 2FA antes de publicar (API-11).
 
 ## Artefactos
 
 - `Dockerfile` y configuración de build (commit `11a35a3`)
 - Commit `f229db4`: `src/features/sitio/components/mapa-diferido.tsx` (nuevo), `next.config.ts`, `docs/pendientes.md` (nuevo). Resto de archivos no informado en el parte.
-- Correcciones del QA externo (2026-12-14, sin commit): `src/proxy.ts`, `src/lib/api/existe.ts` (nuevo), `src/app/(sitio)/not-found.tsx` (nuevo), `src/components/sitio/no-encontrada.tsx` (nuevo), `src/components/shared/pestana-nueva.tsx` (nuevo), `src/features/contenido/ajustes.ts` (`metadatosPagina()`), `src/app/(sitio)/sitio.css`, `next.config.ts`, `public/sitio/video/atardecer-1600.av1.mp4`, `atardecer-1600.mp4`, `atardecer-960.mp4` (nuevos), `public/favicon.ico` (nuevo). Resto de archivos no informado en el parte.
-- Revisión del panel (2026-12-14, sin commit): `src/features/usuarios/types.ts`, `src/app/admin/(panel)/usuarios/accesos/page.tsx`, `src/features/puestos/types.ts`, `src/features/puestos/server/panel.ts`, `src/app/admin/(panel)/puestos/page.tsx`, `src/lib/aviso-al-salir.ts` (nuevo), `src/components/shared/gestor-etiquetas.tsx`, `src/types/api.d.ts` (regenerado). Los formularios de noticias, puestos, Contenido del sitio y Ajustes usan `useAvisoAlSalir`; sus archivos no se informan en el parte.
+- Commits `dadc141`, `05f3a3c`, `8f11f33` y `3d6de98` (2026-12-14, ya en `dev`) y `8d5afdd` (2026-12-21, QA del 2026-12-17). Archivos de `8d5afdd` no informados en el parte.
+- Correcciones del QA externo (2026-12-14, en `dadc141`): `src/proxy.ts`, `src/lib/api/existe.ts` (nuevo), `src/app/(sitio)/not-found.tsx` (nuevo), `src/components/sitio/no-encontrada.tsx` (nuevo), `src/components/shared/pestana-nueva.tsx` (nuevo), `src/features/contenido/ajustes.ts` (`metadatosPagina()`), `src/app/(sitio)/sitio.css`, `next.config.ts`, `public/sitio/video/atardecer-1600.av1.mp4`, `atardecer-1600.mp4`, `atardecer-960.mp4` (nuevos), `public/favicon.ico` (nuevo). Resto de archivos no informado en el parte.
+- Revisión del panel (2026-12-14, en `05f3a3c`): `src/features/usuarios/types.ts`, `src/app/admin/(panel)/usuarios/accesos/page.tsx`, `src/features/puestos/types.ts`, `src/features/puestos/server/panel.ts`, `src/app/admin/(panel)/puestos/page.tsx`, `src/lib/aviso-al-salir.ts` (nuevo), `src/components/shared/gestor-etiquetas.tsx`, `src/types/api.d.ts` (regenerado). Los formularios de noticias, puestos, Contenido del sitio y Ajustes usan `useAvisoAlSalir`; sus archivos no se informan en el parte.
 
 ## Notas
 

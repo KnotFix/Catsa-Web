@@ -6,7 +6,7 @@
 | Repo        | Catsa-Web                         |
 | Entregable  | Rediseño de las páginas del sitio |
 | Responsable | KnotFix                           |
-| Actualizada | 2026-12-10                        |
+| Actualizada | 2026-12-21                        |
 | Depende de  | —                                 |
 
 ## Qué es
@@ -82,6 +82,13 @@ Revisión completa del diseño del sitio y del panel, anunciada para después de
   - Accesibilidad: axe-core (WCAG 2.1 AA y buenas prácticas) sin violaciones en 31 páginas del sitio y del panel, a 390 y 1280 px. Se corrigieron el nombre de los paneles de áreas, el carrusel de fotos (recorrible con teclado, con `tabIndex` y `aria-label`), el encabezado móvil del panel como `<header>`, la barra lateral con `aria-label` y el foco visible del mapa.
   - Los avisos de validación de los formularios del panel salen en español aunque el navegador esté en inglés (`components/shared/validacion-en-espanol.tsx`).
   - Se borraron 31 reglas sin uso de `sitio.css`.
+- 2026-12-15 · Video de la portada a la resolución del original y recorte propio para el celular (`1566caa`, ya en `dev`).
+- 2026-12-21 · Portada, barra, agua y botones (`8d5afdd`, ya en `dev` y desplegado en el sitio de pruebas):
+  - Portada con "Central Azucarera Tempisque" como titular grande y la frase "Cultivamos Guanacaste desde 1975" debajo.
+  - Barra completa arriba que, al bajar, se desprende como gota y queda en pastilla casi transparente.
+  - Sección del agua en Cómo trabajamos.
+  - Botones del sitio unificados en `components/sitio/botones.css` y confirmaciones del panel en `components/shared/confirmar.tsx`.
+  - Los paneles de áreas del inicio responden bien al volver a tocarlos.
 
 ## Artefactos
 
@@ -96,6 +103,8 @@ Revisión completa del diseño del sitio y del panel, anunciada para después de
 - Commit `c04f988` (fichas en panel, puestos en dos columnas, portada): `src/features/sitio/components/ficha-producto.tsx` y `panel-fichas.tsx` (nuevos), `catalogo-productos.tsx`, `productos-inicio.tsx`, `src/components/ui/sheet.tsx` (`overlayClassName`), `src/app/(sitio)/productos/estilos.css`, `src/app/(sitio)/productos/[slug]/` (borrada), `next.config.ts`, `src/app/sitemap.ts`, `src/features/puestos/components/detalle-puesto-panel.tsx` y `lista-seleccionable.tsx` (nuevos), `tarjeta-puesto.tsx`, `lista-puestos.tsx`, `src/app/(sitio)/puestos/page.tsx`, `src/app/(sitio)/inicio.css`, `src/app/(sitio)/page.tsx`, `src/app/(sitio)/sitio.css`, `src/components/layout/sitio/encabezado.tsx`, `src/config/sitio.ts`, `tabla-especificaciones.tsx`, `src/components/ui/button.tsx`, `input.tsx`, `select.tsx`, `README.md`.
 - Commits `48e2cca`, `379cd2f`, `628024a`, `c598bf5`, `f4de182` y `ed7bba0` (2026-12-05 a 2026-12-09). Archivos exactos no informados en el parte.
 - Commit `f229db4` (panel y accesibilidad): `src/components/shared/campo-busqueda.tsx` y `src/components/shared/validacion-en-espanol.tsx` (nuevos), `src/app/(sitio)/sitio.css`. Resto de archivos no informado en el parte.
+- Commit `1566caa` (2026-12-15), video de la portada. Archivos no informados en el parte.
+- Commit `8d5afdd` (2026-12-21): `src/components/sitio/botones.css` y `src/components/shared/confirmar.tsx`. Resto de archivos no informado en el parte.
 
 ## Notas
 
