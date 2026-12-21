@@ -7,7 +7,7 @@
   .intro-line h2 {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: clamp(24px, 3.2vw, 36px);
+    font-size: clamp(26px, 3.46vw, 39px);
     color: var(--catsa-green);
     max-width: 24ch;
     margin: 14px auto 0;
@@ -71,7 +71,7 @@
     transform: translateX(-50%);
     font-family: var(--font-poppins);
     font-weight: 700;
-    font-size: clamp(70px, 9vw, 120px);
+    font-size: clamp(70px, 9.72vw, 120px);
     color: rgba(247, 243, 234, 0.9);
     line-height: 0.8;
     mix-blend-mode: soft-light;
@@ -80,7 +80,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     font-weight: 700;
@@ -99,13 +99,13 @@
   .pz-text h3 {
     font-family: var(--font-poppins);
     font-weight: 700;
-    font-size: clamp(24px, 3vw, 36px);
+    font-size: clamp(26px, 3.24vw, 39px);
     color: var(--catsa-green);
     margin-bottom: 14px;
     line-height: 1.1;
   }
   .pz-text p {
-    font-size: 16.5px;
+    font-size: 18px;
     color: var(--catsa-muted);
     line-height: 1.75;
     max-width: 50ch;
@@ -142,7 +142,7 @@
   .logros li {
     position: relative;
     padding-left: 22px;
-    font-size: 15px;
+    font-size: 17px;
     color: var(--catsa-ink);
     line-height: 1.5;
   }
@@ -168,13 +168,13 @@
   .amb-head h2 {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: clamp(26px, 3.4vw, 40px);
+    font-size: clamp(28px, 3.67vw, 43px);
     color: var(--catsa-green);
     margin: 10px 0 18px;
     line-height: 1.15;
   }
   .amb-head p {
-    font-size: 17px;
+    font-size: 18.5px;
     color: var(--catsa-body);
     line-height: 1.7;
   }
@@ -193,7 +193,7 @@
     object-fit: cover;
   }
   .fauna figcaption {
-    font-size: 13px;
+    font-size: 15px;
     color: var(--catsa-muted);
     margin-top: 8px;
     line-height: 1.4;
@@ -210,15 +210,24 @@
     border-radius: 16px;
     padding: 28px;
   }
+  .amb-card a {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 17.5px;
+    font-weight: 600;
+    color: var(--catsa-green);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
   .amb-card h3 {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: 20px;
+    font-size: 22px;
     color: var(--catsa-green);
     margin-bottom: 10px;
   }
   .amb-card p {
-    font-size: 16px;
+    font-size: 17.5px;
     color: var(--catsa-body);
     line-height: 1.7;
   }

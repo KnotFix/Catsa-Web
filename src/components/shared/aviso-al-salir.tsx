@@ -3,16 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import { Confirmar } from "@/components/shared/confirmar";
 
 /**
  * Mientras haya cambios sin guardar, pide confirmar antes de perderlos:
@@ -62,20 +53,16 @@ export function AvisoAlSalir({ activo }: { activo: boolean }) {
   }, [activo, router]);
 
   return (
-    <AlertDialog open={abierto} onOpenChange={setAbierto}>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>¿Salir sin guardar?</AlertDialogTitle>
-          <AlertDialogDescription>
-            Tiene cambios sin guardar en esta página. Si sale ahora, se pierden.
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Seguir editando</AlertDialogCancel>
-          <AlertDialogAction onClick={() => continuar.current?.()}>Salir sin guardar</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <Confirmar
+      abierto={abierto}
+      onAbierto={setAbierto}
+      pregunta="¿Salir sin guardar?"
+      detalle="Tiene cambios sin guardar en esta página. Si sale ahora, se pierden."
+      cancelar="Seguir editando"
+      confirmar="Salir sin guardar"
+      peligro
+      onConfirmar={() => continuar.current?.()}
+    />
   );
 }
 

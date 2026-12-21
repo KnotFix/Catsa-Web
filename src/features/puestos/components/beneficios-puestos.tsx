@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Titular } from "@/components/sitio/titular";
-import { BENEFICIOS } from "../beneficios";
+import { traductor } from "@/config/idioma";
+import { beneficios } from "../beneficios";
+
+// Los puestos se publican solo en español.
+const BENEFICIOS = beneficios(traductor("es"));
 
 /** Beneficios en /puestos: franja verde claro con los cuatro beneficios y su icono. */
 export function BeneficiosPuestos() {
@@ -19,7 +23,7 @@ export function BeneficiosPuestos() {
               texto="Beneficios de trabajar en CATSA"
               className="text-[clamp(26px,3.2vw,36px)] font-semibold text-catsa-green"
             />
-            <p className="mt-3 max-w-[56ch] text-[17px] leading-relaxed text-catsa-body">
+            <p className="mt-3 max-w-[56ch] text-[18.5px] leading-relaxed text-catsa-body">
               Somos una empresa comprometida con el bienestar de quienes trabajan con nosotros. Estos
               beneficios son parte de lo que ofrecemos.
             </p>
@@ -35,7 +39,7 @@ export function BeneficiosPuestos() {
                   <Icono className="size-5" strokeWidth={1.7} aria-hidden />
                 </span>
                 <h3 className="mt-4 text-lg font-semibold text-catsa-ink">{titulo}</h3>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-catsa-muted">{texto}</p>
+                <p className="mt-1.5 text-[17px] leading-relaxed text-catsa-muted">{texto}</p>
               </li>
             ))}
           </ul>
@@ -75,7 +79,7 @@ export function BeneficiosResumen() {
               <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-catsa-sprout-bg text-catsa-green">
                 <Icono className="size-5" strokeWidth={1.7} aria-hidden />
               </span>
-              <span className="font-heading text-[15px] font-semibold text-catsa-ink">{titulo}</span>
+              <span className="font-heading text-[17px] font-semibold text-catsa-ink">{titulo}</span>
             </li>
           ))}
         </ul>

@@ -1,3 +1,4 @@
+import { traductor, type Idioma } from "@/config/idioma";
 import type { Fila } from "../productos";
 
 /**
@@ -6,7 +7,8 @@ import type { Fila } from "../productos";
  * Lo que no es un número (Negativo, Estándar…) ocupa mínimo y máximo.
  * En móvil cada fila se vuelve una tarjeta y `data-etiqueta` nombra cada dato.
  */
-export function TablaEspecificaciones({ filas }: { filas: Fila[] }) {
+export function TablaEspecificaciones({ filas, idioma }: { filas: Fila[]; idioma: Idioma }) {
+  const t = traductor(idioma);
   const conMinimo = filas.some((f) => f.minimo);
   const conMaximo = filas.some((f) => f.maximo);
   const conMetodo = filas.some((f) => f.metodo);
@@ -17,41 +19,41 @@ export function TablaEspecificaciones({ filas }: { filas: Fila[] }) {
       <table className="spec">
         <thead>
           <tr>
-            <th>Descripción</th>
-            <th>Unidad</th>
-            {conMinimo && <th className="num">Mínimo</th>}
-            {conMaximo && <th className="num">Máximo</th>}
-            {!conMinimo && !conMaximo && <th className="num">Especificación</th>}
-            {conMetodo && <th>Método</th>}
+            <th>{t("Descripción", "Description")}</th>
+            <th>{t("Unidad", "Unit")}</th>
+            {conMinimo && <th className="num">{t("Mínimo", "Minimum")}</th>}
+            {conMaximo && <th className="num">{t("Máximo", "Maximum")}</th>}
+            {!conMinimo && !conMaximo && <th className="num">{t("Especificación", "Specification")}</th>}
+            {conMetodo && <th>{t("Método", "Method")}</th>}
           </tr>
         </thead>
         <tbody>
           {filas.map((f) => (
             <tr key={f.descripcion}>
               <td className="desc">{f.descripcion}</td>
-              <td className="unit" data-etiqueta="Unidad">
+              <td className="unit" data-etiqueta={t("Unidad", "Unit")}>
                 {f.unidad}
               </td>
               {f.texto ? (
-                <td className="val neg" colSpan={rango} data-etiqueta="Especificación">
+                <td className="val neg" colSpan={rango} data-etiqueta={t("Especificación", "Specification")}>
                   {f.texto}
                 </td>
               ) : (
                 <>
                   {conMinimo && (
-                    <td className="val" data-etiqueta="Mínimo">
+                    <td className="val" data-etiqueta={t("Mínimo", "Minimum")}>
                       {f.minimo ?? "—"}
                     </td>
                   )}
                   {conMaximo && (
-                    <td className="val" data-etiqueta="Máximo">
+                    <td className="val" data-etiqueta={t("Máximo", "Maximum")}>
                       {f.maximo ?? "—"}
                     </td>
                   )}
                 </>
               )}
               {conMetodo && (
-                <td className="met" data-etiqueta="Método">
+                <td className="met" data-etiqueta={t("Método", "Method")}>
                   {f.metodo ?? "—"}
                 </td>
               )}

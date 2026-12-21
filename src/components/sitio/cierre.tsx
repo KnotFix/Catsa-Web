@@ -32,16 +32,11 @@ export function Cierre({
         <Titular texto={titulo} />
         <p>{texto}</p>
         <div className="cta-actions">
-          <Link className="cta-pill" href={principal.href}>
-            <span>{principal.titulo}</span>
-            <span className="cta-flecha" aria-hidden>
-              <svg viewBox="0 0 16 16" width="12" height="12">
-                <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
-              </svg>
-            </span>
+          <Link className="btn btn-primary" href={principal.href}>
+            {principal.titulo}
           </Link>
           {secundario && (
-            <Link className="cta-linea" href={secundario.href}>
+            <Link className="btn btn-line" href={secundario.href}>
               {secundario.titulo}
             </Link>
           )}

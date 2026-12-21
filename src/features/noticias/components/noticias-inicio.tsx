@@ -19,7 +19,7 @@ export async function NoticiasInicio() {
             <p className="lead-lab">Sala de prensa</p>
             <Titular className="h2 mb-0" texto="Lo último de CATSA" />
           </div>
-          <Link href="/noticias" className="area-toque text-[15px] font-bold text-catsa-green">
+          <Link href="/noticias" className="area-toque text-[17px] font-bold text-catsa-green">
             Ver todas las noticias →
           </Link>
         </div>

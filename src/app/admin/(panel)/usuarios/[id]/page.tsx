@@ -54,8 +54,8 @@ async function Detalle({ params, searchParams }: PageProps<"/admin/usuarios/[id]
       {invitado && (
         <Alert className="mb-6 max-w-2xl">
           <AlertDescription>
-            Invitación enviada a {usuario.email}. El enlace vence en 3 días; si no le llega, puede reenviarla
-            desde aquí.
+            Invitación enviada a {usuario.email}. El enlace vence en 3 días. Si no le llega, reenvíela o cree
+            un enlace para mandárselo usted.
           </AlertDescription>
         </Alert>
       )}

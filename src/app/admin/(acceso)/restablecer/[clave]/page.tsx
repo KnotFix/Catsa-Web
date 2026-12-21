@@ -30,7 +30,7 @@ async function Contenido({ params }: Pick<PageProps<"/admin/restablecer/[clave]"
         <Alert variant="destructive" className="mt-6">
           <AlertDescription>
             Este enlace ya se usó o venció. Pida uno nuevo con «¿Olvidó su contraseña?», o pídale a un
-            administrador que le reenvíe la invitación.
+            administrador que le mande otro.
           </AlertDescription>
         </Alert>
         <p className="mt-6 text-center text-sm">

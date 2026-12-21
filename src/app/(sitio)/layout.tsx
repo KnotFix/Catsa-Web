@@ -1,31 +1,18 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import { EncabezadoSitio } from "@/components/layout/sitio/encabezado";
-import { PieSitio } from "@/components/layout/sitio/pie";
-import { SaltarContenido } from "@/components/layout/sitio/saltar-contenido";
-import { Movimiento } from "@/components/sitio/movimiento";
+import { Documento, metadatosRaiz } from "@/components/layout/documento";
+import { MarcoSitio } from "@/components/layout/sitio/marco";
 import { openGraphSitio } from "@/features/contenido/ajustes";
-import "./sitio.css";
 
 // Imagen por defecto al compartir cualquier página que no traiga la suya (Ajustes del sitio).
 export async function generateMetadata(): Promise<Metadata> {
-  return { openGraph: await openGraphSitio() };
+  return { ...metadatosRaiz("es"), openGraph: await openGraphSitio() };
 }
 
-// Sitio público. El grupo (sitio) no aparece en la URL. La barra es fija y
-// flota sobre el contenido: cada página deja su propio espacio arriba.
+// Sitio público en español. El grupo (sitio) no aparece en la URL; el inglés está en app/en.
 export default function SitioLayout({ children }: LayoutProps<"/">) {
   return (
-    <>
-      <SaltarContenido />
-      <EncabezadoSitio />
-      <main id="contenido" className="flex-1">
-        {children}
-      </main>
-      <PieSitio />
-      <Suspense>
-        <Movimiento />
-      </Suspense>
-    </>
+    <Documento idioma="es">
+      <MarcoSitio idioma="es">{children}</MarcoSitio>
+    </Documento>
   );
 }

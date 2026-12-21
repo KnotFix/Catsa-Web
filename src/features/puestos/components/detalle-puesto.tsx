@@ -13,7 +13,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { Etiqueta } from "@/components/shared/etiqueta";
-import { Button } from "@/components/ui/button";
+import "@/components/sitio/botones.css";
 import { formatearFecha } from "@/lib/formato";
 import { cn } from "@/lib/utils";
 import { enlacePostulacion } from "../postular";
@@ -204,36 +204,37 @@ function Ficha({ puesto, enPanel }: { puesto: Puesto; enPanel: boolean }) {
         {puesto.recibe_postulaciones ? (
           <>
             <h2 className="text-lg font-semibold text-catsa-green-d">Cómo aplicar</h2>
-            <p className="mt-1.5 text-[15px] leading-relaxed text-catsa-body">
+            <p className="mt-1.5 text-[17px] leading-relaxed text-catsa-body">
               Envíe su currículum a <strong className="break-all">{puesto.correo_contacto}</strong> indicando
               el nombre del puesto.
             </p>
             <div className="mt-5 grid gap-2.5">
-              <Button asChild size="lg" className="w-full">
-                <a href={enlacePostulacion(puesto)}>
-                  <Mail aria-hidden />
-                  Enviar currículum
-                </a>
-              </Button>
+              <a className="btn btn-primary w-full" href={enlacePostulacion(puesto)}>
+                <Mail aria-hidden />
+                Enviar currículum
+              </a>
               {puesto.ficha && (
-                <Button asChild size="lg" variant="outline" className="w-full">
-                  <a href={puesto.ficha.url} target="_blank" rel="noopener noreferrer">
-                    <Download aria-hidden />
-                    Descargar ficha (PDF)
-                    <PestanaNueva />
-                  </a>
-                </Button>
+                <a
+                  className="btn btn-line w-full"
+                  href={puesto.ficha.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Download aria-hidden />
+                  Descargar ficha (PDF)
+                  <PestanaNueva />
+                </a>
               )}
             </div>
           </>
         ) : (
           <>
-            <p className="text-[15px] leading-relaxed text-catsa-body">
+            <p className="text-[17px] leading-relaxed text-catsa-body">
               Este puesto ya cerró. Revise las vacantes que siguen abiertas.
             </p>
-            <Button asChild size="lg" className="mt-4 w-full">
-              <Link href="/puestos">Ver puestos abiertos</Link>
-            </Button>
+            <Link href="/puestos" className="btn btn-primary mt-4 w-full">
+              Ver puestos abiertos
+            </Link>
           </>
         )}
       </div>
@@ -261,7 +262,7 @@ function Fila({ icono, titulo, children }: { icono: ReactNode; titulo: string; c
         </span>
         {titulo}
       </dt>
-      <dd className="font-heading text-[15px] font-semibold text-catsa-ink">{children}</dd>
+      <dd className="font-heading text-[17px] font-semibold text-catsa-ink">{children}</dd>
     </div>
   );
 }

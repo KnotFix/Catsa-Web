@@ -514,6 +514,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/panel/usuarios/{id}/enlace-clave/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["panel_usuarios_enlace_clave_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/panel/usuarios/{id}/reenviar-invitacion/": {
         parameters: {
             query?: never;
@@ -659,6 +675,8 @@ export interface components {
             /** Dirección */
             direccion?: string;
             horario?: string;
+            /** Horario en inglés */
+            horario_en?: string;
             facebook?: string;
             linkedin?: string;
             instagram?: string;
@@ -678,6 +696,8 @@ export interface components {
             /** Dirección */
             direccion?: string;
             horario?: string;
+            /** Horario en inglés */
+            horario_en?: string;
             facebook?: string;
             linkedin?: string;
             instagram?: string;
@@ -695,6 +715,8 @@ export interface components {
             /** Dirección */
             readonly direccion: string;
             readonly horario: string;
+            /** Horario en inglés */
+            readonly horario_en: string;
             /** Format: uri */
             readonly facebook: string;
             /** Format: uri */
@@ -710,6 +732,7 @@ export interface components {
             nombre: string;
             readonly slug: string;
             color?: components["schemas"]["ColorEnum"];
+            /** Format: int64 */
             orden?: number;
         };
         AreaPublica: {
@@ -720,6 +743,7 @@ export interface components {
         AreaRequest: {
             nombre: string;
             color?: components["schemas"]["ColorEnum"];
+            /** Format: int64 */
             orden?: number;
         };
         /** @description Solo para documentar la salida en OpenAPI; el contenido lo arma bloques.presentar(). */
@@ -760,6 +784,7 @@ export interface components {
             descripcion?: string;
             /** @description Si se muestra como filtro en el sitio. */
             visible?: boolean;
+            /** Format: int64 */
             orden?: number;
         };
         CategoriaPublica: {
@@ -774,6 +799,7 @@ export interface components {
             descripcion?: string;
             /** @description Si se muestra como filtro en el sitio. */
             visible?: boolean;
+            /** Format: int64 */
             orden?: number;
         };
         /**
@@ -784,10 +810,15 @@ export interface components {
          * @enum {string}
          */
         ColorEnum: "verde" | "cafe" | "ambar" | "neutro";
+        EnlaceClave: {
+            /** Format: uri */
+            readonly enlace: string;
+        };
         /**
          * @description La definición del espacio (para armar el formulario) y lo guardado. `datos`
          *     trae las imágenes como id del medio; `vista` las trae resueltas. Si nunca
          *     se editó, ambos son null y el sitio muestra el texto por defecto del diseño.
+         *     `datos_en` son los textos en inglés, sin imágenes; null si nunca se editaron.
          */
         EspacioPanel: {
             clave: string;
@@ -795,6 +826,9 @@ export interface components {
             nombre: string;
             campos: components["schemas"]["Campo"][];
             datos: {
+                [key: string]: unknown;
+            } | null;
+            datos_en: {
                 [key: string]: unknown;
             } | null;
             vista: {
@@ -809,6 +843,9 @@ export interface components {
             readonly datos: {
                 [key: string]: unknown;
             };
+            readonly datos_en: {
+                [key: string]: unknown;
+            } | null;
         };
         /**
          * @description * `borrador` - Borrador
@@ -840,6 +877,14 @@ export interface components {
             datos: {
                 [key: string]: unknown;
             };
+            datos_en?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Format: date-time
+             * @description El `actualizado_en` de la versión que se editó. Si cambió desde entonces, responde 409.
+             */
+            editado_desde?: string | null;
         };
         Imagen: {
             /** Format: uri */
@@ -928,6 +973,11 @@ export interface components {
             categoria?: number | null;
             autor?: string;
             bloques?: components["schemas"]["BloqueRequest"][];
+            /**
+             * Format: date-time
+             * @description El `actualizado_en` de la versión que se editó. Si cambió desde entonces, responde 409.
+             */
+            editado_desde?: string | null;
         };
         NoticiaPanel: {
             readonly id: number;
@@ -972,6 +1022,7 @@ export interface components {
         PatchedAreaRequest: {
             nombre?: string;
             color?: components["schemas"]["ColorEnum"];
+            /** Format: int64 */
             orden?: number;
         };
         PatchedCategoriaRequest: {
@@ -981,6 +1032,7 @@ export interface components {
             descripcion?: string;
             /** @description Si se muestra como filtro en el sitio. */
             visible?: boolean;
+            /** Format: int64 */
             orden?: number;
         };
         PatchedEditarRequest: {
@@ -996,6 +1048,11 @@ export interface components {
             categoria?: number | null;
             autor?: string;
             bloques?: components["schemas"]["BloqueRequest"][];
+            /**
+             * Format: date-time
+             * @description El `actualizado_en` de la versión que se editó. Si cambió desde entonces, responde 409.
+             */
+            editado_desde?: string | null;
         };
         PatchedPuestoEntradaRequest: {
             titulo?: string;
@@ -1011,6 +1068,11 @@ export interface components {
             correo_contacto?: string;
             /** Format: date */
             cierra_el?: string | null;
+            /**
+             * Format: date-time
+             * @description El `actualizado_en` de la versión que se editó. Si cambió desde entonces, responde 409.
+             */
+            editado_desde?: string | null;
         };
         Pdf: {
             /** Format: uri */
@@ -1068,6 +1130,11 @@ export interface components {
             correo_contacto: string;
             /** Format: date */
             cierra_el?: string | null;
+            /**
+             * Format: date-time
+             * @description El `actualizado_en` de la versión que se editó. Si cambió desde entonces, responde 409.
+             */
+            editado_desde?: string | null;
         };
         PuestoPanel: {
             readonly id: number;
@@ -2323,6 +2390,27 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UsuarioPanel"];
+                };
+            };
+        };
+    };
+    panel_usuarios_enlace_clave_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnlaceClave"];
                 };
             };
         };

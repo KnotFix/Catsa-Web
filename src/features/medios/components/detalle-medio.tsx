@@ -2,18 +2,9 @@
 
 import { useEffect, useId, useState, useTransition } from "react";
 import { toast } from "sonner";
+import { avisarFallo } from "@/components/shared/avisar-fallo";
 import { Campo, conError } from "@/components/shared/campo";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+import { Confirmar } from "@/components/shared/confirmar";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -60,7 +51,7 @@ export function DetalleMedio({
   function eliminar() {
     iniciar(async () => {
       const resultado = await eliminarMedio(medio.id);
-      if (!resultado.ok) return void toast.error(resultado.error);
+      if (!resultado.ok) return void avisarFallo(resultado);
       toast.success("Archivo eliminado");
       onCerrar();
     });
@@ -70,9 +61,9 @@ export function DetalleMedio({
 
   return (
     <Dialog open onOpenChange={(abierto) => !abierto && onCerrar()}>
-      <DialogContent className="max-w-2xl">
+      <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle className="truncate pr-6">{medio.nombre}</DialogTitle>
+          <DialogTitle className="truncate leading-snug">{medio.nombre}</DialogTitle>
           <DialogDescription>
             {medio.tipo === "imagen" ? `Imagen de ${medio.ancho} × ${medio.alto} px` : "Documento PDF"} ·{" "}
             {formatearPeso(medio.peso)} · subido el {formatearFecha(medio.creado_en)}
@@ -86,7 +77,7 @@ export function DetalleMedio({
               href={medio.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-catsa-green underline"
+              className="inline-flex min-h-11 items-center justify-self-start text-sm text-catsa-green underline movil:min-h-6"
             >
               Abrir original
             </a>
@@ -152,25 +143,17 @@ export function DetalleMedio({
 
         {puedeEliminar && (
           <div className="flex justify-end border-t pt-4">
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <Button variant="destructive" disabled={ocupado || !usos || usos.length > 0}>
-                  Eliminar archivo
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>¿Eliminar «{medio.nombre}»?</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    Se borra para siempre. No se puede deshacer.
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                  <AlertDialogAction onClick={eliminar}>Eliminar</AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
+            <Confirmar
+              pregunta={`¿Eliminar «${medio.nombre}»?`}
+              detalle="Se borra para siempre. No se puede deshacer."
+              confirmar="Eliminar"
+              peligro
+              onConfirmar={eliminar}
+            >
+              <Button variant="destructive" disabled={ocupado || !usos || usos.length > 0}>
+                Eliminar archivo
+              </Button>
+            </Confirmar>
           </div>
         )}
       </DialogContent>

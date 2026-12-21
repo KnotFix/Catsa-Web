@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import { Titular } from "@/components/sitio/titular";
 import Image from "next/image";
-import type { Foto } from "../imagenes";
+import type { Idioma } from "@/config/idioma";
+import { altDe, type Foto } from "../imagenes";
 
 export type Hito = { anio: string; antetitulo: string; titulo: string; texto: string; foto: Foto };
 
@@ -11,7 +12,7 @@ export type Hito = { anio: string; antetitulo: string; titulo: string; texto: st
  * Historia de Sobre nosotros: la línea se rellena al bajar y cada nodo se
  * enciende cuando cruza el centro de la pantalla, soltando su tarjeta.
  */
-export function LineaTiempo({ hitos }: { hitos: Hito[] }) {
+export function LineaTiempo({ hitos, idioma }: { hitos: Hito[]; idioma: Idioma }) {
   const linea = useRef<HTMLDivElement>(null);
   const relleno = useRef<HTMLDivElement>(null);
 
@@ -62,7 +63,7 @@ export function LineaTiempo({ hitos }: { hitos: Hito[] }) {
             <div className="cimg">
               <Image
                 src={h.foto.src}
-                alt={h.foto.alt}
+                alt={altDe(h.foto, idioma)}
                 fill
                 sizes="(max-width: 900px) 90vw, 480px"
                 className="object-cover"

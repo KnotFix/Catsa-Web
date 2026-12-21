@@ -4,11 +4,13 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { enlace, traductor, type Idioma } from "@/config/idioma";
 import { video } from "../imagenes";
 
 /**
- * Portada del inicio: el video de CATSA de fondo y el titular, que viene del
- * espacio editable "inicio.hero" del panel.
+ * Portada del inicio: el video de CATSA de fondo y, en grande, el nombre de la
+ * empresa con su frase debajo. Los textos vienen del espacio editable
+ * "inicio.hero" del panel: el nombre es su campo `antetitulo` y la frase, `titulo`.
  *
  * Lo primero que se ve es el póster (una imagen optimizada por Next, el LCP).
  * El video se pide después de montar y aparece encima cuando ya corre. No se
@@ -35,11 +37,14 @@ export function Portada({
   antetitulo,
   titulo,
   texto,
+  idioma,
 }: {
   antetitulo: string;
   titulo: string;
   texto: string;
+  idioma: Idioma;
 }) {
+  const t = traductor(idioma);
   const ref = useRef<HTMLVideoElement>(null);
   const usarVideo = useSyncExternalStore(suscribirPreferencias, puedeReproducir, () => false);
   const [corriendo, setCorriendo] = useState(false);
@@ -102,21 +107,21 @@ export function Portada({
         )}
         <div className="veil" />
       </div>
-      {/* Abajo, en dos lados: el titular a la izquierda; la frase y los
+      {/* Abajo, en dos lados: el nombre a la izquierda; la frase y los
           enlaces a la derecha, sobre una línea fina. Arriba queda el video. */}
       <div className="inner">
         <div className="titular">
-          <p className="eyebrow">{antetitulo}</p>
-          <h1>{titulo}</h1>
+          <h1>{antetitulo}</h1>
+          <p className="lema">{titulo}</p>
         </div>
         <div className="lado">
           <p className="sub">{texto}</p>
           <div className="btns">
-            <Link className="btn btn-sprout" href="/productos">
-              Conozca nuestros productos
+            <Link className="btn btn-claro" href={enlace("/productos", idioma)}>
+              {t("Conozca nuestros productos", "See our products")}
             </Link>
-            <Link className="enlace" href="/sobre-nosotros">
-              Quiénes somos <span aria-hidden>→</span>
+            <Link className="enlace" href={enlace("/sobre-nosotros", idioma)}>
+              {t("Quiénes somos", "Who we are")} <span aria-hidden>→</span>
             </Link>
           </div>
         </div>
@@ -126,7 +131,11 @@ export function Portada({
           type="button"
           className="pausa"
           onClick={alternar}
-          aria-label={pausado ? "Reproducir el video de fondo" : "Pausar el video de fondo"}
+          aria-label={
+            pausado
+              ? t("Reproducir el video de fondo", "Play the background video")
+              : t("Pausar el video de fondo", "Pause the background video")
+          }
         >
           <svg viewBox="0 0 24 24" aria-hidden fill="currentColor">
             {pausado ? <path d="M8 5.5v13l10.5-6.5z" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />}

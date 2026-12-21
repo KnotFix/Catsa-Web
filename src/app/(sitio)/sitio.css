@@ -14,6 +14,12 @@
 
 :root {
   --catsa-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Letra más grande solo en el sitio (pedido de CATSA del 15/12/2026): las
+     clases text-xs, text-sm y text-base de los componentes suben un escalón.
+     El panel carga otro documento y no las ve. */
+  --text-xs: 14px;
+  --text-sm: 16px;
+  --text-base: 17.5px;
 }
 
 .wrap {
@@ -22,14 +28,14 @@
   padding: 0 28px;
 }
 .eyebrow {
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-weight: 600;
   color: var(--catsa-green);
 }
 .lead-lab {
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 700;
@@ -72,388 +78,6 @@
   border: 0;
 }
 
-/* Botones: un nombre por variante, el mismo en el sitio y en el panel. */
-.btn {
-  font-size: 14px;
-  font-weight: 600;
-  padding: 13px 24px;
-  border-radius: 10px;
-  display: inline-block;
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease,
-    background 0.2s ease,
-    color 0.2s ease;
-  cursor: pointer;
-  border: none;
-}
-.btn:active {
-  transform: scale(0.97);
-}
-.btn:disabled,
-.btn[aria-disabled="true"] {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-  pointer-events: none;
-}
-.btn-primary {
-  background: var(--catsa-green);
-  color: var(--catsa-cream);
-}
-.btn-primary:hover {
-  background: var(--catsa-green-d);
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--catsa-green) 28%, transparent);
-  transform: translateY(-2px);
-}
-
-.btn-line {
-  border: 1.5px solid var(--catsa-green);
-  color: var(--catsa-green);
-  background: transparent;
-}
-.btn-line:hover {
-  background: var(--catsa-green);
-  color: var(--catsa-cream);
-  transform: translateY(-2px);
-}
-.btn-sprout {
-  background: var(--catsa-sprout);
-  color: var(--catsa-green-d);
-}
-.btn-sprout:hover {
-  background: color-mix(in srgb, var(--catsa-sprout) 82%, white);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--catsa-green-d) 22%, transparent);
-}
-
-/* ---------- Navbar ---------- */
-.nav-sitio {
-  position: fixed;
-  top: 20px;
-  left: 0;
-  right: 0;
-  z-index: 200;
-  padding: 0 20px;
-  transition: top 0.25s ease;
-}
-.nav-sitio.scrolled {
-  top: 12px;
-}
-/* Altura fija: sin esto la barra cambia de alto cuando los enlaces envuelven
-   o mientras cargan las fuentes de Google. 64px es la altura que ya tenía. */
-.navbar {
-  position: relative;
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  height: 64px;
-  padding: 0 24px;
-  flex-wrap: nowrap;
-  border-radius: 16px;
-  border: 1px solid transparent;
-  transition:
-    background 0.35s,
-    border-color 0.35s,
-    box-shadow 0.35s;
-}
-.brand {
-  font-family: var(--font-poppins);
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 1;
-  flex-shrink: 0;
-  text-decoration: none;
-}
-/* Logo: a color en la barra clara, blanco sobre la portada oscura. El alto lo
-   manda aquí el CSS (el ancho sigue a la proporción). */
-.brand img {
-  height: 42px;
-  width: auto;
-}
-.brand .logo-blanco,
-.nav-sitio.nav-hero .brand .logo-color {
-  display: none;
-}
-.nav-sitio.nav-hero .brand .logo-blanco {
-  display: block;
-}
-.brand small {
-  display: block;
-  font-family: var(--font-source-sans);
-  font-weight: 600;
-  font-size: 9.5px;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  margin-top: 2px;
-  white-space: nowrap;
-}
-.navlinks {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: nowrap;
-}
-.navlink,
-.dropdown > button {
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 2px 1px;
-  border-bottom: 2px solid transparent;
-  transition:
-    color 0.2s,
-    border-color 0.2s;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  position: relative;
-  white-space: nowrap;
-}
-/* dropdown */
-.dropdown {
-  position: relative;
-}
-.dropdown > button .caret {
-  font-size: 10px;
-  transition: transform 0.2s;
-}
-.dropdown:hover > button .caret,
-.dropdown.abierto > button .caret {
-  transform: rotate(180deg);
-}
-.dropdown-menu {
-  position: absolute;
-  top: 100%;
-  left: -14px;
-  padding-top: 14px;
-  width: 264px;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(6px);
-  transition: 0.2s;
-}
-.dropdown:hover .dropdown-menu,
-.dropdown.abierto .dropdown-menu {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-}
-/* Plegado con Escape, con un segundo clic o al llegar a la página elegida:
-   gana al hover hasta que el puntero sale del grupo. Solo en escritorio; en el
-   menú móvil la lista va siempre abierta. */
-@media (min-width: 1041px) {
-  .dropdown.cerrado .dropdown-menu {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(6px);
-  }
-  .dropdown.cerrado > button .caret {
-    transform: none;
-  }
-}
-.dropdown-menu .inner {
-  background: #fdfcfa;
-  border: 1px solid rgba(28, 27, 24, 0.09);
-  border-radius: 12px;
-  box-shadow: 0 16px 34px rgba(28, 27, 24, 0.16);
-  padding: 8px;
-  overflow: hidden;
-}
-.dropdown-menu a {
-  display: block;
-  padding: 11px 14px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--catsa-ink);
-}
-.dropdown-menu a small {
-  display: block;
-  font-weight: 400;
-  font-size: 12px;
-  color: var(--catsa-muted);
-  margin-top: 1px;
-}
-.dropdown-menu a:hover {
-  background: var(--catsa-sprout-bg);
-  color: var(--catsa-green);
-}
-/* hamburguesa */
-.nav-toggle {
-  display: none;
-  background: none;
-  border: none;
-  /* 44px de área táctil sin mover la barra. */
-  padding: 12px;
-  margin: -12px;
-  cursor: pointer;
-}
-.nav-toggle span {
-  display: block;
-  width: 20px;
-  height: 2px;
-  margin: 4px 0;
-  border-radius: 1px;
-  transition:
-    transform 0.25s,
-    opacity 0.25s,
-    background 0.2s;
-}
-.nav-sitio.open .nav-toggle span:nth-child(1) {
-  transform: translateY(6px) rotate(45deg);
-}
-.nav-sitio.open .nav-toggle span:nth-child(2) {
-  opacity: 0;
-}
-.nav-sitio.open .nav-toggle span:nth-child(3) {
-  transform: translateY(-6px) rotate(-45deg);
-}
-
-/* --- Variante HERO: glass oscuro sobre la foto del inicio --- */
-.nav-sitio.nav-hero .navbar {
-  background: rgba(16, 28, 20, 0.5);
-  backdrop-filter: blur(14px) saturate(140%);
-  border-color: rgba(247, 243, 234, 0.18);
-  box-shadow: 0 10px 30px rgba(15, 22, 17, 0.22);
-}
-.nav-sitio.nav-hero .brand,
-.nav-sitio.nav-hero .brand small {
-  color: var(--catsa-cream);
-}
-.nav-sitio.nav-hero .navlink,
-.nav-sitio.nav-hero .dropdown > button {
-  color: rgba(247, 243, 234, 0.92);
-}
-.nav-sitio.nav-hero .navlink:hover,
-.nav-sitio.nav-hero .dropdown > button:hover {
-  color: #fff;
-}
-.nav-sitio.nav-hero .navlink.active,
-.nav-sitio.nav-hero .dropdown > button.active {
-  color: #fff;
-  border-color: rgba(247, 243, 234, 0.7);
-}
-.nav-sitio.nav-hero .nav-toggle span {
-  background: var(--catsa-cream);
-}
-
-/* --- Variante SOLID: glass crema (páginas claras y el inicio al hacer scroll) --- */
-.nav-sitio.solid .navbar,
-.nav-sitio.scrolled .navbar {
-  background: rgba(253, 252, 250, 0.8);
-  backdrop-filter: blur(16px) saturate(160%);
-  border-color: rgba(28, 27, 24, 0.09);
-  box-shadow: 0 6px 20px rgba(28, 27, 24, 0.06);
-}
-.nav-sitio.solid .brand,
-.nav-sitio.scrolled .brand {
-  color: var(--catsa-green);
-}
-.nav-sitio.solid .brand small,
-.nav-sitio.scrolled .brand small {
-  color: var(--catsa-muted);
-}
-.nav-sitio.solid .navlink,
-.nav-sitio.solid .dropdown > button,
-.nav-sitio.scrolled .navlink,
-.nav-sitio.scrolled .dropdown > button {
-  color: var(--catsa-ink);
-}
-.nav-sitio.solid .navlink:hover,
-.nav-sitio.solid .dropdown > button:hover,
-.nav-sitio.scrolled .navlink:hover,
-.nav-sitio.scrolled .dropdown > button:hover {
-  color: var(--catsa-green);
-}
-.nav-sitio.solid .navlink.active,
-.nav-sitio.solid .dropdown > button.active,
-.nav-sitio.scrolled .navlink.active,
-.nav-sitio.scrolled .dropdown > button.active {
-  color: var(--catsa-green);
-  border-color: var(--catsa-green);
-}
-.nav-sitio.solid .nav-toggle span,
-.nav-sitio.scrolled .nav-toggle span {
-  background: var(--catsa-ink);
-}
-
-/* --- Móvil ---
-   Corta en 1040px y no en 900px: los enlaces necesitan ~846px en una fila, así
-   que a 900px quedaban a 15px de envolverse. Con este margen la hamburguesa
-   entra antes de que la fila se apriete. */
-@media (max-width: 1040px) {
-  .nav-toggle {
-    display: block;
-  }
-  .navlinks {
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-    padding: 8px;
-    border-radius: 14px;
-    background: #fdfcfa;
-    border: 1px solid rgba(28, 27, 24, 0.09);
-    box-shadow: 0 16px 34px rgba(28, 27, 24, 0.14);
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    pointer-events: none;
-    transition:
-      max-height 0.3s ease,
-      opacity 0.2s ease;
-  }
-  .nav-sitio.open .navlinks {
-    max-height: 76vh;
-    opacity: 1;
-    overflow-y: auto;
-    pointer-events: auto;
-  }
-  .navlinks .navlink,
-  .navlinks .dropdown > button {
-    color: var(--catsa-ink) !important;
-    padding: 11px 12px;
-    border-bottom: none;
-    border-radius: 8px;
-    width: 100%;
-  }
-  .navlinks .navlink:hover {
-    background: color-mix(in srgb, var(--catsa-green) 8%, transparent);
-  }
-  .navlinks .navlink.active {
-    background: color-mix(in srgb, var(--catsa-green) 10%, transparent);
-    border: none;
-  }
-  .dropdown {
-    width: 100%;
-  }
-  .dropdown-menu {
-    position: static;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    padding-top: 2px;
-    width: auto;
-  }
-  .dropdown-menu .inner {
-    box-shadow: none;
-    border: none;
-    background: transparent;
-    padding: 0 0 4px 10px;
-  }
-}
-
 /* ---------- Encabezado de página (todas las interiores) ----------
    Sin fotografía: los cuatro intentos con imagen terminaban aplanándola o
    agrandándola. En su lugar la mitad derecha lleva una composición de relieve
@@ -468,7 +92,7 @@
   position: relative;
   isolation: isolate;
   background: var(--catsa-paper);
-  padding: 118px 0 62px;
+  padding: 138px 0 62px;
   overflow-x: clip;
 }
 /* Cierre del encabezado: sin línea. Los últimos 140px se funden con el papel
@@ -540,21 +164,21 @@
 .ph-copy h1 {
   font-family: var(--font-poppins);
   font-weight: 700;
-  font-size: clamp(30px, 4.2vw, 48px);
+  font-size: clamp(32px, 4.54vw, 52px);
   color: var(--catsa-green);
   line-height: 1.08;
   letter-spacing: -0.01em;
   margin: 0 0 14px;
 }
 .ph-copy .sub {
-  font-size: 17px;
+  font-size: 18.5px;
   color: var(--catsa-muted);
   line-height: 1.65;
   margin: 0;
 }
 /* Miga de pan, para las páginas de detalle que se alcanzan desde un listado. */
 .ph-crumb {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--catsa-muted);
   margin-bottom: 14px;
   display: flex;
@@ -1069,7 +693,7 @@
   margin: 0 auto 44px;
 }
 .sec-top h2 {
-  font-size: clamp(28px, 3.6vw, 40px);
+  font-size: clamp(30px, 3.89vw, 43px);
   color: var(--catsa-green);
   margin: 12px 0 12px;
 }
@@ -1166,7 +790,7 @@
   margin-bottom: 14px;
 }
 .pie-sitio p {
-  font-size: 13.5px;
+  font-size: 15.5px;
   opacity: 0.82;
   line-height: 1.65;
 }
@@ -1174,15 +798,15 @@
   font-family: var(--font-source-sans);
   font-weight: 700;
   line-height: 1.4;
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--catsa-sprout);
+  color: var(--catsa-cream);
   margin-bottom: 13px;
 }
 .pie-sitio ul {
   list-style: none;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 2;
 }
 /* Al pasar, el enlace se corre y le sale una hojita a la izquierda. */
@@ -1224,7 +848,7 @@
   margin-top: 56px;
   padding-top: 20px;
   border-top: 1px solid color-mix(in srgb, var(--catsa-cream) 16%, transparent);
-  font-size: 12.5px;
+  font-size: 14.5px;
   opacity: 0.7;
   display: flex;
   justify-content: space-between;
@@ -1293,7 +917,7 @@
 .cta-final .eyebrow {
   display: block;
   color: var(--catsa-brown);
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.18em;
   font-weight: 700;
   margin-bottom: 16px;
@@ -1301,7 +925,7 @@
 .cta-final h2 {
   font-family: var(--font-poppins);
   font-weight: 600;
-  font-size: clamp(32px, 5.2vw, 64px);
+  font-size: clamp(35px, 5.62vw, 64px);
   color: var(--catsa-ink);
   margin-bottom: 18px;
   line-height: 1.04;
@@ -1310,7 +934,7 @@
   text-wrap: balance;
 }
 .cta-final p {
-  font-size: clamp(15px, 1.3vw, 17px);
+  font-size: clamp(17px, 1.4vw, 18.5px);
   color: var(--catsa-body);
   max-width: 50ch;
   margin: 0;
@@ -1323,98 +947,6 @@
   justify-content: center;
   margin-top: clamp(22px, 2.6vw, 32px);
 }
-/* Píldora principal: al pasar, el verde la llena de izquierda a derecha y la flecha gira. */
-.cta-pill {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  padding: 0 8px 0 22px;
-  border-radius: 999px;
-  background: var(--catsa-paper);
-  color: var(--catsa-ink);
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  overflow: hidden;
-  isolation: isolate;
-  box-shadow:
-    0 12px 30px -12px color-mix(in srgb, var(--catsa-foot) 45%, transparent),
-    0 2px 6px -2px color-mix(in srgb, var(--catsa-foot) 25%, transparent);
-  transition: color 0.45s var(--catsa-ease);
-}
-.cta-pill::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--catsa-green);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.6s var(--catsa-ease);
-}
-.cta-flecha {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--catsa-green);
-  color: var(--catsa-cream);
-  transition:
-    background 0.45s var(--catsa-ease),
-    color 0.45s var(--catsa-ease),
-    transform 0.45s var(--catsa-ease);
-}
-.cta-flecha path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.cta-pill:hover,
-.cta-pill:focus-visible {
-  color: var(--catsa-cream);
-}
-.cta-pill:hover::before,
-.cta-pill:focus-visible::before {
-  transform: none;
-}
-.cta-pill:hover .cta-flecha,
-.cta-pill:focus-visible .cta-flecha {
-  background: var(--catsa-paper);
-  color: var(--catsa-green);
-  transform: rotate(45deg);
-}
-.cta-linea {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 22px;
-  border: 1.5px solid color-mix(in srgb, var(--catsa-ink) 25%, transparent);
-  border-radius: 999px;
-  color: var(--catsa-ink);
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  transition:
-    border-color 0.3s var(--catsa-ease),
-    background 0.3s var(--catsa-ease);
-}
-.cta-linea:hover,
-.cta-linea:focus-visible {
-  border-color: var(--catsa-ink);
-  background: color-mix(in srgb, var(--catsa-paper) 55%, transparent);
-}
-.cta-pill:focus-visible,
-.cta-linea:focus-visible {
-  outline: 2px solid var(--catsa-ink);
-  outline-offset: 3px;
-}
-
 @media (max-width: 900px) {
   .fgrid {
     grid-template-columns: 1fr 1fr;
@@ -1456,10 +988,10 @@
    La que se va sale rápido y apenas sube, para no competir; la que llega
    espera a que la otra se vaya y sube con calma. La barra no se mueve: es el
    punto fijo que dice que cambió el contenido, no la ventana.
-   El nombre va en la píldora y no en el <header>: un elemento con nombre de
-   transición corta el backdrop-filter de lo que lleva dentro, y la píldora
-   dejaría de difuminar el texto que pasa por detrás. */
-.nav-sitio .navbar {
+   El nombre va en el <header>, que lleva el fondo y el contenido, y solo
+   mientras dura el cambio: puesto siempre, el vidrio de la píldora no puede
+   desenfocar lo que tiene detrás. */
+html:active-view-transition .nav-sitio {
   view-transition-name: barra-sitio;
 }
 ::view-transition {
@@ -1524,7 +1056,7 @@
 }
 .bc-titulo {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1532,7 +1064,7 @@
 }
 .bc-desc {
   margin: 0;
-  font-size: 15px;
+  font-size: 17px;
   color: var(--bc-suave);
   max-width: 52ch;
 }
@@ -1566,7 +1098,7 @@
   box-shadow: inset 0 0 0 2px var(--catsa-green);
 }
 .bc-etiqueta {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1581,7 +1113,7 @@
   gap: 6px;
   font-family: var(--font-poppins);
   font-weight: 700;
-  font-size: clamp(30px, 3.2vw, 46px);
+  font-size: clamp(32px, 3.46vw, 50px);
   line-height: 1;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
@@ -1612,7 +1144,7 @@
 .bc-pie {
   display: grid;
   margin: 0;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.5;
   color: var(--bc-suave);
 }
@@ -1703,10 +1235,10 @@
     border-top: 1px solid var(--bc-linea);
   }
   .bc-numero {
-    font-size: clamp(24px, 7vw, 34px);
+    font-size: clamp(26px, 7.56vw, 37px);
   }
   .bc-pie {
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 
@@ -1734,7 +1266,7 @@
 .sc-titulo {
   margin: 0;
   font-family: var(--font-poppins);
-  font-size: clamp(22px, 2.4vw, 30px);
+  font-size: clamp(24px, 2.59vw, 32px);
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.01em;
@@ -1744,7 +1276,7 @@
 .sc-texto {
   margin: 0;
   max-width: 52ch;
-  font-size: 16.5px;
+  font-size: 18px;
   line-height: 1.65;
   color: var(--catsa-body);
 }
@@ -1766,7 +1298,7 @@
   display: inline-block;
   padding: 6px 0;
   font-family: var(--font-poppins);
-  font-size: 16px;
+  font-size: 17.5px;
   font-weight: 600;
   color: var(--catsa-green);
   text-decoration: none;

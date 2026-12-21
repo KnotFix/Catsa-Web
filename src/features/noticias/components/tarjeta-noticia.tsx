@@ -96,7 +96,7 @@ export function TarjetaNoticia({
           <h3
             className={cn(
               "mt-3 text-catsa-ink transition-colors group-hover:text-catsa-green",
-              destacada ? "text-2xl leading-tight tablet:text-[28px]" : "text-lg leading-snug",
+              destacada ? "text-2xl leading-tight tablet:text-[30px]" : "text-lg leading-snug",
               fila && "line-clamp-3",
             )}
           >

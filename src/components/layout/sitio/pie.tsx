@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { pieSitio, sitio } from "@/config/sitio";
+import { traductor, type Idioma } from "@/config/idioma";
+import { certificacionesSitio, pieSitio, sitio } from "@/config/sitio";
 import { Canas } from "@/components/sitio/pradera/canas";
 import { LogoCatsa } from "@/components/sitio/logo-catsa";
-import { obtenerAjustes } from "@/features/contenido/ajustes";
+import { horarioEn, obtenerAjustes } from "@/features/contenido/ajustes";
 import { PestanaNueva } from "@/components/shared/pestana-nueva";
 
 // Íconos de línea al estilo de lucide, que ya no trae marcas.
@@ -48,8 +49,10 @@ const REDES = [
 
 // Estructura del boceto. Contacto y redes salen de Ajustes del sitio
 // (Administración); lo vacío no se muestra.
-export async function PieSitio() {
+export async function PieSitio({ idioma }: { idioma: Idioma }) {
+  const t = traductor(idioma);
   const ajustes = await obtenerAjustes();
+  const horario = horarioEn(ajustes, idioma);
   const redes = REDES.filter((r) => ajustes[r.clave]);
 
   return (
@@ -64,7 +67,7 @@ export async function PieSitio() {
               <br />
               {ajustes.direccion || sitio.ubicacion}
             </p>
-            {(ajustes.telefono || ajustes.whatsapp || ajustes.correo || ajustes.horario) && (
+            {(ajustes.telefono || ajustes.whatsapp || ajustes.correo || horario) && (
               <ul className="mt-3">
                 {ajustes.telefono && (
                   <li>
@@ -75,7 +78,7 @@ export async function PieSitio() {
                   <li>
                     <a href={`https://wa.me/${ajustes.whatsapp}`} target="_blank" rel="noopener noreferrer">
                       WhatsApp
-                      <PestanaNueva />
+                      <PestanaNueva idioma={idioma} />
                     </a>
                   </li>
                 )}
@@ -86,11 +89,11 @@ export async function PieSitio() {
                     </a>
                   </li>
                 )}
-                {ajustes.horario && <li className="leading-snug opacity-80">{ajustes.horario}</li>}
+                {horario && <li className="leading-snug opacity-80">{horario}</li>}
               </ul>
             )}
           </div>
-          {pieSitio.map((columna) => (
+          {pieSitio(idioma).map((columna) => (
             <div key={columna.titulo}>
               <h2>{columna.titulo}</h2>
               <ul>
@@ -104,7 +107,9 @@ export async function PieSitio() {
           ))}
         </div>
         <div className="fbottom">
-          <span>© {sitio.nombreLegal} Todos los derechos reservados.</span>
+          <span>
+            © {sitio.nombreLegal} {t("Todos los derechos reservados.", "All rights reserved.")}
+          </span>
           {redes.length > 0 ? (
             <span className="fredes">
               {redes.map((r) => (
@@ -113,7 +118,10 @@ export async function PieSitio() {
                   href={ajustes[r.clave]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${r.nombre} de CATSA (abre en una pestaña nueva)`}
+                  aria-label={t(
+                    `${r.nombre} de CATSA (abre en una pestaña nueva)`,
+                    `CATSA on ${r.nombre} (opens in a new tab)`,
+                  )}
                   title={r.nombre}
                 >
                   <svg viewBox="0 0 24 24" aria-hidden>
@@ -123,7 +131,7 @@ export async function PieSitio() {
               ))}
             </span>
           ) : (
-            <span>{sitio.certificaciones}</span>
+            <span>{certificacionesSitio(t)}</span>
           )}
         </div>
       </div>

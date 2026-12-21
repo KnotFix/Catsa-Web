@@ -52,7 +52,7 @@ export function TarjetaPuestoLista({ puesto, elegida }: { puesto: PuestoResumen;
       <span className="flex">
         <Etiqueta color={puesto.area.color}>{puesto.area.nombre}</Etiqueta>
       </span>
-      <h3 className="text-[17px] leading-snug font-semibold text-catsa-ink transition-colors group-hover:text-catsa-green">
+      <h3 className="text-[18.5px] leading-snug font-semibold text-catsa-ink transition-colors group-hover:text-catsa-green">
         {puesto.titulo}
       </h3>
       {puesto.resumen && (

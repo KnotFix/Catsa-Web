@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { enOtroIdioma } from "@/config/idioma";
 import { existeEnApi } from "@/lib/api/existe";
 
 // Revisión optimista: solo mira si existe la cookie, sin llamar a Django.
@@ -16,6 +17,12 @@ const DETALLES = [
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (pathname.startsWith("/admin")) return revisarPanel(request);
+
+  if (pathname === "/en" || pathname.startsWith("/en/")) {
+    // Con par en español es una página de verdad; lo demás es el 404 en inglés.
+    if (enOtroIdioma(pathname.replace(/\/$/, ""), "en").misma) return NextResponse.next();
+    return NextResponse.rewrite(new URL("/en/no-encontrada", request.url), { status: 404 });
+  }
 
   // Una noticia o un puesto que no existe responde 404 antes de renderizar: con
   // Cache Components la página empieza a enviarse con 200 y ya no se puede cambiar.
@@ -43,5 +50,5 @@ function revisarPanel(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/noticias/:slug", "/puestos/:slug"],
+  matcher: ["/admin/:path*", "/noticias/:slug", "/puestos/:slug", "/en/:path*"],
 };

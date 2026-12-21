@@ -70,14 +70,14 @@ async function Listado({ searchParams }: Pick<PageProps<"/admin/noticias">, "sea
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <nav aria-label="Estado" className="flex gap-1 rounded-lg bg-card p-1">
+        <nav aria-label="Estado" className="flex max-w-full flex-wrap gap-1 rounded-lg bg-card p-1">
           {[undefined, ...ESTADOS].map((e) => (
             <Link
               key={e ?? "todas"}
               href={enlace({ estado: e, pagina: undefined })}
               aria-current={estado === e ? "page" : undefined}
               className={cn(
-                "relative rounded-md px-3 py-3 text-sm font-semibold movil:py-1.5",
+                "relative rounded-md px-3 py-3 text-sm font-semibold whitespace-nowrap movil:py-1.5",
                 estado === e ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
               )}
             >

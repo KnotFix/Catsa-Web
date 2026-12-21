@@ -23,14 +23,14 @@
   }
   .cat-cabeza h2 {
     font-family: var(--font-poppins);
-    font-size: clamp(26px, 3vw, 34px);
+    font-size: clamp(28px, 3.24vw, 37px);
     font-weight: 700;
     color: var(--catsa-green);
     letter-spacing: -0.01em;
   }
   .cat-cabeza p {
     max-width: 52ch;
-    font-size: 16px;
+    font-size: 17.5px;
     color: var(--catsa-muted);
   }
   .cat-grid {
@@ -68,7 +68,7 @@
   .pcard-foto {
     position: relative;
     display: block;
-    aspect-ratio: 5 / 3;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
     background: var(--catsa-cream-2);
   }
@@ -79,66 +79,30 @@
   .pcard:hover .pcard-foto img {
     transform: scale(1.05);
   }
-  .pcard-codigo {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--catsa-paper) 92%, transparent);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--catsa-green-d);
-  }
   .pcard-cuerpo {
     display: flex;
     flex: 1;
-    flex-direction: column;
-    gap: 10px;
-    padding: 22px 22px 20px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px;
   }
   .pcard h3 {
     font-family: var(--font-poppins);
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 600;
     line-height: 1.2;
     color: var(--catsa-ink);
   }
-  .pcard-texto {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--catsa-muted);
-  }
-  .pcard-sellos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .pcard-sellos span {
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: var(--catsa-sprout-bg);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--catsa-green);
-  }
   .pcard-ir {
-    margin-top: auto;
-    padding-top: 6px;
-    font-size: 15px;
+    flex: none;
+    font-size: 22px;
     font-weight: 700;
+    line-height: 1;
     color: var(--catsa-green);
-  }
-  .pcard-ir span {
-    display: inline-block;
     transition: transform 0.25s var(--catsa-ease);
   }
-  .pcard:hover .pcard-ir span {
+  .pcard:hover .pcard-ir {
     transform: translateX(4px);
   }
 
@@ -158,7 +122,7 @@
   @media (prefers-reduced-motion: reduce) {
     .pcard,
     .pcard-foto img,
-    .pcard-ir span {
+    .pcard-ir {
       transition: none;
     }
   }
@@ -194,7 +158,7 @@
     margin-bottom: 6px;
   }
   .fp-categoria {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -232,7 +196,7 @@
   }
   .fp-desc {
     margin-top: 10px;
-    font-size: 15.5px;
+    font-size: 17px;
     line-height: 1.6;
     color: var(--catsa-body);
   }
@@ -251,18 +215,31 @@
     border-radius: 8px;
     background: var(--catsa-sprout-bg);
     font-family: var(--font-poppins);
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
     color: var(--catsa-green);
   }
   .fp-codigo span {
     font-family: var(--font-source-sans);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 400;
     color: var(--catsa-green-d);
   }
+  .fp-sellos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .fp-sellos li {
+    padding: 4px 11px;
+    border: 1px solid var(--catsa-line);
+    border-radius: 999px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--catsa-green);
+  }
   .fp-aka {
-    font-size: 13.5px;
+    font-size: 15.5px;
     color: var(--catsa-muted);
   }
   .fp-aka b {
@@ -293,19 +270,19 @@
   }
   .fp-valor {
     font-family: var(--font-poppins);
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 700;
     line-height: 1.1;
   }
   .fp-valor small {
     margin-left: 3px;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
-    color: var(--catsa-sprout);
+    color: var(--catsa-cream);
   }
   .fp-pie {
     margin-top: 6px;
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.4;
     color: color-mix(in srgb, var(--catsa-cream) 80%, transparent);
   }
@@ -315,7 +292,7 @@
   .fp-sec h3 {
     margin-bottom: 14px;
     font-family: var(--font-poppins);
-    font-size: 18px;
+    font-size: 19.5px;
     font-weight: 600;
     color: var(--catsa-ink);
   }
@@ -333,7 +310,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -346,7 +323,7 @@
   }
   .fp-org dd {
     margin-top: 6px;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 600;
     line-height: 1.4;
     color: var(--catsa-ink);
@@ -356,13 +333,13 @@
   }
   .fp-tabla h4 {
     font-family: var(--font-poppins);
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 600;
     color: var(--catsa-green);
   }
   .fp-frec {
     margin: 2px 0 10px;
-    font-size: 13px;
+    font-size: 15px;
     color: var(--catsa-muted);
   }
   .fp-tabla h4 + .spec-wrap {
@@ -381,14 +358,14 @@
   }
   .fp-notas dt {
     margin-bottom: 4px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--catsa-brown);
   }
   .fp-notas dd {
-    font-size: 14.5px;
+    font-size: 16.5px;
     line-height: 1.5;
     color: var(--catsa-ink);
   }
@@ -399,7 +376,7 @@
   .fp-lista li {
     position: relative;
     padding-left: 22px;
-    font-size: 15.5px;
+    font-size: 17px;
     line-height: 1.6;
     color: var(--catsa-ink);
   }
@@ -442,7 +419,7 @@
     color: var(--catsa-cream);
   }
   .fp-tanque.total .fp-valor small {
-    color: var(--catsa-sprout);
+    color: var(--catsa-cream);
   }
   .fp-tanque.total .fp-pie {
     color: color-mix(in srgb, var(--catsa-cream) 80%, transparent);
@@ -454,7 +431,7 @@
     background: var(--catsa-cream-2);
   }
   .fp-cierre p {
-    font-size: 15.5px;
+    font-size: 17px;
     line-height: 1.55;
     color: var(--catsa-ink);
   }
@@ -475,13 +452,13 @@
   table.spec {
     width: 100%;
     border-collapse: collapse;
-    font-size: 14px;
+    font-size: 16px;
   }
   table.spec thead th {
     padding: 12px 14px;
     background: var(--catsa-green-d);
     font-family: var(--font-poppins);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.03em;
     text-align: left;
@@ -508,7 +485,7 @@
     color: var(--catsa-green);
   }
   table.spec .met {
-    font-size: 13px;
+    font-size: 15px;
     color: var(--catsa-muted);
   }
   table.spec .neg {
@@ -556,7 +533,7 @@
     }
     table.spec tbody td::before {
       content: attr(data-etiqueta);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.04em;
       text-align: left;

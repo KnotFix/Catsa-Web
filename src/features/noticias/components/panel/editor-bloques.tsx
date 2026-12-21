@@ -16,6 +16,7 @@ import { EditorTexto } from "@/components/shared/editor-texto";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 import { SelectorMedio } from "@/features/medios/components/selector-medio";
 import type { Medio } from "@/features/medios/types";
 import type { BloqueEntrada } from "../../types";
@@ -39,16 +40,40 @@ const TITULOS: Record<BloqueEntrada["tipo"], { titulo: string; icono: ReactNode 
   imagen: { titulo: "Imagen", icono: <IconoImagen /> },
 };
 
+/** Un bloque que todavía no se puede publicar: vacío, o con una cifra a la que le falta el número o qué significa. */
+export function incompleto(bloque: BloqueEnEdicion) {
+  switch (bloque.tipo) {
+    case "texto":
+      return !bloque.html.replace(/<[^>]*>/g, "").trim();
+    case "cita":
+      return !bloque.texto.trim();
+    case "cifras":
+      return bloque.items.some((c) => !c.valor.trim() || !c.etiqueta.trim());
+    case "imagen":
+      return !bloque.medio;
+  }
+}
+
+const FALTA: Record<BloqueEntrada["tipo"], string> = {
+  texto: "Escriba el texto o quite el bloque.",
+  cita: "Escriba la cita o quite el bloque.",
+  cifras: "Cada cifra necesita el número y qué significa. Complétela o quítela.",
+  imagen: "Elija la imagen o quite el bloque.",
+};
+
 export function EditorBloques({
   bloques,
   onCambio,
   puedeSubir,
   error,
+  marcarIncompletos,
 }: {
   bloques: BloqueEnEdicion[];
   onCambio: (bloques: BloqueEnEdicion[]) => void;
   puedeSubir: boolean;
   error?: string;
+  /** Después de intentar guardar con bloques a medio llenar: se marcan en rojo. */
+  marcarIncompletos?: boolean;
 }) {
   const cambiar = (i: number, bloque: BloqueEnEdicion) => onCambio(bloques.with(i, bloque));
   const mover = (i: number, destino: number) => {
@@ -65,54 +90,64 @@ export function EditorBloques({
         </p>
       )}
 
-      {bloques.map((bloque, i) => (
-        <section
-          key={bloque.clave}
-          aria-label={`Bloque ${i + 1}: ${TITULOS[bloque.tipo].titulo}`}
-          className="rounded-xl border bg-card"
-        >
-          <header className="flex items-center justify-between gap-2 border-b px-4 py-2">
-            <span className="flex items-center gap-2 text-sm font-semibold text-catsa-ink [&_svg]:size-4">
-              {TITULOS[bloque.tipo].icono}
-              {TITULOS[bloque.tipo].titulo}
-            </span>
-            <div className="flex gap-1">
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                aria-label="Subir bloque"
-                disabled={i === 0}
-                onClick={() => mover(i, i - 1)}
-              >
-                <ArrowUp />
-              </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                aria-label="Bajar bloque"
-                disabled={i === bloques.length - 1}
-                onClick={() => mover(i, i + 1)}
-              >
-                <ArrowDown />
-              </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                aria-label="Quitar bloque"
-                onClick={() => onCambio(bloques.filter((_, j) => j !== i))}
-              >
-                <Trash2 />
-              </Button>
+      {bloques.map((bloque, i) => {
+        const falta = marcarIncompletos && incompleto(bloque);
+        return (
+          <section
+            key={bloque.clave}
+            aria-label={`Bloque ${i + 1}: ${TITULOS[bloque.tipo].titulo}`}
+            aria-describedby={falta ? `${bloque.clave}-falta` : undefined}
+            data-bloque-incompleto={falta || undefined}
+            className={cn("rounded-xl border bg-card", falta && "border-catsa-danger")}
+          >
+            <header className="flex items-center justify-between gap-2 border-b px-4 py-2">
+              <span className="flex items-center gap-2 text-sm font-semibold text-catsa-ink [&_svg]:size-4">
+                {TITULOS[bloque.tipo].icono}
+                {TITULOS[bloque.tipo].titulo}
+              </span>
+              <div className="flex gap-1">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label="Subir bloque"
+                  disabled={i === 0}
+                  onClick={() => mover(i, i - 1)}
+                >
+                  <ArrowUp />
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label="Bajar bloque"
+                  disabled={i === bloques.length - 1}
+                  onClick={() => mover(i, i + 1)}
+                >
+                  <ArrowDown />
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label="Quitar bloque"
+                  onClick={() => onCambio(bloques.filter((_, j) => j !== i))}
+                >
+                  <Trash2 />
+                </Button>
+              </div>
+            </header>
+            <div className="p-4">
+              {falta && (
+                <p id={`${bloque.clave}-falta`} className="mb-3 text-sm text-catsa-danger">
+                  {FALTA[bloque.tipo]}
+                </p>
+              )}
+              <ContenidoBloque bloque={bloque} onCambio={(b) => cambiar(i, b)} puedeSubir={puedeSubir} />
             </div>
-          </header>
-          <div className="p-4">
-            <ContenidoBloque bloque={bloque} onCambio={(b) => cambiar(i, b)} puedeSubir={puedeSubir} />
-          </div>
-        </section>
-      ))}
+          </section>
+        );
+      })}
 
       {error && <p className="text-sm text-catsa-danger">{error}</p>}
 

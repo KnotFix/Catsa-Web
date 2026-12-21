@@ -9,6 +9,8 @@ export const metadata: Metadata = { title: "Iniciar sesión" };
 const AVISOS: Record<string, string> = {
   reingresar: "Por seguridad, vuelva a ingresar su contraseña para terminar de configurar la verificación.",
   "clave-creada": "Listo, su contraseña quedó guardada. Ingrese con ella.",
+  "otra-pestana":
+    "Su sesión venció. Entre de nuevo aquí y después vuelva a la pestaña donde estaba editando para guardar.",
 };
 
 export default function LoginPage({ searchParams }: PageProps<"/admin/login">) {

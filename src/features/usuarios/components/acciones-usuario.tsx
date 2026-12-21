@@ -2,29 +2,21 @@
 
 import { useTransition } from "react";
 import { toast } from "sonner";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+import { avisarFallo } from "@/components/shared/avisar-fallo";
+import { Confirmar } from "@/components/shared/confirmar";
 import { Button } from "@/components/ui/button";
 import { accionUsuario } from "../actions";
 import type { UsuarioPanel } from "../types";
+import { EnlaceClave } from "./enlace-clave";
 
-/** Reenviar invitación, restablecer 2FA, desactivar o reactivar. Cada una se confirma antes. */
+/** Reenviar invitación, enlace de contraseña, restablecer 2FA, desactivar o reactivar. Cada una se confirma antes. */
 export function AccionesUsuario({ usuario, esUnoMismo }: { usuario: UsuarioPanel; esUnoMismo: boolean }) {
   const [ocupado, iniciar] = useTransition();
 
   function ejecutar(accion: Parameters<typeof accionUsuario>[1], mensaje: string) {
     iniciar(async () => {
       const resultado = await accionUsuario(usuario.id, accion);
-      if (!resultado.ok) return void toast.error(resultado.error);
+      if (!resultado.ok) return void avisarFallo(resultado);
       toast.success(mensaje);
     });
   }
@@ -39,6 +31,7 @@ export function AccionesUsuario({ usuario, esUnoMismo }: { usuario: UsuarioPanel
 
   return (
     <div className="grid gap-3">
+      {usuario.activo && <EnlaceClave usuario={usuario} />}
       {usuario.activo && usuario.invitacion_pendiente && (
         <Accion
           titulo="Reenviar invitación"
@@ -96,22 +89,16 @@ function Accion({
   onConfirmar: () => void;
 }) {
   return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant={peligro ? "destructive" : "outline"} disabled={ocupado}>
-          {titulo}
-        </Button>
-      </AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>{pregunta}</AlertDialogTitle>
-          <AlertDialogDescription>{detalle}</AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirmar}>{confirmar}</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <Confirmar
+      pregunta={pregunta}
+      detalle={detalle}
+      confirmar={confirmar}
+      peligro={peligro}
+      onConfirmar={onConfirmar}
+    >
+      <Button variant={peligro ? "destructive" : "outline"} disabled={ocupado}>
+        {titulo}
+      </Button>
+    </Confirmar>
   );
 }

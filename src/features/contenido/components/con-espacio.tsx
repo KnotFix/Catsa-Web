@@ -1,6 +1,7 @@
 import { Suspense, type ReactNode } from "react";
 import { obtenerEspacio } from "../api";
-import type { Espacio } from "../espacios";
+import type { Idioma } from "@/config/idioma";
+import { textosDelDiseno, type Espacio } from "../espacios";
 
 /**
  * Pinta una pieza del sitio con el contenido de un espacio editable. Mientras
@@ -10,18 +11,30 @@ import type { Espacio } from "../espacios";
  */
 export function ConEspacio<T>({
   espacio,
+  idioma = "es",
   children,
 }: {
   espacio: Espacio<T>;
+  idioma?: Idioma;
   children: (datos: T) => ReactNode;
 }) {
   return (
-    <Suspense fallback={children(espacio.porDefecto)}>
-      <Leer espacio={espacio}>{children}</Leer>
+    <Suspense fallback={children(textosDelDiseno(espacio, idioma))}>
+      <Leer espacio={espacio} idioma={idioma}>
+        {children}
+      </Leer>
     </Suspense>
   );
 }
 
-async function Leer<T>({ espacio, children }: { espacio: Espacio<T>; children: (datos: T) => ReactNode }) {
-  return children(await obtenerEspacio(espacio));
+async function Leer<T>({
+  espacio,
+  idioma,
+  children,
+}: {
+  espacio: Espacio<T>;
+  idioma: Idioma;
+  children: (datos: T) => ReactNode;
+}) {
+  return children(await obtenerEspacio(espacio, idioma));
 }

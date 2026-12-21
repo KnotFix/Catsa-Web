@@ -28,22 +28,24 @@
   .hero .bg video.on {
     opacity: 1;
   }
-  /* El velo oscurece solo abajo, donde va el texto, y una franja suave arriba
-     para la barra. El resto del video (la laguna, el ingenio, el sol) queda limpio. */
+  /* El velo oscurece abajo, donde va el texto, y una franja suave arriba para la
+     barra. Sube hasta el nombre: sobre las escenas claras (la laguna) el contraste
+     mínimo medido en todo el video es 4,4 a 1 para el nombre y 6,3 para el texto. */
   .hero .bg .veil {
     position: absolute;
     inset: 0;
     background:
       linear-gradient(
         to top,
-        color-mix(in srgb, var(--catsa-ink) 72%, transparent) 0%,
-        color-mix(in srgb, var(--catsa-ink) 20%, transparent) 34%,
-        transparent 52%
+        color-mix(in srgb, var(--catsa-ink) 78%, transparent) 0%,
+        color-mix(in srgb, var(--catsa-ink) 56%, transparent) 32%,
+        color-mix(in srgb, var(--catsa-ink) 42%, transparent) 50%,
+        transparent 74%
       ),
-      linear-gradient(to bottom, color-mix(in srgb, var(--catsa-ink) 28%, transparent) 0%, transparent 20%);
+      linear-gradient(to bottom, color-mix(in srgb, var(--catsa-ink) 46%, transparent) 0%, transparent 22%);
   }
   /* Texto abajo, en dos lados y en la línea de la barra y las secciones (1160 px):
-     el titular a la izquierda; la frase y los enlaces a la derecha. */
+     el nombre a la izquierda; la frase y los enlaces a la derecha. */
   .hero .inner {
     position: relative;
     z-index: 2;
@@ -59,33 +61,36 @@
     width: 100%;
     color: var(--catsa-cream);
   }
-  .hero .eyebrow {
-    color: var(--catsa-cream);
-    opacity: 0.8;
-    margin-bottom: 14px;
-  }
+  /* Lo grande es el nombre de la empresa; la frase lo acompaña. */
   .hero h1 {
     font-family: var(--font-poppins);
-    font-weight: 600;
-    font-size: clamp(34px, 4vw, 54px);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    font-size: clamp(44px, 5.4vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
     color: var(--catsa-cream);
     margin: 0;
-    max-width: 21ch;
+    max-width: 17ch;
     text-wrap: balance;
+  }
+  .hero .lema {
+    font-family: var(--font-poppins);
+    font-weight: 500;
+    font-size: clamp(19px, 1.8vw, 24px);
+    line-height: 1.35;
+    color: var(--catsa-cream);
+    margin: 18px 0 0;
   }
   .hero .lado {
     padding-top: 20px;
     border-top: 1px solid color-mix(in srgb, var(--catsa-cream) 30%, transparent);
   }
   .hero p.sub {
-    font-size: 16.5px;
+    font-size: 18px;
     line-height: 1.6;
     color: var(--catsa-cream);
     max-width: 38ch;
     margin: 0 0 22px;
-    opacity: 0.9;
   }
   .hero .btns {
     display: flex;
@@ -124,10 +129,11 @@
         linear-gradient(
           to top,
           color-mix(in srgb, var(--catsa-ink) 82%, transparent) 0%,
-          color-mix(in srgb, var(--catsa-ink) 45%, transparent) 45%,
-          transparent 70%
+          color-mix(in srgb, var(--catsa-ink) 62%, transparent) 50%,
+          color-mix(in srgb, var(--catsa-ink) 48%, transparent) 66%,
+          transparent 88%
         ),
-        linear-gradient(to bottom, color-mix(in srgb, var(--catsa-ink) 28%, transparent) 0%, transparent 20%);
+        linear-gradient(to bottom, color-mix(in srgb, var(--catsa-ink) 46%, transparent) 0%, transparent 22%);
     }
   }
   @media (max-width: 600px) {
@@ -215,15 +221,13 @@
       color-mix(in srgb, var(--catsa-ink) 88%, transparent) 100%
     );
   }
-  .panel-n {
-    position: absolute;
-    top: 18px;
-    left: 20px;
-    font-family: var(--font-poppins);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--catsa-sprout);
+  /* Abierto solo lleva el nombre y el botón: basta oscurecer la parte de abajo. */
+  .panel.abierto .panel-velo {
+    background: linear-gradient(
+      180deg,
+      transparent 50%,
+      color-mix(in srgb, var(--catsa-ink) 80%, transparent) 100%
+    );
   }
   /* Cerrado: el nombre de abajo hacia arriba. */
   .panel-nombre-vertical {
@@ -233,7 +237,7 @@
     writing-mode: vertical-rl;
     transform: translateX(-50%) rotate(180deg);
     font-family: var(--font-poppins);
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 600;
     white-space: nowrap;
     transition: opacity 0.35s var(--catsa-ease);
@@ -250,7 +254,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: 18px;
     padding: 28px 30px;
     min-width: 360px;
     opacity: 0;
@@ -265,53 +269,20 @@
     transition-duration: 0.6s;
     transition-delay: 0.25s;
   }
-  .panel-etiqueta {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--catsa-sprout);
-  }
   .panel-nombre {
     font-family: var(--font-poppins);
-    font-size: clamp(28px, 3vw, 40px);
+    font-size: clamp(30px, 3.24vw, 43px);
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.02em;
   }
-  .panel-texto {
-    max-width: 46ch;
-    font-size: 15.5px;
-    line-height: 1.55;
-    opacity: 0.92;
-  }
-  .panel-cifra {
-    font-size: 14px;
-    opacity: 0.92;
-  }
-  .panel-cifra b {
-    font-family: var(--font-poppins);
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--catsa-sprout);
-    margin-right: 4px;
-  }
-  .panel-temas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .panel-temas span {
-    padding: 5px 11px;
-    border: 1px solid color-mix(in srgb, var(--catsa-cream) 35%, transparent);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--catsa-ink) 25%, transparent);
-    font-size: 12.5px;
-  }
   .panel-ir {
-    margin-top: 4px;
-    font-size: 15px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    background: var(--catsa-paper);
+    font-size: 17px;
     font-weight: 700;
+    color: var(--catsa-green-d);
   }
   .panel-ir span {
     display: inline-block;
@@ -337,22 +308,17 @@
       transition: height 0.7s var(--catsa-ease);
     }
     .panel.abierto {
-      height: 440px;
+      height: 340px;
     }
     .panel-nombre-vertical {
-      left: 62px;
+      left: 22px;
+      right: 22px;
       top: 50%;
       bottom: auto;
       writing-mode: horizontal-tb;
+      white-space: normal;
+      line-height: 1.2;
       transform: translateY(-50%);
-    }
-    .panel-n {
-      top: 50%;
-      transform: translateY(-50%);
-    }
-    .panel.abierto .panel-n {
-      top: 18px;
-      transform: none;
     }
     .panel-cuerpo {
       min-width: 0;
@@ -389,7 +355,7 @@
   .h2 {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: 30px;
+    font-size: 32px;
     color: var(--catsa-ink);
     margin: 0 0 36px;
     max-width: 26ch;
@@ -431,7 +397,7 @@
     animation: sc-luz 24s var(--catsa-ease) infinite alternate-reverse;
   }
   .rse-inicio .lead-lab {
-    color: var(--catsa-sprout);
+    color: var(--catsa-paper);
   }
   .rse-inicio .h2 {
     color: var(--catsa-paper);
@@ -486,16 +452,15 @@
   .rcol .n {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: 13px;
+    font-size: 15px;
     letter-spacing: 0.08em;
-    /* El verde brote solo daba 4.2:1 sobre la tarjeta; aclarado pasa de 4.5:1. */
-    color: color-mix(in srgb, var(--catsa-sprout) 60%, var(--catsa-paper));
+    color: var(--catsa-paper);
     margin-bottom: 22px;
   }
   .rcol h3 {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: 20px;
+    font-size: 22px;
     color: var(--catsa-paper);
     margin: 0 0 10px;
     line-height: 1.25;
@@ -503,21 +468,21 @@
   /* align-self evita que el chip se estire a todo el ancho de la tarjeta. */
   .rcol .tag {
     align-self: flex-start;
-    font-size: 11px;
-    letter-spacing: 0.1em;
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
     font-weight: 700;
     color: var(--catsa-green-d);
-    background: var(--catsa-sprout);
+    background: var(--catsa-paper);
     border-radius: 12px;
     padding: 4px 10px;
     margin: 0 0 12px;
   }
   .rcol p {
     max-width: 30ch;
-    font-size: 15px;
+    font-size: 17px;
     line-height: 1.6;
-    color: color-mix(in srgb, var(--catsa-paper) 82%, transparent);
+    color: var(--catsa-paper);
     margin: 0;
   }
   /* La descripción va abajo: las cuatro quedan alineadas aunque los títulos
@@ -575,7 +540,7 @@
   }
   .certsec .head .lab {
     margin: 0;
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     font-weight: 700;
@@ -583,7 +548,7 @@
   }
   .certsec .head a {
     font-weight: 700;
-    font-size: 14px;
+    font-size: 16px;
     color: var(--catsa-green);
   }
   /* Cinta de sellos a todo lo ancho, como la de knotfix.com: se pierde a los
@@ -650,11 +615,11 @@
   .sello-nombre {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: 15px;
+    font-size: 17px;
     color: var(--catsa-ink);
   }
   .sello-tema {
-    font-size: 13px;
+    font-size: 15px;
     color: var(--catsa-muted);
   }
   @media (max-width: 600px) {
@@ -692,7 +657,7 @@
   .gq-cabeza .h2 {
     max-width: 16ch;
     margin: 0;
-    font-size: clamp(28px, 3.2vw, 40px);
+    font-size: clamp(30px, 3.46vw, 43px);
     line-height: 1.12;
   }
   /* Guanacastequidad: carrusel de fotos enteras (<CarruselFotos>). */
@@ -745,7 +710,7 @@
     flex: 1;
     min-width: 0;
     margin: 0;
-    font-size: 15px;
+    font-size: 17px;
     color: var(--catsa-muted);
   }
   .car-pie b {
@@ -791,7 +756,7 @@
     border: 1px solid var(--catsa-line);
     border-radius: 999px;
     background: var(--catsa-paper);
-    font-size: 18px;
+    font-size: 19.5px;
     color: var(--catsa-green);
     transition:
       background 0.25s var(--catsa-ease),
@@ -828,7 +793,7 @@
   .gq-texto {
     max-width: 56ch;
     margin: 0 0 18px;
-    font-size: 17px;
+    font-size: 18.5px;
     line-height: 1.7;
     color: var(--catsa-body);
   }
@@ -851,7 +816,7 @@
   .empleo-titulo {
     margin: 0 0 14px;
     font-family: var(--font-poppins);
-    font-size: clamp(28px, 3vw, 38px);
+    font-size: clamp(30px, 3.24vw, 41px);
     font-weight: 700;
     line-height: 1.12;
     color: var(--catsa-ink);
@@ -859,7 +824,7 @@
   .empleo-intro {
     max-width: 48ch;
     margin: 0 0 28px;
-    font-size: 17px;
+    font-size: 18.5px;
     line-height: 1.7;
     color: var(--catsa-body);
   }
@@ -891,12 +856,12 @@
   }
   .eb-titulo {
     font-family: var(--font-poppins);
-    font-size: 16.5px;
+    font-size: 18px;
     font-weight: 600;
     color: var(--catsa-ink);
   }
   .eb-texto {
-    font-size: 14.5px;
+    font-size: 16.5px;
     line-height: 1.55;
     color: var(--catsa-muted);
   }
@@ -1016,7 +981,7 @@
     gap: 6px;
   }
   .pflex-meta {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -1027,7 +992,7 @@
   }
   .pflex-nombre {
     font-family: var(--font-poppins);
-    font-size: clamp(21px, 2vw, 25px);
+    font-size: clamp(23px, 2.16vw, 27px);
     font-weight: 600;
     line-height: 1.15;
     color: var(--catsa-ink);
@@ -1050,7 +1015,7 @@
     color: var(--catsa-green-d);
   }
   .pflex-dato {
-    font-size: 15px;
+    font-size: 17px;
     color: var(--catsa-body);
   }
   .pflex-dato b {

@@ -1,0 +1,252 @@
+/* El camino del agua (features/sitio/components/agua.tsx).
+   Por defecto las escenas van una debajo de otra: así se ven sin JavaScript o
+   con movimiento reducido. La pantalla fija y la ola son un añadido, al final. */
+.pg-como {
+  .ag-intro {
+    padding-block: 24px 48px;
+    text-align: center;
+  }
+  .ag-intro h2 {
+    font-family: var(--font-poppins);
+    font-weight: 600;
+    font-size: clamp(28px, 3.24vw, 39px);
+    line-height: 1.2;
+    color: var(--catsa-green);
+  }
+  .ag-escena {
+    --p: 0.5;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 76svh;
+    overflow: hidden;
+    background: var(--catsa-foot);
+    color: var(--catsa-paper);
+  }
+  .ag-fondo {
+    position: absolute;
+    inset: -7% 0;
+  }
+  .ag-fondo img {
+    object-fit: cover;
+  }
+  /* Velo para leer el texto, solo en la parte de abajo. */
+  .ag-texto {
+    position: relative;
+    width: 100%;
+    padding: 180px 0 72px;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--catsa-ink) 82%, transparent),
+      color-mix(in srgb, var(--catsa-ink) 58%, transparent) 50%,
+      transparent
+    );
+  }
+  .ag-num {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 16px;
+    border: 2px solid currentColor;
+    /* Una gota: tres esquinas redondas y la punta hacia arriba. */
+    border-radius: 50% 0 50% 50%;
+    rotate: -45deg;
+    font-family: var(--font-poppins);
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .ag-num span {
+    rotate: 45deg;
+  }
+  .ag-texto h3 {
+    max-width: 18ch;
+    font-family: var(--font-poppins);
+    font-size: clamp(30px, 4.4vw, 56px);
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .ag-texto p {
+    max-width: 42ch;
+    margin-top: 14px;
+    font-size: clamp(18.5px, 1.6vw, 21px);
+    line-height: 1.55;
+  }
+  .ag-ola,
+  .ag-nivel,
+  .ag-lluvia {
+    display: none;
+  }
+
+  /* ---------- Corte del suelo ---------- */
+  .ag-suelo {
+    width: 100%;
+    height: 100%;
+  }
+  .ag-suelo .cielo {
+    fill: var(--catsa-sprout-bg);
+  }
+  .ag-suelo .lejos {
+    fill: color-mix(in srgb, var(--catsa-sprout) 45%, var(--catsa-sprout-bg));
+  }
+  .ag-suelo .hoja {
+    fill: var(--catsa-green);
+  }
+  .ag-suelo .hoja.clara {
+    fill: color-mix(in srgb, var(--catsa-sprout) 60%, var(--catsa-green));
+  }
+  .ag-suelo .tierra-1 {
+    fill: color-mix(in srgb, var(--catsa-brown) 82%, var(--catsa-ink));
+  }
+  .ag-suelo .tierra-2 {
+    fill: color-mix(in srgb, var(--catsa-brown) 62%, var(--catsa-ink));
+  }
+  .ag-suelo .tierra-3 {
+    fill: color-mix(in srgb, var(--catsa-brown) 42%, var(--catsa-ink));
+  }
+  .ag-suelo .raiz {
+    fill: none;
+    stroke: color-mix(in srgb, var(--catsa-cream) 78%, var(--catsa-brown));
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .ag-suelo .gota {
+    fill: var(--catsa-paper);
+    opacity: 0.9;
+    transform: translateY(calc(var(--baja) * 0.6));
+  }
+
+  /* La línea punteada baja del final del agua al título de las fases. */
+  .agua + .cw-intro .wrap::before {
+    content: "";
+    display: block;
+    width: 0;
+    height: 56px;
+    margin: 0 auto 28px;
+    border-left: 1.5px dashed color-mix(in srgb, var(--catsa-brown) 35%, transparent);
+  }
+
+  @media (max-width: 900px) {
+    .ag-intro {
+      padding-block: 8px 36px;
+    }
+    .ag-texto {
+      padding: 140px 0 48px;
+    }
+  }
+
+  /* ---------- Pantalla fija ---------- */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .ag-pista {
+      height: 380svh;
+    }
+    .ag-fija {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+    }
+    .ag-escena {
+      --p: 0;
+      position: absolute;
+      inset: 0;
+      min-height: 0;
+    }
+    /* Hasta que el JavaScript calcule la ola, solo se ve la primera. */
+    .ag-escena:not(:first-child) {
+      clip-path: inset(100% 0 0 0);
+    }
+    /* La foto sube despacio, el texto un poco más rápido. */
+    .ag-fondo {
+      transform: translateY(calc(5% - var(--p) * 10%)) scale(calc(1 + var(--p) * 0.05));
+    }
+    .ag-texto .wrap {
+      transform: translateY(calc(28px - var(--p) * 56px));
+    }
+    .ag-lluvia {
+      display: block;
+      position: absolute;
+      inset: 48% 0 20%;
+      overflow: hidden;
+      mask-image: linear-gradient(to bottom, transparent, black 25%, black 70%, transparent);
+    }
+    /* Gotas sueltas, sin fila: varias por mosaico y dos capas a distinta velocidad. */
+    .ag-lluvia i {
+      position: absolute;
+      inset: -120% 0 0;
+      background-image:
+        radial-gradient(ellipse 0.8px 4px at 8% 12%, var(--catsa-paper) 50%, transparent),
+        radial-gradient(ellipse 0.8px 5px at 31% 67%, var(--catsa-paper) 50%, transparent),
+        radial-gradient(ellipse 0.8px 3px at 47% 29%, var(--catsa-paper) 50%, transparent),
+        radial-gradient(ellipse 0.8px 4px at 63% 88%, var(--catsa-paper) 50%, transparent),
+        radial-gradient(ellipse 0.8px 5px at 79% 46%, var(--catsa-paper) 50%, transparent),
+        radial-gradient(ellipse 0.8px 3px at 93% 5%, var(--catsa-paper) 50%, transparent),
+        radial-gradient(ellipse 0.8px 4px at 19% 41%, var(--catsa-paper) 50%, transparent);
+      background-size: 137px 173px;
+      opacity: 0.55;
+      transform: translateY(calc(var(--p) * 50%));
+    }
+    .ag-lluvia i + i {
+      background-size: 211px 127px;
+      background-position: 41px 23px;
+      opacity: 0.35;
+      transform: translateY(calc(var(--p) * 30%));
+    }
+    .ag-suelo .raiz {
+      stroke-dasharray: 1;
+      stroke-dashoffset: calc(1 - min(1, var(--p) * 1.7));
+    }
+    .ag-suelo .gota {
+      transform: translateY(calc(var(--baja) * min(1, var(--p) * 1.5)));
+    }
+    .ag-ola {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .ag-ola path {
+      fill: none;
+      stroke: var(--catsa-paper);
+      stroke-width: 5;
+      stroke-linejoin: round;
+    }
+    /* Medidor: se llena a lo largo de toda la sección. */
+    .ag-nivel {
+      --lleno: 0;
+      display: block;
+      position: absolute;
+      top: 50%;
+      right: 32px;
+      width: 8px;
+      height: 180px;
+      margin-top: -90px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--catsa-ink) 45%, transparent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--catsa-paper) 75%, transparent);
+    }
+    .ag-nivel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--catsa-paper);
+      transform: scaleY(var(--lleno));
+      transform-origin: bottom;
+    }
+    @media (max-width: 900px) {
+      .ag-pista {
+        height: 310svh;
+      }
+      .ag-nivel {
+        right: 14px;
+        width: 6px;
+        height: 120px;
+        margin-top: -60px;
+      }
+    }
+  }
+}

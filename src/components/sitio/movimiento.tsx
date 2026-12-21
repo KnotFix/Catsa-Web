@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { miles } from "@/config/idioma";
 
 /**
  * El movimiento del boceto (nav.js), para todo el sitio público:
@@ -141,14 +142,15 @@ export function Movimiento() {
 }
 
 /**
- * La cifra sube desde 0 con frenado suave. Millares con punto, como en el
- * texto del boceto ("10.551"): Intl con es-CR los separa con espacio y con
- * "es" no agrupa las de cuatro cifras.
+ * La cifra sube desde 0 con frenado suave. Millares como en el texto de
+ * la página ("10.551", o "10,551" en inglés): Intl con es-CR los separa con
+ * espacio y con "es" no agrupa las de cuatro cifras.
  */
 function subir(el: HTMLElement, reducido: boolean) {
   const meta = parseFloat(el.dataset.count ?? "");
   if (Number.isNaN(meta) || reducido) return;
-  const formato = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const idioma = document.documentElement.lang === "en" ? "en" : "es";
+  const formato = (n: number) => miles(Math.round(n), idioma);
   const inicio = performance.now();
   const paso = (t: number) => {
     const p = Math.min((t - inicio) / 1200, 1);

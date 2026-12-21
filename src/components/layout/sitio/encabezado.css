@@ -1,0 +1,509 @@
+/* ============================================================
+   BARRA DEL SITIO
+   ============================================================
+   Arriba no lleva fondo: letra clara sobre el video de la portada y verde en
+   las demás páginas. Al bajar se desprende una gota y queda en una píldora de
+   vidrio con un verde muy suave, que sigue a la vista. Letra verde oscura y
+   borde: la píldora blanca de antes se perdía sobre los fondos blancos.
+
+   El fondo (.nav-gota) va aparte del contenido (.navbar). En reposo son dos
+   piezas simples: el techo (detrás del menú móvil abierto) y la pastilla. Mientras cae, las
+   reemplaza un solo contorno líquido que dibuja gota.ts. */
+.nav-sitio {
+  --alto-barra: 88px;
+  --aire-barra: 0px;
+  --ancho-barra: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  pointer-events: none;
+  --vidrio: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--catsa-sprout) 16%, var(--catsa-sprout-bg)) 24%,
+    transparent
+  );
+  --filo: color-mix(in srgb, var(--catsa-green) 38%, transparent);
+}
+.nav-sitio.compacta {
+  --alto-barra: 70px;
+  --aire-barra: 14px;
+  --ancho-barra: min(1160px, 100% - 32px);
+}
+
+/* ---------- La gota ---------- */
+.nav-sitio .nav-gota {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 160px;
+}
+.nav-sitio .nav-gota i {
+  position: absolute;
+  background: var(--vidrio);
+  /* Aclara lo oscuro que pasa detrás: con tan poco tinte, sobre una foto la
+     letra verde no se leería. Sobre blanco no cambia nada. */
+  backdrop-filter: blur(10px) contrast(0.42) brightness(1.98) saturate(1.4);
+  transition:
+    background 0.35s,
+    backdrop-filter 0.35s;
+}
+/* Con el menú del celular abierto hace cuerpo con él: casi sólida. */
+.nav-sitio.open {
+  --vidrio: color-mix(in srgb, var(--catsa-sprout-bg) 88%, transparent);
+}
+/* Sobre el video la letra es clara: basta bajar los brillos y se ve a través. */
+.nav-sitio.sobre-video {
+  --vidrio: color-mix(in srgb, var(--catsa-green-d) 16%, transparent);
+  --filo: color-mix(in srgb, var(--catsa-cream) 50%, transparent);
+}
+.nav-sitio.sobre-video .nav-gota i {
+  backdrop-filter: blur(6px) contrast(0.55) brightness(0.66) saturate(1.5);
+}
+.nav-sitio .techo {
+  inset: 0 0 auto;
+  height: var(--alto-barra);
+  transition: opacity 0.25s;
+}
+.nav-sitio.arriba .techo,
+.nav-sitio.compacta .techo {
+  opacity: 0;
+}
+.nav-sitio .pastilla {
+  top: var(--aire-barra);
+  left: 50%;
+  width: var(--ancho-barra);
+  height: var(--alto-barra);
+  border-radius: 999px;
+  translate: -50% 0;
+  box-shadow:
+    inset 0 0 0 2px var(--filo),
+    0 8px 24px color-mix(in srgb, var(--catsa-ink) 14%, transparent);
+  transition:
+    box-shadow 0.4s,
+    background 0.35s,
+    backdrop-filter 0.35s;
+  visibility: hidden;
+}
+.nav-sitio.compacta .pastilla {
+  visibility: visible;
+}
+.nav-sitio .liquido {
+  inset: 0;
+}
+.nav-sitio .contorno {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--filo);
+  stroke-width: 2;
+}
+.nav-sitio:not([data-cayendo]) :is(.liquido, .contorno) {
+  visibility: hidden;
+}
+.nav-sitio[data-cayendo] :is(.techo, .pastilla) {
+  visibility: hidden;
+  box-shadow: 0 0 0 transparent;
+  transition: none;
+}
+
+/* ---------- Contenido ---------- */
+/* Arriba queda en la misma línea de 1160 px que las secciones. */
+.nav-sitio .navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: var(--ancho-barra);
+  height: var(--alto-barra);
+  margin: var(--aire-barra) auto 0;
+  padding-inline: max(28px, calc((100% - 1104px) / 2));
+  color: var(--catsa-green-d);
+  pointer-events: auto;
+}
+.nav-sitio.sobre-video .navbar {
+  color: var(--catsa-cream);
+}
+.nav-sitio.compacta :is(.navlink, .dropdown > button, .resalte) {
+  border-radius: 999px;
+}
+.nav-sitio.compacta .navbar {
+  padding-inline: 32px 24px;
+}
+/* Sobre el video, el anillo de foco va en crema. */
+.nav-sitio.sobre-video .navbar > :is(a, button):focus-visible,
+.nav-sitio.sobre-video :is(.navlink, .dropdown > button):focus-visible {
+  outline-color: var(--catsa-cream);
+  box-shadow: none;
+}
+
+.nav-sitio .brand {
+  flex-shrink: 0;
+  margin-right: auto;
+}
+.nav-sitio:not(.sobre-video) .logo-blanco,
+.nav-sitio.sobre-video .logo-color {
+  display: none;
+}
+.nav-sitio .brand img {
+  height: 62px;
+  width: auto;
+}
+.nav-sitio.compacta .brand img {
+  height: 50px;
+}
+
+/* ---------- Enlaces ---------- */
+.nav-sitio .navlinks {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.nav-sitio .navlink,
+.nav-sitio .dropdown > button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  color: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* La página actual: una línea lima debajo del nombre. */
+.nav-sitio .navlink.active:not(.nav-contacto)::after,
+.nav-sitio .dropdown > button.active::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--catsa-sprout);
+}
+.nav-sitio .caret {
+  font-size: 12px;
+  transition: transform 0.2s;
+}
+.nav-sitio .dropdown:hover > button .caret,
+.nav-sitio .dropdown.abierto > button .caret {
+  transform: rotate(180deg);
+}
+/* Fondo que se desliza hasta el enlace bajo el puntero o con el foco. */
+.nav-sitio .resalte {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 44px;
+  width: var(--rw, 0);
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 13%, transparent);
+  opacity: 0;
+  transform: translate(var(--rx, 0), -50%);
+  transition:
+    transform 0.4s var(--catsa-ease),
+    width 0.4s var(--catsa-ease),
+    opacity 0.25s;
+  pointer-events: none;
+}
+.nav-sitio .navlinks.con-resalte .resalte {
+  opacity: 1;
+}
+.nav-sitio .nav-contacto {
+  margin-left: 8px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--catsa-green);
+  color: var(--catsa-cream);
+  transition: background 0.25s;
+}
+.nav-sitio .nav-contacto:hover {
+  background: var(--catsa-green-d);
+}
+.nav-sitio.sobre-video .nav-contacto {
+  background: var(--catsa-paper);
+  color: var(--catsa-green-d);
+}
+.nav-sitio.sobre-video .nav-contacto:hover {
+  background: var(--catsa-sprout-bg);
+}
+
+/* Botón ES / EN. Siempre a la vista: en móvil va junto a la hamburguesa. */
+.nav-sitio .nav-idioma {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 4px;
+  margin-left: -8px;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: inherit;
+}
+.nav-sitio .nav-idioma svg {
+  width: 22px;
+  height: 22px;
+}
+.nav-sitio .nav-idioma:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* ---------- Desplegable ---------- */
+.nav-sitio .dropdown {
+  position: relative;
+}
+.nav-sitio .dropdown-menu a {
+  display: block;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--catsa-ink);
+}
+.nav-sitio .dropdown-menu a small {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--catsa-muted);
+}
+.nav-sitio .dropdown-menu a:hover {
+  background: var(--catsa-sprout-bg);
+  color: var(--catsa-green);
+}
+/* La foto de cada enlace de "Nosotros" solo va en escritorio. */
+.nav-sitio .dd-foto {
+  display: none;
+}
+
+/* ---------- Hamburguesa ---------- */
+.nav-sitio .nav-toggle {
+  display: none;
+  /* 48px de área táctil sin mover la barra. */
+  padding: 12px;
+  margin: -12px;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.nav-sitio .nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  margin: 5px 0;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform 0.25s,
+    opacity 0.25s;
+}
+.nav-sitio.open .nav-toggle span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+.nav-sitio.open .nav-toggle span:nth-child(2) {
+  opacity: 0;
+}
+.nav-sitio.open .nav-toggle span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* ============================================================
+   ESCRITORIO (> 1040px)
+   ============================================================ */
+@media (min-width: 1041px) {
+  /* En la píldora, el desplegable se despega un poco del borde. */
+  .nav-sitio.compacta .dropdown-menu {
+    padding-top: 24px;
+  }
+  .nav-sitio .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 580px;
+    padding-top: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 6px);
+    transition: 0.2s;
+  }
+  .nav-sitio .dropdown:hover .dropdown-menu,
+  .nav-sitio .dropdown.abierto .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+  /* Plegado con Escape, con un segundo clic o al llegar a la página elegida:
+     gana al hover hasta que el puntero sale del grupo. */
+  .nav-sitio .dropdown.cerrado .dropdown-menu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 6px);
+  }
+  .nav-sitio .dropdown.cerrado > button .caret {
+    transform: none;
+  }
+  .nav-sitio .dropdown-menu .inner {
+    padding: 10px;
+    border-radius: 16px;
+    background: var(--catsa-paper);
+    box-shadow: 0 16px 34px color-mix(in srgb, var(--catsa-ink) 20%, transparent);
+  }
+  .nav-sitio .dd-lista {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .nav-sitio .dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px;
+  }
+  .nav-sitio .dd-foto {
+    display: block;
+    position: relative;
+    flex: none;
+    width: 64px;
+    height: 64px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--catsa-cream-2);
+  }
+  .nav-sitio .dd-foto img {
+    object-fit: cover;
+    transition: transform 0.5s var(--catsa-ease);
+  }
+  .nav-sitio .dropdown-menu a:hover .dd-foto img {
+    transform: scale(1.08);
+  }
+}
+/* Entre 1041 y 1180 px la fila va justa: menos aire, misma letra. */
+@media (min-width: 1041px) and (max-width: 1180px) {
+  .nav-sitio .navlink,
+  .nav-sitio .dropdown > button {
+    padding: 0 10px;
+  }
+  .nav-sitio .navbar {
+    gap: 18px;
+  }
+  .nav-sitio .dropdown-menu {
+    width: 500px;
+  }
+}
+
+/* ============================================================
+   MÓVIL (≤ 1040px)
+   ============================================================ */
+@media (max-width: 1040px) {
+  .nav-sitio {
+    --alto-barra: 76px;
+  }
+  .nav-sitio.compacta {
+    --alto-barra: 64px;
+    --aire-barra: 10px;
+    --ancho-barra: calc(100% - 24px);
+  }
+  .nav-sitio .brand img {
+    height: 54px;
+  }
+  .nav-sitio.compacta .brand img {
+    height: 48px;
+  }
+  .nav-sitio .nav-toggle {
+    order: 2;
+    display: block;
+  }
+  .nav-sitio .nav-idioma {
+    order: 1;
+    margin-left: 0;
+    padding: 0 8px;
+  }
+  .nav-sitio .navlinks {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    max-height: 0;
+    padding: 0 16px;
+    overflow: hidden;
+    background: var(--catsa-paper);
+    color: var(--catsa-ink);
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 16px 34px color-mix(in srgb, var(--catsa-ink) 20%, transparent);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      max-height 0.3s ease,
+      opacity 0.2s ease,
+      visibility 0.3s;
+  }
+  .nav-sitio.compacta .navlinks {
+    top: calc(100% + 8px);
+    border-radius: 24px;
+  }
+  .nav-sitio.open .navlinks {
+    max-height: calc(100dvh - var(--alto-barra) - 2 * var(--aire-barra) - 8px);
+    padding-block: 12px 16px;
+    overflow-y: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+  .nav-sitio .navlink,
+  .nav-sitio .dropdown > button {
+    width: 100%;
+    min-height: 50px;
+    font-size: 18px;
+  }
+  .nav-sitio .navlink.active:not(.nav-contacto),
+  .nav-sitio .dropdown > button.active {
+    color: var(--catsa-green);
+  }
+  .nav-sitio .navlink.active::after,
+  .nav-sitio .dropdown > button.active::after {
+    display: none;
+  }
+  .nav-sitio :is(.navlink, .dropdown > button):focus-visible {
+    outline-color: var(--catsa-green);
+  }
+  .nav-sitio .dropdown-menu {
+    padding: 0 0 4px 12px;
+  }
+  .nav-sitio .resalte {
+    display: none;
+  }
+  .nav-sitio .nav-contacto {
+    justify-content: center;
+    margin: 8px 0 0;
+    background: var(--catsa-green);
+    color: var(--catsa-cream);
+  }
+  .nav-sitio .nav-contacto:hover {
+    background: var(--catsa-green-d);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-sitio .nav-gota i,
+  .nav-sitio .navlinks,
+  .nav-sitio .resalte,
+  .nav-sitio .dropdown-menu {
+    transition: none;
+  }
+}

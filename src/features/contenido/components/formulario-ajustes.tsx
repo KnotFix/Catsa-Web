@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
+import { avisarFallo } from "@/components/shared/avisar-fallo";
 import { AvisoAlSalir } from "@/components/shared/aviso-al-salir";
 import { Campo, conError } from "@/components/shared/campo";
 import { Button } from "@/components/ui/button";
@@ -50,6 +51,13 @@ const GRUPOS: { titulo: string; campos: Definicion[] }[] = [
         maximo: 120,
         ejemplo: "Lunes a viernes, 7:00 a. m. a 4:00 p. m.",
       },
+      {
+        clave: "horario_en",
+        etiqueta: "Horario en inglés",
+        maximo: 120,
+        ayuda: "Para la versión en inglés. Si lo deja vacío, ahí sale el de español.",
+        ejemplo: "Monday to Friday, 7:00 a.m. to 4:00 p.m.",
+      },
     ],
   },
   {
@@ -90,7 +98,7 @@ export function FormularioAjustes({
       const resultado = await guardarAjustes({ ...valores, imagen_compartir: compartir?.id ?? null });
       if (!resultado.ok) {
         setErrores(resultado.campos ?? {});
-        return void toast.error(resultado.error);
+        return void avisarFallo(resultado);
       }
       setErrores({});
       setSucio(false);

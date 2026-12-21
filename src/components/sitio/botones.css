@@ -1,0 +1,81 @@
+/* Los botones del sitio (bitácora, "Componentes y espaciado"). Uno principal por
+   bloque; la acción secundaria va en contorno:
+     .btn-primary  principal sobre fondo claro
+     .btn-line     secundaria sobre fondo claro
+     .btn-claro    principal sobre fotos o verde oscuro
+   Va aparte de sitio.css porque la vista previa de un puesto, dentro del panel,
+   también los usa. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 10px 24px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--catsa-ease),
+    box-shadow 0.2s var(--catsa-ease),
+    background 0.2s var(--catsa-ease),
+    color 0.2s var(--catsa-ease);
+}
+.btn svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+.btn-primary {
+  background: var(--catsa-green);
+  color: var(--catsa-cream);
+}
+.btn-primary:hover {
+  background: var(--catsa-green-d);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--catsa-green) 28%, transparent);
+}
+.btn-line {
+  border-color: var(--catsa-green);
+  color: var(--catsa-green);
+  background: transparent;
+}
+.btn-line:hover {
+  background: var(--catsa-green);
+  color: var(--catsa-cream);
+}
+.btn-claro {
+  background: var(--catsa-paper);
+  color: var(--catsa-green-d);
+}
+.btn-claro:hover {
+  background: var(--catsa-sprout-bg);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--catsa-green-d) 22%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+}

@@ -1,14 +1,11 @@
-import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { PRODUCTOS } from "../productos";
+import { enlace, traductor, type Idioma } from "@/config/idioma";
+import { altDe } from "../imagenes";
+import { CATEGORIAS, productosEn } from "../productos-en";
 
 /** Uno por línea principal: azúcar, alcohol y miel. */
-const PRINCIPALES = ["azucar-refinado-nacional", "alcohol-etilico-neutro", "miel"].map((slug) => {
-  const p = PRODUCTOS.find((x) => x.slug === slug)!;
-  // El dato con que se reconoce el producto en su ficha técnica.
-  return { ...p, dato: p.ficha?.destacados[0] };
-});
+const PRINCIPALES = ["azucar-refinado-nacional", "alcohol-etilico-neutro", "miel"];
 
 /**
  * Los tres productos principales del inicio, en una fila que se curva como un
@@ -17,18 +14,30 @@ const PRINCIPALES = ["azucar-refinado-nacional", "alcohol-etilico-neutro", "miel
  * doblan al acercarse a los bordes. Todo el movimiento es CSS ligado al scroll
  * (inicio.css): sin soporte o con movimiento reducido, quedan planas.
  */
-export function ProductosInicio() {
+export function ProductosInicio({ idioma }: { idioma: Idioma }) {
+  const t = traductor(idioma);
+  const todos = productosEn(idioma);
+  const principales = PRINCIPALES.map((slug) => {
+    const p = todos.find((x) => x.slug === slug)!;
+    // El dato con que se reconoce el producto en su ficha técnica.
+    return { ...p, dato: p.ficha?.destacados[0] };
+  });
   return (
-    <ul className="pflex" aria-label="Productos principales">
-      {PRINCIPALES.map((p, i) => (
+    <ul className="pflex" aria-label={t("Productos principales", "Main products")}>
+      {principales.map((p, i) => (
         <li key={p.slug} className="pflex-item" data-lado={["izq", "centro", "der"][i]}>
-          <Link className="pflex-card" href={`/productos#${p.slug}` as Route}>
+          <Link className="pflex-card" href={enlace(`/productos#${p.slug}`, idioma)}>
             <span className="pflex-foto">
-              <Image src={p.foto.src} alt={p.foto.alt} fill sizes="(max-width: 900px) 78vw, 520px" />
+              <Image
+                src={p.foto.src}
+                alt={altDe(p.foto, idioma)}
+                fill
+                sizes="(max-width: 900px) 78vw, 520px"
+              />
             </span>
             <span className="pflex-texto">
               <span className="pflex-meta">
-                {p.categoria}
+                {CATEGORIAS[p.categoria][idioma]}
                 {p.codigo && <span> · {p.codigo}</span>}
               </span>
               <span className="pflex-nombre">{p.nombre}</span>

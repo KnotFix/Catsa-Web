@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { enlace, traductor, type Idioma } from "@/config/idioma";
 import type { Organoleptica, Producto } from "../productos";
+import { PROPIEDADES } from "../productos-en";
 import { TablaEspecificaciones } from "./tabla-especificaciones";
 
 const ICONOS: Record<Organoleptica["nombre"], React.ReactNode> = {
@@ -33,7 +35,8 @@ const ICONOS: Record<Organoleptica["nombre"], React.ReactNode> = {
  * de /productos (<PanelFichas>). El encabezado (nombre, categoría, código) lo
  * pone el panel, porque es el título del diálogo.
  */
-export function FichaProducto({ producto }: { producto: Producto }) {
+export function FichaProducto({ producto, idioma }: { producto: Producto; idioma: Idioma }) {
+  const t = traductor(idioma);
   const { ficha } = producto;
   if (!ficha) return null;
 
@@ -52,7 +55,7 @@ export function FichaProducto({ producto }: { producto: Producto }) {
       </div>
 
       <section className="fp-sec" aria-labelledby={`${producto.slug}-org`}>
-        <h3 id={`${producto.slug}-org`}>Propiedades organolépticas</h3>
+        <h3 id={`${producto.slug}-org`}>{t("Propiedades organolépticas", "Sensory properties")}</h3>
         <dl className="fp-org">
           {ficha.organolepticas.map((o) => (
             <div key={o.nombre}>
@@ -68,7 +71,7 @@ export function FichaProducto({ producto }: { producto: Producto }) {
                 >
                   {ICONOS[o.nombre]}
                 </svg>
-                {o.nombre}
+                {PROPIEDADES[o.nombre][idioma]}
               </dt>
               <dd>{o.valor}</dd>
             </div>
@@ -77,12 +80,16 @@ export function FichaProducto({ producto }: { producto: Producto }) {
       </section>
 
       <section className="fp-sec" aria-labelledby={`${producto.slug}-esp`}>
-        <h3 id={`${producto.slug}-esp`}>Parámetros de calidad</h3>
-        {ficha.tablas.map((t) => (
-          <div key={t.titulo} className="fp-tabla">
-            {ficha.tablas.length > 1 && <h4>{t.titulo}</h4>}
-            {t.frecuencia && <p className="fp-frec">Frecuencia de análisis: {t.frecuencia.toLowerCase()}.</p>}
-            <TablaEspecificaciones filas={t.filas} />
+        <h3 id={`${producto.slug}-esp`}>{t("Parámetros de calidad", "Quality parameters")}</h3>
+        {ficha.tablas.map((tabla) => (
+          <div key={tabla.titulo} className="fp-tabla">
+            {ficha.tablas.length > 1 && <h4>{tabla.titulo}</h4>}
+            {tabla.frecuencia && (
+              <p className="fp-frec">
+                {t("Frecuencia de análisis:", "Testing frequency:")} {tabla.frecuencia.toLowerCase()}.
+              </p>
+            )}
+            <TablaEspecificaciones filas={tabla.filas} idioma={idioma} />
           </div>
         ))}
         {ficha.notas && (
@@ -98,10 +105,12 @@ export function FichaProducto({ producto }: { producto: Producto }) {
       </section>
 
       <section className="fp-sec" aria-labelledby={`${producto.slug}-pres`}>
-        <h3 id={`${producto.slug}-pres`}>{ficha.granel ? "Despacho a granel" : "Presentación"}</h3>
+        <h3 id={`${producto.slug}-pres`}>
+          {ficha.granel ? t("Despacho a granel", "Bulk shipping") : t("Presentación", "Packaging")}
+        </h3>
         <ul className="fp-lista">
-          {ficha.presentacion.map((t) => (
-            <li key={t}>{t}</li>
+          {ficha.presentacion.map((linea) => (
+            <li key={linea}>{linea}</li>
           ))}
         </ul>
         {ficha.granel && (
@@ -111,33 +120,40 @@ export function FichaProducto({ producto }: { producto: Producto }) {
                 {ficha.granel.almacenamientoTotal}
                 <small>M L</small>
               </div>
-              <div className="fp-pie">Capacidad total de almacenamiento de alcohol</div>
+              <div className="fp-pie">
+                {t("Capacidad total de almacenamiento de alcohol", "Total alcohol storage capacity")}
+              </div>
             </div>
-            {ficha.granel.tanques.map((t) => (
-              <div key={t.nombre} className="fp-tanque">
+            {ficha.granel.tanques.map((tanque) => (
+              <div key={tanque.nombre} className="fp-tanque">
                 <div className="fp-valor">
-                  {t.millones}
+                  {tanque.millones}
                   <small>M L</small>
                 </div>
-                <div className="fp-pie">{t.nombre}</div>
+                <div className="fp-pie">{tanque.nombre}</div>
               </div>
             ))}
             <div className="fp-tanque">
               <div className="fp-valor">{ficha.granel.cisterna}</div>
-              <div className="fp-pie">Capacidad por cisterna</div>
+              <div className="fp-pie">{t("Capacidad por cisterna", "Capacity per tanker truck")}</div>
             </div>
           </div>
         )}
       </section>
 
       <div className="fp-cierre">
-        <p>¿Necesita {producto.nombre} para su industria? Solicite una cotización o la ficha en PDF.</p>
+        <p>
+          {t(
+            `¿Necesita ${producto.nombre} para su industria? Solicite una cotización o la ficha en PDF.`,
+            `Need ${producto.nombre} for your industry? Request a quote or the data sheet as a PDF.`,
+          )}
+        </p>
         <div className="fp-btns">
-          <Link className="btn btn-primary" href="/contacto">
-            Solicitar cotización
+          <Link className="btn btn-primary" href={enlace("/contacto", idioma)}>
+            {t("Solicitar cotización", "Request a quote")}
           </Link>
-          <Link className="btn btn-line" href="/contacto">
-            Solicitar la ficha en PDF
+          <Link className="btn btn-line" href={enlace("/contacto", idioma)}>
+            {t("Solicitar la ficha en PDF", "Request the data sheet (PDF)")}
           </Link>
         </div>
       </div>

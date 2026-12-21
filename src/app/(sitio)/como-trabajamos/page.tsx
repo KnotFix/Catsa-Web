@@ -1,60 +1,7 @@
-import type { Metadata } from "next";
-import { CabeceraPagina } from "@/components/sitio/cabecera-pagina";
-import { Cierre } from "@/components/sitio/cierre";
-import { ConEspacio } from "@/features/contenido/components/con-espacio";
-import { espacioComoEncabezado, espacioComoCierre } from "@/features/contenido/espacios";
-import { Titular } from "@/components/sitio/titular";
-import { Certificaciones } from "@/features/sitio/components/certificaciones";
-import { Fases } from "@/features/sitio/components/fases";
-import { metadatosPagina } from "@/features/contenido/ajustes";
-import "./estilos.css";
+import { metadatos, PaginaComo } from "@/app/_paginas/como-trabajamos";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return metadatosPagina("/como-trabajamos", {
-    title: "Cómo trabajamos",
-    description:
-      "Las siete fases de producción de CATSA, de la cosecha al despacho, y las certificaciones que las respaldan, como ISO 9001 y FSSC 22000.",
-  });
-}
+export const generateMetadata = () => metadatos("es");
 
-export default function ComoTrabajamosPage() {
-  return (
-    <div className="pg-como">
-      <ConEspacio espacio={espacioComoEncabezado}>
-        {(datos) => (
-          <CabeceraPagina
-            {...datos}
-            icono={
-              <>
-                <circle pathLength={1} cx="5" cy="12" r="2" />
-                <circle pathLength={1} cx="12" cy="12" r="2" />
-                <circle pathLength={1} cx="19" cy="12" r="2" />
-                <path pathLength={1} d="M7 12h3M14 12h3" />
-              </>
-            }
-          />
-        )}
-      </ConEspacio>
-
-      <section className="cw-intro">
-        <div className="wrap" data-reveal>
-          <p className="lead-lab">Siete fases</p>
-          <Titular texto="Cada grano de azúcar recorre un proceso trazable y certificado." />
-        </div>
-      </section>
-
-      <Fases />
-      <Certificaciones />
-
-      <ConEspacio espacio={espacioComoCierre}>
-        {(datos) => (
-          <Cierre
-            {...datos}
-            principal={{ titulo: "Solicitar certificados", href: "/contacto" }}
-            secundario={{ titulo: "Ver productos", href: "/productos" }}
-          />
-        )}
-      </ConEspacio>
-    </div>
-  );
+export default function Page() {
+  return <PaginaComo idioma="es" />;
 }

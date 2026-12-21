@@ -47,6 +47,8 @@ const nextConfig: NextConfig = {
   experimental: {
     // La biblioteca acepta archivos de hasta 10 MB; el resto es margen del multipart.
     serverActions: { bodySizeLimit: "11mb" },
+    // Hay varios layouts raíz (español, inglés y panel): el 404 trae su propio documento.
+    globalNotFound: true,
   },
   images: {
     remotePatterns: [new URL(`${MEDIA_URL}/**`)],

@@ -47,7 +47,7 @@ export function PasosPostulacion() {
               </span>
               <div>
                 <h3 className="text-lg font-semibold text-catsa-ink tablet:mt-5">{paso.titulo}</h3>
-                <p className="mt-1.5 max-w-[34ch] text-[15px] leading-relaxed text-catsa-muted">
+                <p className="mt-1.5 max-w-[34ch] text-[17px] leading-relaxed text-catsa-muted">
                   {paso.texto}
                 </p>
               </div>

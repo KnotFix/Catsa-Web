@@ -34,6 +34,8 @@ export type NoticiaEntrada = {
   categoria: number | null;
   portada: number | null;
   bloques: BloqueEntrada[];
+  /** El `actualizado_en` de la versión que se editó: si otra persona guardó después, Django responde 409. */
+  editado_desde?: string | null;
 };
 
 export const estadosNoticia: Record<EstadoNoticia, string> = {

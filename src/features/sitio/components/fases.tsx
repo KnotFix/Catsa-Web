@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { fotos, type Foto } from "../imagenes";
+import { traductor, type Idioma, type Traductor } from "@/config/idioma";
+import { altDe, fotos, type Foto } from "../imagenes";
 
 /**
  * Las siete fases de Cómo trabajamos.
@@ -18,7 +19,9 @@ import { fotos, type Foto } from "../imagenes";
  * Móvil: una línea baja por las insignias de cada fase, que se dibujan y
  * toman el color de su fase cuando la línea las alcanza.
  */
-export function Fases() {
+export function Fases({ idioma }: { idioma: Idioma }) {
+  const t = traductor(idioma);
+  const FASES = fases(t);
   const [hasta, setHasta] = useState(0);
   const [indiceVisible, setIndiceVisible] = useState(false);
   const [trazo, setTrazo] = useState<Trazo | null>(null);
@@ -111,7 +114,7 @@ export function Fases() {
 
   return (
     <>
-      <nav className={cn("fase-idx", indiceVisible && "show")} aria-label="Fases">
+      <nav className={cn("fase-idx", indiceVisible && "show")} aria-label={t("Fases", "Phases")}>
         {FASES.map((f, i) => (
           <a
             key={f.titulo}
@@ -138,8 +141,8 @@ export function Fases() {
                 strokeLinejoin="round"
               >
                 <path className="guia" d={MAPA.completo} />
-                {MAPA.tramos.map((t) => (
-                  <path key={t.k} className="tramo" d={t.d} pathLength={1} data-tramo={t.k} />
+                {MAPA.tramos.map((tramo) => (
+                  <path key={tramo.k} className="tramo" d={tramo.d} pathLength={1} data-tramo={tramo.k} />
                 ))}
                 {MAPA.adornos.map((a, i) => (
                   <g key={i} transform={`translate(${a.x} ${a.y}) rotate(${a.giro}) scale(1.35)`}>
@@ -203,14 +206,16 @@ export function Fases() {
                     {f.insignia}
                   </svg>
                 </div>
-                <div className="st-num">FASE {numero(i)}</div>
+                <div className="st-num">
+                  {t("FASE", "PHASE")} {numero(i)}
+                </div>
                 <h3>{f.titulo}</h3>
                 <p>{f.texto}</p>
                 {f.foto && (
                   <div className="fase-foto" data-reveal="foto">
                     <Image
                       src={f.foto.src}
-                      alt={f.foto.alt}
+                      alt={altDe(f.foto, idioma)}
                       width={f.foto.ancho}
                       height={f.foto.alto}
                       sizes="(max-width: 900px) 90vw, 440px"
@@ -276,19 +281,23 @@ function medir(cont: HTMLElement): Trazo {
 }
 
 /** Algunas fases llevan una foto de CATSA bajo el texto; encuadre la centra en 4:3. */
-const FASES: {
+const fases = (
+  t: Traductor,
+): {
   titulo: string;
   texto: string;
   ilustracion: ReactNode;
   insignia: ReactNode;
   foto?: Foto;
   encuadre?: string;
-}[] = [
+}[] => [
   {
     foto: fotos.carretas,
-    titulo: "Cosecha",
-    texto:
+    titulo: t("Cosecha", "Harvest"),
+    texto: t(
       "Todo empieza en el cañal. De diciembre a principios de abril cosechamos la caña, el 95 % con máquinas que la cortan en trozos y la limpian. Al llegar al ingenio se pesa y se muestrea con un Core Sampler para medir su azúcar y sus impurezas.",
+      "It all starts in the cane fields. From December to early April we harvest the cane, 95% of it with machines that cut it into pieces and clean it. On arrival at the mill it is weighed and sampled with a core sampler to measure its sugar and impurities.",
+    ),
     ilustracion: (
       <>
         <path pathLength={1} d="M50 92V34" />
@@ -308,9 +317,11 @@ const FASES: {
   },
   {
     foto: fotos.canas,
-    titulo: "Molienda",
-    texto:
+    titulo: t("Molienda", "Milling"),
+    texto: t(
       "Picadoras y una desfibradora abren la caña y un tándem de seis molinos extrae su jugo: 7.500 toneladas de caña al día. El bagazo que queda alimenta las calderas que dan vapor y energía a toda la planta.",
+      "Knives and a shredder open up the cane, and a tandem of six mills extracts its juice: 7,500 metric tons of cane a day. The remaining bagasse fuels the boilers that supply steam and power to the whole plant.",
+    ),
     ilustracion: (
       <>
         <circle pathLength={1} cx="50" cy="50" r="17" />
@@ -333,9 +344,11 @@ const FASES: {
     ),
   },
   {
-    titulo: "Clarificación y evaporación",
-    texto:
+    titulo: t("Clarificación y evaporación", "Clarification and evaporation"),
+    texto: t(
       "El jugo se sulfita, se alcaliza con cal y se calienta para separar las impurezas en los clarificadores. Luego una línea de evaporadores de quíntuple efecto lo concentra de 15 a 60 °Brix: la meladura.",
+      "The juice is sulfited, limed and heated so that impurities separate in the clarifiers. A quintuple-effect evaporator line then concentrates it from 15 to 60 °Brix, producing syrup.",
+    ),
     ilustracion: (
       <>
         <ellipse pathLength={1} cx="50" cy="26" rx="20" ry="8" />
@@ -353,9 +366,11 @@ const FASES: {
     ),
   },
   {
-    titulo: "Cristalización",
-    texto:
+    titulo: t("Cristalización", "Crystallization"),
+    texto: t(
       "La meladura se cocina en tachos hasta formar los cristales, con un esquema de doble magma y tres masas cocidas. Centrífugas a 1.200 rpm separan el azúcar de la miel, y la última miel agotada es la melaza.",
+      "The syrup is boiled in vacuum pans until crystals form, using a double-magma, three-massecuite scheme. Centrifuges at 1,200 rpm separate the sugar from the molasses, and the last exhausted run is final molasses.",
+    ),
     ilustracion: (
       <>
         <path pathLength={1} d="M50 18 66 40 50 82 34 40Z" />
@@ -374,9 +389,11 @@ const FASES: {
   {
     foto: fotos.azucarCuchara,
     encuadre: "50% 70%",
-    titulo: "Refinación",
-    texto:
+    titulo: t("Refinación", "Refining"),
+    texto: t(
       "En la refinería, el azúcar blanco se disuelve, se decolora con carbón activado y pasa por doble filtración antes de cristalizar de nuevo. Así se obtienen los refinos, hasta el de 35 UI de color.",
+      "At the refinery, white sugar is dissolved, decolorized with activated carbon and filtered twice before being crystallized again. This gives us our refined sugars, down to a color of 35 IU.",
+    ),
     ilustracion: (
       <>
         <path pathLength={1} d="M26 26h48L55 52v20l-10 6V52Z" />
@@ -386,9 +403,11 @@ const FASES: {
     insignia: <path pathLength={1} d="M28 30h44L54 54v18l-8 5V54Z" />,
   },
   {
-    titulo: "Destilería",
-    texto:
+    titulo: t("Destilería", "Distillery"),
+    texto: t(
       "La melaza fermenta con levadura en 20 fermentadores de 250.000 litros y se destila en columnas. Un sistema con etilenglicol deshidrata el alcohol: así producimos alcohol etílico neutro y anhidro.",
+      "Molasses is fermented with yeast in 20 fermenters of 250,000 liters each and distilled in columns. An ethylene glycol system dehydrates the alcohol, so we produce both neutral and anhydrous ethyl alcohol.",
+    ),
     ilustracion: (
       <>
         <path pathLength={1} d="M42 20h16M45 20v22L29 76a5 5 0 0 0 4 8h34a5 5 0 0 0 4-8L55 42V20" />
@@ -398,9 +417,11 @@ const FASES: {
     insignia: <path pathLength={1} d="M43 24h14M46 24v20L32 74a4 4 0 0 0 4 6h28a4 4 0 0 0 4-6L54 44V24" />,
   },
   {
-    titulo: "Envase y despacho",
-    texto:
+    titulo: t("Envase y despacho", "Packing and dispatch"),
+    texto: t(
       "El azúcar seco se empaca en sacos de 50 kg o big bags de 1.000 kg y se despacha a LAICA, que lo comercializa. El crudo sale a granel desde el silo; el alcohol y la miel, en cisternas.",
+      "Dried sugar is packed in 50 kg bags or 1,000 kg big bags and dispatched to LAICA, Costa Rica's sugarcane industry association, which markets it. Raw sugar leaves in bulk from the silo; alcohol and molasses leave in tanker trucks.",
+    ),
     ilustracion: (
       <>
         <path pathLength={1} d="M34 42c0-6 6-10 16-10s16 4 16 10l4 38a5 5 0 0 1-5 5H35a5 5 0 0 1-5-5Z" />
@@ -459,11 +480,16 @@ function tangente(a: Punto, b: Punto, c: Punto, d: Punto, s: number): Punto {
   };
 }
 
+const CANTIDAD_FASES = 7;
+
 const MAPA = (() => {
   const ancho = 520;
   const paso = 118;
   const arriba = 50;
-  const estaciones = FASES.map((_, i) => ({ x: i % 2 ? 400 : 120, y: arriba + i * paso }));
+  const estaciones = Array.from({ length: CANTIDAD_FASES }, (_, i) => ({
+    x: i % 2 ? 400 : 120,
+    y: arriba + i * paso,
+  }));
   const ultima = estaciones[estaciones.length - 1];
   const alto = ultima.y + 80;
 

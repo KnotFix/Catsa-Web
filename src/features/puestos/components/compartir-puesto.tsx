@@ -22,7 +22,7 @@ export function CompartirPuesto({ titulo }: { titulo: string }) {
   }
 
   const boton =
-    "inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-catsa-line bg-catsa-paper px-2 py-2.5 text-[13px] font-semibold whitespace-nowrap text-catsa-body transition-colors hover:border-catsa-green hover:text-catsa-green";
+    "inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-catsa-line bg-catsa-paper px-2 py-2.5 text-[15px] font-semibold whitespace-nowrap text-catsa-body transition-colors hover:border-catsa-green hover:text-catsa-green";
 
   return (
     <div>

@@ -1,6 +1,7 @@
 import type { Esquemas } from "@/lib/api/tipos";
 
 export type UsuarioPanel = Esquemas["UsuarioPanel"];
+export type EnlaceClave = Esquemas["EnlaceClave"];
 export type Acceso = Esquemas["Acceso"];
 export type EventoAcceso = Esquemas["EventoAcceso"];
 export type DatosUsuario = Pick<UsuarioPanel, "first_name" | "last_name" | "departamento" | "modulos">;

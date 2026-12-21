@@ -16,7 +16,9 @@ export async function FiltroCategorias({ activa }: { activa?: string }) {
         aria-current={!activa ? "page" : undefined}
         className={cn(
           base,
-          !activa ? "bg-catsa-ink text-white" : "bg-catsa-cream text-catsa-body hover:bg-catsa-cream-2",
+          !activa
+            ? "bg-catsa-green text-catsa-cream"
+            : "bg-catsa-cream text-catsa-body hover:bg-catsa-cream-2",
         )}
       >
         Todas
@@ -28,7 +30,7 @@ export async function FiltroCategorias({ activa }: { activa?: string }) {
           aria-current={activa === categoria.slug ? "page" : undefined}
           className={cn(
             base,
-            activa === categoria.slug ? "bg-catsa-ink text-white" : etiquetaColor[categoria.color],
+            activa === categoria.slug ? "bg-catsa-green text-catsa-cream" : etiquetaColor[categoria.color],
           )}
         >
           {categoria.nombre}

@@ -35,7 +35,9 @@ Sin la API, el sitio público carga igual con estados vacíos y los textos por d
 ```
 src/
   app/                    Solo rutas: páginas delgadas que componen features.
-    (sitio)/              Sitio público. El grupo no aparece en la URL. sitio.css + estilos.css por página.
+    (sitio)/              Sitio público en español. El grupo no aparece en la URL. sitio.css + estilos.css por página.
+    en/                   El mismo sitio en inglés: /en, /en/about, /en/products…
+    _paginas/             El cuerpo de cada página, uno solo para los dos idiomas.
     admin/(acceso)/       Login y verificación 2FA (sin barra lateral).
     admin/(panel)/        Panel. Una carpeta por módulo de permisos.
     api/revalidar/        Webhook que llama Django al publicar.
@@ -76,8 +78,10 @@ src/
 El sitio sigue el boceto aprobado (`demo-catsa-live`, dirección "Institucional Sólida"). Su CSS se portó tal cual,
 no en Tailwind, para no perder detalle:
 
-- `app/(sitio)/sitio.css`: lo compartido (barra, encabezado `.ph`, costura, cierre `.cta-final`, pie, botones).
+- `app/(sitio)/sitio.css`: lo compartido (barra, encabezado `.ph`, costura, cierre `.cta-final`, pie).
   Las variables del boceto se renombraron a `--catsa-*`: `--muted` de shadcn es otra cosa.
+- `components/sitio/botones.css`: los únicos botones del sitio (`.btn-primary`, `.btn-line`, `.btn-claro`). El `<Button>`
+  de shadcn es del panel, y ahí toda pregunta de confirmación usa `<Confirmar>` (`peligro` para lo que borra).
 - `estilos.css` junto a cada página, anidado bajo una clase raíz (`.pg-sobre`, `.pg-como`…) para que nombres
   como `.grid` o `.card` no choquen entre páginas.
 - El movimiento lo pone `<Movimiento>` (`components/sitio`). Lo que entra al hacer scroll solo se esconde con
@@ -91,6 +95,25 @@ no en Tailwind, para no perder detalle:
   redirigen ahí (D-020). Los datos salen de
   catsa.net. El catálogo (`features/sitio/productos.ts`) arma la ficha técnica de cada producto, que se abre en un
   panel lateral dentro de `/productos` (`?ficha=<slug>`); `/productos/<slug>` redirige ahí.
+
+### Idiomas
+
+El sitio está en español y en inglés (`/en`). Noticias y puestos están solo en español; el menú en inglés no los
+muestra y el pie avisa "(in Spanish)".
+
+- Cada página se escribe una vez en `app/_paginas/` y recibe el `idioma`. Las rutas de `(sitio)/` y `en/` solo la llaman.
+- Los textos van juntos en los dos idiomas, donde se usan: `const t = traductor(idioma)` y `t("Productos", "Products")`.
+  Quien cambia uno ve el otro al lado.
+- `config/idioma.ts` tiene las direcciones en pareja (`/productos` ↔ `/en/products`). De ahí salen los enlaces
+  (`enlace()`), el botón ES / EN, `hreflang` y el sitemap. Una página nueva en los dos idiomas se agrega ahí.
+- Las fichas técnicas se traducen en `features/sitio/productos-en.ts`. Si el catálogo cambia y falta una traducción,
+  el build falla y dice cuál.
+- Las fotos llevan `altEn` en `features/sitio/imagenes.ts`.
+- Los espacios editables tienen su versión en inglés en el panel (pestaña Inglés). Mientras no se edite, se ve la
+  traducción del diseño (`ingles` en `features/contenido/espacios.ts`). Un texto cambiado solo en español no llega a
+  `/en`. Las imágenes son las mismas.
+- Español, inglés y panel tienen cada uno su layout raíz, con su `<html lang>`. Por eso no hay `app/layout.tsx` y el
+  404 general es `app/global-not-found.tsx`. `proxy.ts` manda las direcciones de `/en` que no existen al 404 en inglés.
 
 ### Datos y caché
 
@@ -117,7 +140,8 @@ Navegador ──(cookie httpOnly)──▶ Next (Server Actions / RSC) ──(X-
 - Usuario sin 2FA: tras la contraseña va a `/admin/configurar-2fa` (QR generado en el servidor, código, códigos de
   respaldo). `exigirPanel()` no deja entrar a ninguna página del panel sin 2FA.
 - `proxy.ts` solo revisa que exista la cookie. La validación real es `obtenerUsuario()` en `features/auth/server/dal.ts`.
-- Invitación y "¿Olvidó su contraseña?" llegan a `/admin/restablecer/<clave>` (allauth, un solo uso).
+- Invitación y "¿Olvidó su contraseña?" llegan a `/admin/restablecer/<clave>` (allauth, un solo uso). Si el correo no
+  llega, un administrador crea ese mismo enlace desde el usuario y se lo manda.
 - Las llamadas a allauth llevan la IP y el navegador del visitante (`X-Forwarded-For`, `User-Agent`): sin eso,
   Django vería siempre a Next en el registro de accesos y en el bloqueo por intentos fallidos.
 - Cada página del panel se envuelve en `<Protegido modulo="...">`, que exige el permiso del módulo.

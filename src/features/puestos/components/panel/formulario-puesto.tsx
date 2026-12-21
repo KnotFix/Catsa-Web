@@ -4,20 +4,12 @@ import { useId, useState, useTransition } from "react";
 import Link from "next/link";
 import { ArrowLeft, Eye } from "lucide-react";
 import { toast } from "sonner";
+import { avisarFallo, cerrarAvisoDeSesion } from "@/components/shared/avisar-fallo";
 import { AvisoAlSalir } from "@/components/shared/aviso-al-salir";
+import { AvisoConflicto } from "@/components/shared/aviso-conflicto";
 import { Campo, conError } from "@/components/shared/campo";
 import { EditorTexto } from "@/components/shared/editor-texto";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+import { Confirmar } from "@/components/shared/confirmar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -78,6 +70,8 @@ export function FormularioPuesto({
   const [errores, setErrores] = useState<Record<string, string>>({});
   const [sucio, setSucio] = useState(false);
   const [ocupado, iniciar] = useTransition();
+  // Si otra persona guarda el puesto mientras se edita, Django no sobrescribe (409).
+  const [conflicto, setConflicto] = useState<string | null>(null);
 
   const cambiar =
     <K extends keyof Valores>(campo: K) =>
@@ -99,19 +93,32 @@ export function FormularioPuesto({
     };
   }
 
-  async function guardar({ silencioso = false } = {}) {
+  async function guardar({ silencioso = false, reemplazar = false } = {}) {
     const datos = entrada();
     if (!datos) return false;
-    const resultado = puesto ? await guardarPuesto(puesto.id, datos) : await crearPuesto(datos);
+    const resultado = puesto
+      ? await guardarPuesto(puesto.id, {
+          ...datos,
+          ...(!reemplazar && { editado_desde: puesto.actualizado_en }),
+        })
+      : await crearPuesto(datos);
     if (!resultado.ok) {
       setErrores(resultado.campos ?? {});
-      toast.error(resultado.error);
+      if (resultado.motivo === "conflicto") setConflicto(resultado.error);
+      else avisarFallo(resultado);
       return false;
     }
+    cerrarAvisoDeSesion();
+    setConflicto(null);
     setErrores({});
     setPuesto(resultado.datos);
     setSucio(false);
-    if (!silencioso) toast.success("Cambios guardados");
+    if (!silencioso)
+      toast.success(
+        resultado.datos.estado === "abierto"
+          ? "Guardado. El sitio ya muestra el cambio."
+          : "Cambios guardados",
+      );
     return true;
   }
 
@@ -122,7 +129,7 @@ export function FormularioPuesto({
       const resultado = await accion(puesto.id);
       if (!resultado.ok) {
         setErrores(resultado.campos ?? {});
-        return void toast.error(resultado.error);
+        return void avisarFallo(resultado);
       }
       setPuesto(resultado.datos);
       toast.success(mensaje);
@@ -140,9 +147,16 @@ export function FormularioPuesto({
       }}
     >
       <AvisoAlSalir activo={sucio} />
+      {conflicto && (
+        <AvisoConflicto
+          mensaje={conflicto}
+          ocupado={ocupado}
+          onReemplazar={() => iniciar(async () => void (await guardar({ reemplazar: true })))}
+        />
+      )}
       {puesto && <h1 className="sr-only">Editar puesto: {puesto.titulo}</h1>}
       <div className="sticky top-[68px] z-10 -mx-4 -mt-4 flex flex-wrap items-center justify-between gap-3 border-b bg-catsa-field/95 px-4 py-3 backdrop-blur movil:-mx-6 movil:-mt-6 movil:px-6 tablet:top-0 tablet:-mx-8 tablet:-mt-8 tablet:px-8">
-        <div className="flex items-center gap-3">
+        <div className="flex w-full flex-wrap items-center gap-3 movil:w-auto">
           <Button asChild variant="ghost" size="sm">
             <Link href="/admin/puestos">
               <ArrowLeft aria-hidden />
@@ -155,45 +169,34 @@ export function FormularioPuesto({
             </Badge>
           )}
           {sucio && puesto && <span className="text-xs text-catsa-muted">Cambios sin guardar</span>}
-        </div>
-        <div className="flex flex-wrap gap-2">
           {puesto && (
-            <Button asChild variant="ghost" size="sm">
+            <Button asChild variant="ghost" size="sm" className="ml-auto movil:ml-0">
               <Link href={`/admin/puestos/${puesto.id}/vista-previa`} target="_blank">
                 <Eye aria-hidden />
-                Vista previa
+                {/* En el teléfono, solo el icono: con el texto, la barra ocupaba tres filas. */}
+                <span className="sr-only movil:not-sr-only">Vista previa</span>
               </Link>
             </Button>
           )}
+        </div>
+        <div className="flex flex-wrap gap-2">
           {puesto && puesto.publicado_en === null && (
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <Button type="button" variant="ghost" size="sm" disabled={ocupado}>
-                  Eliminar
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>¿Eliminar este borrador?</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    Se borra para siempre. No se puede deshacer.
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                  <AlertDialogAction
-                    onClick={() =>
-                      iniciar(async () => {
-                        const r = await eliminarPuesto(puesto.id);
-                        if (r && !r.ok) toast.error(r.error);
-                      })
-                    }
-                  >
-                    Eliminar
-                  </AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
+            <Confirmar
+              pregunta="¿Eliminar este borrador?"
+              detalle="Se borra para siempre. No se puede deshacer."
+              confirmar="Eliminar"
+              peligro
+              onConfirmar={() =>
+                iniciar(async () => {
+                  const r = await eliminarPuesto(puesto.id);
+                  if (r && !r.ok) avisarFallo(r);
+                })
+              }
+            >
+              <Button type="button" variant="destructive" size="sm" disabled={ocupado}>
+                Eliminar
+              </Button>
+            </Confirmar>
           )}
           {estado === "abierto" && (
             <Button
@@ -214,17 +217,24 @@ export function FormularioPuesto({
             variant={puesto && estado !== "abierto" ? "outline" : "default"}
             disabled={ocupado || (Boolean(puesto) && !sucio)}
           >
-            {puesto ? "Guardar cambios" : "Crear borrador"}
+            {!puesto ? "Crear borrador" : estado === "abierto" ? "Guardar y publicar" : "Guardar cambios"}
           </Button>
           {estado && estado !== "abierto" && (
-            <Button
-              type="button"
-              size="sm"
-              disabled={ocupado}
-              onClick={() => transicion(abrirPuesto, "Puesto abierto. Ya se ve en el sitio.")}
+            // Igual que publicar una noticia: sale al sitio en el acto y ya no se puede eliminar.
+            <Confirmar
+              pregunta={estado === "cerrado" ? "¿Reabrir este puesto?" : "¿Abrir este puesto?"}
+              detalle={
+                estado === "cerrado"
+                  ? "Vuelve al listado de vacantes del sitio en este momento."
+                  : "Se verá en el sitio en este momento y su dirección quedará fija. Después podrá cerrarlo, pero no eliminarlo."
+              }
+              confirmar={estado === "cerrado" ? "Reabrir" : "Abrir puesto"}
+              onConfirmar={() => transicion(abrirPuesto, "Puesto abierto. Ya se ve en el sitio.")}
             >
-              {estado === "cerrado" ? "Reabrir" : "Abrir puesto"}
-            </Button>
+              <Button type="button" size="sm" disabled={ocupado}>
+                {estado === "cerrado" ? "Reabrir" : "Abrir puesto"}
+              </Button>
+            </Confirmar>
           )}
         </div>
       </div>

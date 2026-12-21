@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
+import { traductor, type Idioma } from "@/config/idioma";
 
 export type FichaPanel = {
   slug: string;
@@ -10,6 +11,7 @@ export type FichaPanel = {
   codigo?: string;
   otrosNombres?: string;
   descripcion: string;
+  certificaciones: string[];
   /** Cuerpo de la ficha, armado en el servidor (<FichaProducto>). */
   contenido: React.ReactNode;
 };
@@ -28,7 +30,16 @@ function fichaEnLaDireccion() {
  * La ficha abierta queda en la dirección (?ficha=<slug>): se puede compartir,
  * y el botón Atrás del navegador la cierra. /productos/<slug> redirige aquí.
  */
-export function PanelFichas({ fichas, children }: { fichas: FichaPanel[]; children: React.ReactNode }) {
+export function PanelFichas({
+  fichas,
+  idioma,
+  children,
+}: {
+  fichas: FichaPanel[];
+  idioma: Idioma;
+  children: React.ReactNode;
+}) {
+  const t = traductor(idioma);
   const [abierta, setAbierta] = useState<string | null>(null);
   // La última ficha abierta sigue en pantalla mientras el panel se va cerrando.
   const [mostrada, setMostrada] = useState<string | null>(null);
@@ -98,8 +109,13 @@ export function PanelFichas({ fichas, children }: { fichas: FichaPanel[]; childr
           >
             <header className="fp-cabeza">
               <div className="fp-barra">
-                <p className="fp-categoria">{ficha.categoria} · Ficha técnica</p>
-                <SheetClose className="fp-cerrar" aria-label="Cerrar la ficha técnica">
+                <p className="fp-categoria">
+                  {ficha.categoria} · {t("Ficha técnica", "Technical data sheet")}
+                </p>
+                <SheetClose
+                  className="fp-cerrar"
+                  aria-label={t("Cerrar la ficha técnica", "Close the data sheet")}
+                >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
                     <path d="M6 6l12 12M18 6L6 18" />
                   </svg>
@@ -110,12 +126,19 @@ export function PanelFichas({ fichas, children }: { fichas: FichaPanel[]; childr
               <div className="fp-meta">
                 {ficha.codigo && (
                   <span className="fp-codigo">
-                    <span>Código</span> {ficha.codigo}
+                    <span>{t("Código", "Code")}</span> {ficha.codigo}
                   </span>
+                )}
+                {ficha.certificaciones.length > 0 && (
+                  <ul className="fp-sellos" aria-label={t("Certificaciones", "Certifications")}>
+                    {ficha.certificaciones.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
                 )}
                 {ficha.otrosNombres && (
                   <span className="fp-aka">
-                    <b>Otros nombres:</b> {ficha.otrosNombres}
+                    <b>{t("Otros nombres:", "Also known as:")}</b> {ficha.otrosNombres}
                   </span>
                 )}
               </div>

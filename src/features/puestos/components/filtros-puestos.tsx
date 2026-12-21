@@ -70,7 +70,7 @@ function Opcion({ href, activa, children }: { href: Route; activa: boolean; chil
       aria-current={activa ? "page" : undefined}
       className={cn(
         "rounded-full px-3.5 py-3 text-sm font-semibold transition-colors movil:py-1.5",
-        activa ? "bg-catsa-ink text-white" : "bg-catsa-cream text-catsa-body hover:bg-catsa-cream-2",
+        activa ? "bg-catsa-green text-catsa-cream" : "bg-catsa-cream text-catsa-body hover:bg-catsa-cream-2",
       )}
     >
       {children}

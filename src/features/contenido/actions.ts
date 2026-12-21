@@ -4,12 +4,18 @@ import { refresh } from "next/cache";
 import { apiPanel, intentar } from "@/features/auth/server/panel";
 import type { AjustesPanel, EspacioPanel, GuardarAjustes } from "./types";
 
-/** Django valida contra la definición del espacio y avisa al sitio para que lo muestre. */
-export async function guardarEspacio(clave: string, datos: Record<string, unknown>) {
+/** Sin `datosEn`, lo guardado en inglés no cambia. Django valida contra la definición del espacio y avisa al sitio para que lo muestre. */
+export async function guardarEspacio(
+  clave: string,
+  datos: Record<string, unknown>,
+  datosEn?: Record<string, string>,
+  /** `actualizado_en` de la versión editada (null si nunca se había editado). Sin él, reemplaza. */
+  editadoDesde?: string | null,
+) {
   const resultado = await intentar(() =>
     apiPanel<EspacioPanel>(`/api/panel/contenido/espacios/${encodeURIComponent(clave)}/`, {
       method: "PUT",
-      body: { datos },
+      body: { datos, datos_en: datosEn, ...(editadoDesde !== undefined && { editado_desde: editadoDesde }) },
     }),
   );
   if (resultado.ok) refresh();

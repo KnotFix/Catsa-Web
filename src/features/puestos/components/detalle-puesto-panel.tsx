@@ -2,7 +2,6 @@ import type { Route } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Briefcase, CalendarDays, Download, Mail, MapPin } from "lucide-react";
 import { Etiqueta } from "@/components/shared/etiqueta";
-import { Button } from "@/components/ui/button";
 import { formatearFecha } from "@/lib/formato";
 import { obtenerPuesto } from "../api";
 import { enlacePostulacion } from "../postular";
@@ -27,7 +26,7 @@ export async function DetallePuestoPanel({ slug }: { slug: string }) {
         <Etiqueta color={puesto.area.color}>{puesto.area.nombre}</Etiqueta>
         <h2
           id="puesto-elegido"
-          className="mt-3 text-[26px] leading-tight font-semibold text-balance text-catsa-ink"
+          className="mt-3 text-[28px] leading-tight font-semibold text-balance text-catsa-ink"
         >
           <Link href={pagina} className="hover:text-catsa-green hover:underline hover:underline-offset-4">
             {puesto.titulo}
@@ -51,14 +50,12 @@ export async function DetallePuestoPanel({ slug }: { slug: string }) {
           <AvisoCierre cierraEl={puesto.cierra_el} className="mt-3" />
         )}
 
-        <div className="mt-5 flex flex-wrap gap-2.5">
+        <div className="mt-5 flex flex-wrap items-center gap-3">
           {puesto.recibe_postulaciones ? (
-            <Button asChild size="lg">
-              <a href={enlacePostulacion(puesto)}>
-                <Mail aria-hidden />
-                Enviar currículum
-              </a>
-            </Button>
+            <a className="btn btn-primary" href={enlacePostulacion(puesto)}>
+              <Mail aria-hidden />
+              Enviar currículum
+            </a>
           ) : (
             <p
               role="status"
@@ -68,22 +65,21 @@ export async function DetallePuestoPanel({ slug }: { slug: string }) {
             </p>
           )}
           {puesto.ficha && (
-            <Button asChild size="lg" variant="outline">
-              <a href={puesto.ficha.url} target="_blank" rel="noopener noreferrer">
-                <Download aria-hidden />
-                Ficha (PDF)
-              </a>
-            </Button>
+            <a className="btn btn-line" href={puesto.ficha.url} target="_blank" rel="noopener noreferrer">
+              <Download aria-hidden />
+              Ficha (PDF)
+            </a>
           )}
-          <Button asChild size="lg" variant="ghost">
-            <Link href={pagina}>
-              Ver página del puesto
-              <ArrowUpRight aria-hidden />
-            </Link>
-          </Button>
+          <Link
+            href={pagina}
+            className="inline-flex min-h-11 items-center gap-1.5 px-2 text-[17px] font-semibold text-catsa-green underline-offset-4 hover:underline"
+          >
+            Ver página del puesto
+            <ArrowUpRight className="size-4" aria-hidden />
+          </Link>
         </div>
         {puesto.recibe_postulaciones && (
-          <p className="mt-3 text-[13.5px] text-catsa-muted">
+          <p className="mt-3 text-[15.5px] text-catsa-muted">
             O escriba a <span className="font-semibold text-catsa-ink">{puesto.correo_contacto}</span> con el
             nombre del puesto en el asunto.
           </p>
@@ -97,7 +93,7 @@ export async function DetallePuestoPanel({ slug }: { slug: string }) {
         aria-label={`Detalle de ${puesto.titulo}`}
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-7 py-7 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
-        {puesto.resumen && <p className="text-[17px] leading-relaxed text-catsa-ink">{puesto.resumen}</p>}
+        {puesto.resumen && <p className="text-[18.5px] leading-relaxed text-catsa-ink">{puesto.resumen}</p>}
         {/* HTML limpio en Django (nh3) antes de guardarse. */}
         {puesto.descripcion && (
           <section className="mt-7 first:mt-0">

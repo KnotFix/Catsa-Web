@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import type { Foto } from "../imagenes";
+import { traductor, type Idioma } from "@/config/idioma";
+import { altDe, type Foto } from "../imagenes";
 
 const PAUSA = 6000;
 
@@ -13,7 +14,17 @@ const PAUSA = 6000;
  * seis segundos mientras nadie lo toca; se detiene con el puntero o el foco
  * encima, al usarlo, y nunca avanza solo con movimiento reducido.
  */
-export function CarruselFotos({ fotos, etiqueta }: { fotos: Foto[]; etiqueta: string }) {
+export function CarruselFotos({
+  fotos: originales,
+  etiqueta,
+  idioma,
+}: {
+  fotos: Foto[];
+  etiqueta: string;
+  idioma: Idioma;
+}) {
+  const t = traductor(idioma);
+  const fotos = originales.map((f) => ({ ...f, alt: altDe(f, idioma) }));
   const pista = useRef<HTMLDivElement>(null);
   const [actual, setActual] = useState(0);
   const [pausado, setPausado] = useState(false);
@@ -62,8 +73,8 @@ export function CarruselFotos({ fotos, etiqueta }: { fotos: Foto[]; etiqueta: st
   useEffect(() => {
     if (pausado || usado || n < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setTimeout(() => ir(actual + 1), PAUSA);
-    return () => window.clearTimeout(t);
+    const espera = window.setTimeout(() => ir(actual + 1), PAUSA);
+    return () => window.clearTimeout(espera);
   }, [actual, pausado, usado, n, ir]);
 
   const usar = (i: number) => {
@@ -75,7 +86,7 @@ export function CarruselFotos({ fotos, etiqueta }: { fotos: Foto[]; etiqueta: st
     <div
       className="carrusel"
       role="region"
-      aria-roledescription="carrusel"
+      aria-roledescription={t("carrusel", "carousel")}
       aria-label={etiqueta}
       onPointerEnter={() => setPausado(true)}
       onPointerLeave={() => setPausado(false)}
@@ -89,7 +100,7 @@ export function CarruselFotos({ fotos, etiqueta }: { fotos: Foto[]; etiqueta: st
         className="car-pista"
         ref={pista}
         tabIndex={0}
-        aria-label="Fotos (use las flechas para recorrerlas)"
+        aria-label={t("Fotos (use las flechas para recorrerlas)", "Photos (use the arrow keys to browse)")}
         onTouchStart={() => setUsado(true)}
       >
         {fotos.map((f, i) => (
@@ -97,8 +108,8 @@ export function CarruselFotos({ fotos, etiqueta }: { fotos: Foto[]; etiqueta: st
             key={f.src}
             className="car-foto"
             role="group"
-            aria-roledescription="foto"
-            aria-label={`${i + 1} de ${n}`}
+            aria-roledescription={t("foto", "photo")}
+            aria-label={`${i + 1} ${t("de", "of")} ${n}`}
             aria-hidden={i !== actual}
           >
             <Image
@@ -125,7 +136,7 @@ export function CarruselFotos({ fotos, etiqueta }: { fotos: Foto[]; etiqueta: st
                 key={f.src}
                 type="button"
                 className="car-punto"
-                aria-label={`Ver foto ${i + 1}: ${f.alt}`}
+                aria-label={`${t("Ver foto", "See photo")} ${i + 1}: ${f.alt}`}
                 aria-current={i === actual || undefined}
                 onClick={() => usar(i)}
               />
@@ -135,7 +146,7 @@ export function CarruselFotos({ fotos, etiqueta }: { fotos: Foto[]; etiqueta: st
             <button
               type="button"
               className="car-flecha"
-              aria-label="Foto anterior"
+              aria-label={t("Foto anterior", "Previous photo")}
               onClick={() => usar(actual - 1)}
             >
               <span aria-hidden>←</span>
@@ -143,7 +154,7 @@ export function CarruselFotos({ fotos, etiqueta }: { fotos: Foto[]; etiqueta: st
             <button
               type="button"
               className="car-flecha"
-              aria-label="Foto siguiente"
+              aria-label={t("Foto siguiente", "Next photo")}
               onClick={() => usar(actual + 1)}
             >
               <span aria-hidden>→</span>

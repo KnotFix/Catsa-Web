@@ -8,7 +8,7 @@ import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { Button } from "@/components/ui/button";
 import { exigirModulo } from "@/features/auth/server/dal";
 import { FormularioEspacio } from "@/features/contenido/components/formulario-espacio";
-import { porDefectoDeEspacios } from "@/features/contenido/espacios";
+import { inglesDeEspacios, porDefectoDeEspacios } from "@/features/contenido/espacios";
 import { obtenerEspacioPanel } from "@/features/contenido/server/panel";
 import { obtenerMedio } from "@/features/medios/server/api";
 import type { Medio } from "@/features/medios/types";
@@ -57,6 +57,7 @@ async function Editor({ params }: Pick<PageProps<"/admin/contenido/[clave]">, "p
       <FormularioEspacio
         espacio={espacio}
         porDefecto={porDefectoDeEspacios[clave] ?? {}}
+        ingles={inglesDeEspacios[clave]}
         imagenes={imagenes}
         puedeSubir={usuario.modulos.includes("medios")}
       />

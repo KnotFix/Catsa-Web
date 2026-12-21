@@ -74,7 +74,7 @@ export function SelectorMedio({
                 {valor ? "Cambiar" : "Elegir de la biblioteca"}
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-3xl">
+            <DialogContent className="sm:max-w-3xl">
               <DialogHeader>
                 <DialogTitle>{tipo === "imagen" ? "Elegir imagen" : "Elegir PDF"}</DialogTitle>
                 <DialogDescription>Elija un archivo de la biblioteca o suba uno nuevo.</DialogDescription>

@@ -2,26 +2,20 @@
 
 import { useCallback, useEffect, useId, useRef, useState, useTransition } from "react";
 import Link from "next/link";
+import { unstable_rethrow } from "next/navigation";
 import { ArrowLeft, Eye } from "lucide-react";
 import { toast } from "sonner";
+import { avisarFallo, cerrarAvisoDeSesion } from "@/components/shared/avisar-fallo";
 import { AvisoAlSalir } from "@/components/shared/aviso-al-salir";
+import { AvisoConflicto } from "@/components/shared/aviso-conflicto";
 import { Campo, conError } from "@/components/shared/campo";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+import { Confirmar } from "@/components/shared/confirmar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 import { SelectorMedio } from "@/features/medios/components/selector-medio";
 import type { Medio } from "@/features/medios/types";
 import { archivarNoticia, eliminarNoticia, guardarNoticia, publicarNoticia } from "../../actions";
@@ -32,21 +26,22 @@ import {
   type NoticiaDetallePanel,
   type NoticiaEntrada,
 } from "../../types";
-import { EditorBloques, type BloqueEnEdicion } from "./editor-bloques";
+import { EditorBloques, incompleto, type BloqueEnEdicion } from "./editor-bloques";
 
 const SIN_CATEGORIA = "ninguna";
 const ESPERA_AUTOGUARDADO = 3000;
 
 /**
  * Lo que se manda a Django. Un bloque a medio llenar (texto vacío, imagen sin
- * elegir) se queda en el editor pero no se guarda: así el autoguardado no
- * falla mientras se escribe.
+ * elegir) se queda en el editor pero el autoguardado no lo manda: así no falla
+ * mientras se escribe. Al guardar a mano o publicar, `incompleto()` lo detiene
+ * y lo marca, para que no se pierda sin aviso.
  */
 function aEntrada(bloque: BloqueEnEdicion): BloqueEntrada[] {
   const { clave, ...b } = bloque;
   switch (b.tipo) {
     case "texto":
-      return b.html.trim() ? [b] : [];
+      return incompleto(bloque) ? [] : [b];
     case "cita":
       return b.texto.trim() ? [b] : [];
     case "cifras": {
@@ -93,9 +88,19 @@ export function EditorNoticia({
   );
   const [errores, setErrores] = useState<Record<string, string>>({});
   const [sucio, setSucio] = useState(false);
+  // El último guardado no llegó: se dice y se ofrece reintentar, también en el automático.
+  const [fallo, setFallo] = useState(false);
   const [guardadoEn, setGuardadoEn] = useState<Date | null>(null);
   const [ocupado, iniciar] = useTransition();
   const version = useRef(0);
+  // La versión de Django sobre la que se edita. Si otra persona guarda después,
+  // Django no sobrescribe (409) y aquí se avisa.
+  const marca = useRef(inicial.actualizado_en);
+  const [conflicto, setConflicto] = useState<string | null>(null);
+  // Los guardados van uno detrás de otro: cada uno manda la versión que dejó el anterior.
+  const cola = useRef<Promise<unknown>>(Promise.resolve());
+  // Tras intentar publicar con bloques a medio llenar, se marcan en rojo.
+  const [revisarBloques, setRevisarBloques] = useState(false);
 
   const esBorrador = noticia.estado === "borrador";
 
@@ -104,6 +109,7 @@ export function EditorNoticia({
       set(valor);
       version.current += 1;
       setSucio(true);
+      setFallo(false);
     };
   }
 
@@ -119,41 +125,81 @@ export function EditorNoticia({
     [titulo, resumen, autor, categoria, portada, bloques],
   );
 
-  const guardar = useCallback(
-    async ({ silencioso = false } = {}) => {
+  const guardarAhora = useCallback(
+    async (avisos: "todos" | "errores" | "ninguno", reemplazar: boolean) => {
       const enviada = version.current;
-      const resultado = await guardarNoticia(noticia.id, datos());
+      const entrada = { ...datos(), ...(!reemplazar && { editado_desde: marca.current }) };
+      const resultado = await guardarNoticia(noticia.id, entrada).catch((error: unknown) => {
+        unstable_rethrow(error);
+        return { ok: false as const, error: "No hay conexión. Revise su internet e intente de nuevo." };
+      });
       if (!resultado.ok) {
-        setErrores(resultado.campos ?? {});
-        if (!silencioso) toast.error(resultado.error);
+        setErrores("campos" in resultado ? (resultado.campos ?? {}) : {});
+        // Si mientras tanto siguió escribiendo, otro guardado viene en camino.
+        if (version.current === enviada) setFallo(true);
+        if ("motivo" in resultado && resultado.motivo === "conflicto") setConflicto(resultado.error);
+        // La sesión vencida se avisa siempre, también en el autoguardado: si no, se sigue escribiendo en vano.
+        else if (avisos !== "ninguno" || ("motivo" in resultado && resultado.motivo === "sesion"))
+          avisarFallo(resultado);
         return false;
       }
+      marca.current = resultado.datos.actualizado_en;
+      cerrarAvisoDeSesion();
+      setConflicto(null);
       setErrores({});
+      setFallo(false);
       setNoticia(resultado.datos);
       setGuardadoEn(new Date());
       // Si se siguió escribiendo mientras se guardaba, queda pendiente.
       if (version.current === enviada) setSucio(false);
-      if (!silencioso) toast.success("Cambios guardados");
+      if (avisos === "todos")
+        toast.success(
+          resultado.datos.estado === "publicada"
+            ? "Guardado. El sitio ya muestra el cambio."
+            : "Cambios guardados",
+        );
       return true;
     },
     [noticia.id, datos],
   );
 
+  const guardar = useCallback(
+    /**
+     * `avisos`: "todos", solo los "errores" (antes de publicar) o "ninguno" (automático).
+     * `reemplazar`: guarda aunque otra persona haya guardado después (lo elige quien edita).
+     */
+    (avisos: "todos" | "errores" | "ninguno" = "todos", reemplazar = false): Promise<boolean> => {
+      // Al publicar o guardar lo publicado, un bloque a medio llenar se marca en vez
+      // de perderse sin aviso. Un borrador sigue guardando lo completo mientras se escribe.
+      if ((avisos === "errores" || (avisos === "todos" && !esBorrador)) && bloques.some(incompleto)) {
+        setRevisarBloques(true);
+        toast.error("Hay bloques sin completar. Complételos o quítelos para continuar.");
+        document.querySelector("[data-bloque-incompleto]")?.scrollIntoView({ block: "center" });
+        return Promise.resolve(false);
+      }
+      const tarea = cola.current.then(() => guardarAhora(avisos, reemplazar));
+      cola.current = tarea.catch(() => undefined);
+      return tarea;
+    },
+    [bloques, esBorrador, guardarAhora],
+  );
+
   // Autoguardado de borradores.
   useEffect(() => {
-    if (!sucio || !esBorrador || !titulo.trim()) return;
-    const espera = setTimeout(() => void guardar({ silencioso: true }), ESPERA_AUTOGUARDADO);
+    if (!sucio || !esBorrador || !titulo.trim() || conflicto) return;
+    const espera = setTimeout(() => void guardar("ninguno"), ESPERA_AUTOGUARDADO);
     return () => clearTimeout(espera);
-  }, [sucio, esBorrador, titulo, guardar]);
+  }, [sucio, esBorrador, titulo, guardar, conflicto]);
 
   function publicar() {
     iniciar(async () => {
-      if (!(await guardar({ silencioso: true }))) return void toast.error("Revise los campos marcados.");
+      if (!(await guardar("errores"))) return;
       const resultado = await publicarNoticia(noticia.id);
       if (!resultado.ok) {
         setErrores(resultado.campos ?? {});
-        return void toast.error(resultado.error);
+        return void avisarFallo(resultado);
       }
+      marca.current = resultado.datos.actualizado_en;
       setNoticia(resultado.datos);
       toast.success("Noticia publicada. Ya se ve en el sitio.");
     });
@@ -162,7 +208,8 @@ export function EditorNoticia({
   function archivar() {
     iniciar(async () => {
       const resultado = await archivarNoticia(noticia.id);
-      if (!resultado.ok) return void toast.error(resultado.error);
+      if (!resultado.ok) return void avisarFallo(resultado);
+      marca.current = resultado.datos.actualizado_en;
       setNoticia(resultado.datos);
       toast.success("Noticia archivada. Salió del listado; su enlace sigue funcionando.");
     });
@@ -171,7 +218,7 @@ export function EditorNoticia({
   function eliminar() {
     iniciar(async () => {
       const resultado = await eliminarNoticia(noticia.id);
-      if (resultado && !resultado.ok) toast.error(resultado.error);
+      if (resultado && !resultado.ok) avisarFallo(resultado);
     });
   }
 
@@ -180,7 +227,7 @@ export function EditorNoticia({
       <AvisoAlSalir activo={sucio} />
       <h1 className="sr-only">Editar noticia: {noticia.titulo || "sin título"}</h1>
       <div className="sticky top-[68px] z-10 -mx-4 -mt-4 flex flex-wrap items-center justify-between gap-3 border-b bg-catsa-field/95 px-4 py-3 backdrop-blur movil:-mx-6 movil:-mt-6 movil:px-6 tablet:top-0 tablet:-mx-8 tablet:-mt-8 tablet:px-8">
-        <div className="flex items-center gap-3">
+        <div className="flex w-full flex-wrap items-center gap-3 movil:w-auto">
           <Button asChild variant="ghost" size="sm">
             <Link href="/admin/noticias">
               <ArrowLeft aria-hidden />
@@ -190,43 +237,51 @@ export function EditorNoticia({
           <Badge variant={noticia.estado === "publicada" ? "default" : "secondary"}>
             {estadosNoticia[noticia.estado]}
           </Badge>
-          <span className="text-xs text-catsa-muted" aria-live="polite">
-            {sucio
-              ? esBorrador
-                ? "Guardando pronto…"
-                : "Cambios sin guardar"
-              : guardadoEn
-                ? `Guardado a las ${guardadoEn.toLocaleTimeString("es-CR", { hour: "2-digit", minute: "2-digit" })}`
-                : null}
+          <span
+            className={cn("text-xs", fallo ? "text-catsa-danger" : "text-catsa-muted")}
+            aria-live="polite"
+          >
+            {fallo
+              ? "No se pudo guardar"
+              : sucio
+                ? esBorrador
+                  ? "Guardando pronto…"
+                  : "Cambios sin guardar"
+                : guardadoEn
+                  ? `Guardado a las ${guardadoEn.toLocaleTimeString("es-CR", { hour: "2-digit", minute: "2-digit" })}`
+                  : null}
           </span>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button asChild variant="ghost" size="sm">
+          {fallo && (
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={ocupado}
+              onClick={() => iniciar(async () => void (await guardar()))}
+            >
+              Reintentar
+            </Button>
+          )}
+          <Button asChild variant="ghost" size="sm" className="ml-auto movil:ml-0">
             <Link href={`/admin/noticias/${noticia.id}/vista-previa`} target="_blank">
               <Eye aria-hidden />
-              Vista previa
+              {/* En el teléfono, solo el icono: con el texto, la barra ocupaba tres filas. */}
+              <span className="sr-only movil:not-sr-only">Vista previa</span>
             </Link>
           </Button>
+        </div>
+        <div className="flex flex-wrap gap-2">
           {noticia.publicada_en === null && (
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <Button variant="ghost" size="sm" disabled={ocupado}>
-                  Eliminar
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>¿Eliminar este borrador?</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    Se borra para siempre. No se puede deshacer.
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                  <AlertDialogAction onClick={eliminar}>Eliminar</AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
+            <Confirmar
+              pregunta="¿Eliminar este borrador?"
+              detalle="Se borra para siempre. No se puede deshacer."
+              confirmar="Eliminar"
+              peligro
+              onConfirmar={eliminar}
+            >
+              <Button variant="destructive" size="sm" disabled={ocupado}>
+                Eliminar
+              </Button>
+            </Confirmar>
           )}
           {noticia.estado === "publicada" && (
             <Button variant="outline" size="sm" disabled={ocupado} onClick={archivar}>
@@ -240,41 +295,40 @@ export function EditorNoticia({
               disabled={ocupado || !sucio}
               onClick={() => iniciar(async () => void (await guardar()))}
             >
-              Guardar cambios
+              {noticia.estado === "publicada" ? "Guardar y publicar" : "Guardar cambios"}
             </Button>
           )}
           {noticia.estado !== "publicada" && (
             // Publicar cambia el sitio en el acto y lo publicado ya no se puede eliminar: se confirma.
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <Button size="sm" disabled={ocupado}>
-                  {noticia.estado === "archivada" ? "Publicar de nuevo" : "Publicar"}
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>
-                    {noticia.estado === "archivada"
-                      ? "¿Publicar de nuevo esta noticia?"
-                      : "¿Publicar esta noticia?"}
-                  </AlertDialogTitle>
-                  <AlertDialogDescription>
-                    {noticia.estado === "archivada"
-                      ? "Vuelve al listado de noticias del sitio en este momento."
-                      : "Se verá en el sitio en este momento y su dirección quedará fija. Después podrá archivarla, pero no eliminarla."}
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                  <AlertDialogAction onClick={publicar}>
-                    {noticia.estado === "archivada" ? "Publicar de nuevo" : "Publicar"}
-                  </AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
+            <Confirmar
+              pregunta={
+                noticia.estado === "archivada"
+                  ? "¿Publicar de nuevo esta noticia?"
+                  : "¿Publicar esta noticia?"
+              }
+              detalle={
+                noticia.estado === "archivada"
+                  ? "Vuelve al listado de noticias del sitio en este momento."
+                  : "Se verá en el sitio en este momento y su dirección quedará fija. Después podrá archivarla, pero no eliminarla."
+              }
+              confirmar={noticia.estado === "archivada" ? "Publicar de nuevo" : "Publicar"}
+              onConfirmar={publicar}
+            >
+              <Button size="sm" disabled={ocupado}>
+                {noticia.estado === "archivada" ? "Publicar de nuevo" : "Publicar"}
+              </Button>
+            </Confirmar>
           )}
         </div>
       </div>
+
+      {conflicto && (
+        <AvisoConflicto
+          mensaje={conflicto}
+          ocupado={ocupado}
+          onReemplazar={() => iniciar(async () => void (await guardar("todos", true)))}
+        />
+      )}
 
       {noticia.estado === "publicada" && (
         <p className="rounded-lg bg-catsa-amber-bg px-4 py-3 text-sm text-catsa-amber-ink">
@@ -325,6 +379,7 @@ export function EditorNoticia({
               onCambio={marcar(setBloques)}
               puedeSubir={puedeSubir}
               error={errores.bloques}
+              marcarIncompletos={revisarBloques}
             />
           </div>
         </div>

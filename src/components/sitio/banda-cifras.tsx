@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { miles as conMiles, type Idioma } from "@/config/idioma";
 
 export type Cifra = {
   etiqueta: string;
@@ -12,8 +13,6 @@ export type Cifra = {
   dibujo?: ReactNode;
 };
 
-const miles = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-
 /**
  * Banda de cifras: un encabezado y tres o cuatro números en una cuadrícula con
  * líneas finas. Al entrar en pantalla (lo pone <Movimiento>), cada número sube
@@ -25,11 +24,14 @@ export function BandaCifras({
   titulo,
   descripcion,
   cifras,
+  idioma,
 }: {
   titulo: string;
   descripcion?: string;
   cifras: Cifra[];
+  idioma: Idioma;
 }) {
+  const miles = (n: number) => conMiles(n, idioma);
   return (
     <div className="bc" data-reveal>
       <header className="bc-cabeza">

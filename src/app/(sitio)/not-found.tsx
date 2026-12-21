@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 // notFound() dentro del sitio (una noticia o un puesto que dejó de existir):
 // la barra y el pie ya los pone el layout de (sitio).
 export default function NoEncontradaSitio() {
-  return <NoEncontrada />;
+  return <NoEncontrada idioma="es" />;
 }

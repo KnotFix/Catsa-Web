@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Route } from "next";
-import { fotos, type Foto } from "../imagenes";
+import { enlace, traductor, type Idioma, type Traductor } from "@/config/idioma";
+import { altDe, fotos, type Foto } from "../imagenes";
+import { IndiceAreas } from "./indice-areas";
 
 type Area = {
   clave: string;
@@ -17,104 +19,145 @@ type Area = {
 
 // Todo sale de lo publicado en catsa.net y de lo que ya dice el sitio (Cómo
 // trabajamos, Productos, CATSA en cifras). Lo que no se sabe no se inventa.
-const AREAS: Area[] = [
+const areas = (t: Traductor): Area[] => [
   {
     clave: "industrial",
-    nombre: "Industrial",
-    etiqueta: "Producción",
-    texto:
+    nombre: t("Industrial", "Industrial"),
+    etiqueta: t("Producción", "Production"),
+    texto: t(
       "Recibe la caña del campo y la convierte en azúcar, refino y alcohol. Un tándem de seis molinos procesa 7.500 toneladas de caña al día, la refinería produce los azúcares de mayor pureza y la destilería aprovecha la melaza.",
+      "Takes in the cane from the field and turns it into sugar, refined sugar and alcohol. A tandem of six mills processes 7,500 metric tons of cane a day, the refinery produces our purest sugars and the distillery makes use of the molasses.",
+    ),
     fotos: [fotos.industrial, fotos.refineria, fotos.destileria],
     cifras: [
-      { valor: "6", detalle: "molinos en tándem" },
-      { valor: "3.600", detalle: "bultos de refino al día" },
-      { valor: "20", detalle: "fermentadores de 250.000 L" },
+      { valor: "6", detalle: t("molinos en tándem", "mills in tandem") },
+      { valor: t("3.600", "3,600"), detalle: t("bultos de refino al día", "bags of refined sugar a day") },
+      { valor: "20", detalle: t("fermentadores de 250.000 L", "fermenters of 250,000 L") },
     ],
     secciones: [
       {
-        nombre: "Fabricación de azúcar",
-        texto: "Molienda, clarificación, evaporación y cristalización del jugo de la caña.",
+        nombre: t("Fabricación de azúcar", "Sugar production"),
+        texto: t(
+          "Molienda, clarificación, evaporación y cristalización del jugo de la caña.",
+          "Milling the cane, then clarifying, evaporating and crystallizing its juice.",
+        ),
       },
       {
-        nombre: "Refinería",
-        texto: "Disuelve el azúcar blanco, lo decolora con carbón activado y lo cristaliza de nuevo.",
+        nombre: t("Refinería", "Refinery"),
+        texto: t(
+          "Disuelve el azúcar blanco, lo decolora con carbón activado y lo cristaliza de nuevo.",
+          "Dissolves white sugar, decolorizes it with activated carbon and crystallizes it again.",
+        ),
       },
       {
-        nombre: "Destilería",
-        texto: "Fermenta y destila la melaza: alcohol etílico neutro y anhidro.",
+        nombre: t("Destilería", "Distillery"),
+        texto: t(
+          "Fermenta y destila la melaza: alcohol etílico neutro y anhidro.",
+          "Ferments and distills molasses into neutral and anhydrous ethyl alcohol.",
+        ),
       },
       {
-        nombre: "Vapor y energía",
-        texto: "El bagazo alimenta las calderas que dan vapor y energía a toda la planta.",
+        nombre: t("Vapor y energía", "Steam and power"),
+        texto: t(
+          "El bagazo alimenta las calderas que dan vapor y energía a toda la planta.",
+          "Bagasse fuels the boilers that supply steam and power to the whole plant.",
+        ),
       },
     ],
-    enlace: { href: "/productos", texto: "Conozca nuestros productos" },
+    enlace: { href: "/productos", texto: t("Conozca nuestros productos", "See our products") },
   },
   {
     clave: "agricola",
-    nombre: "Agrícola",
-    etiqueta: "Campo",
-    texto:
+    nombre: t("Agrícola", "Agriculture"),
+    etiqueta: t("Campo", "Field"),
+    texto: t(
       "Maneja nuestras plantaciones y coordina la producción de los productores independientes de la zona. La zafra va de diciembre a principios de abril y casi toda la cosecha se hace con máquinas.",
+      "Manages our plantations and coordinates with the independent growers in the area. The harvest season runs from December to early April, and almost all of the harvest is done by machine.",
+    ),
     fotos: [fotos.agricola, fotos.siembra, fotos.soca],
     cifras: [
-      { valor: "95 %", detalle: "de la cosecha es mecánica" },
-      { valor: "Dic–Abr", detalle: "meses de zafra" },
-      { valor: "400", detalle: "productores independientes, aprox." },
+      { valor: t("95 %", "95%"), detalle: t("de la cosecha es mecánica", "of the harvest is mechanical") },
+      { valor: t("Dic–Abr", "Dec–Apr"), detalle: t("meses de zafra", "harvest season") },
+      { valor: "400", detalle: t("productores independientes, aprox.", "independent growers, approx.") },
     ],
     secciones: [
-      { nombre: "Preparación del terreno" },
+      { nombre: t("Preparación del terreno", "Land preparation") },
       {
-        nombre: "Siembra, planta y soca",
-        texto: "La semilla se corta a mano; después la caña rebrota cosecha tras cosecha.",
+        nombre: t("Siembra, planta y soca", "Planting, plant cane and ratoon"),
+        texto: t(
+          "La semilla se corta a mano; después la caña rebrota cosecha tras cosecha.",
+          "Seed cane is cut by hand; after that, the cane regrows harvest after harvest.",
+        ),
       },
       {
-        nombre: "Cosecha mecánica",
-        texto: "Máquinas que cortan la caña en trozos y la limpian antes de llevarla al ingenio.",
+        nombre: t("Cosecha mecánica", "Mechanical harvesting"),
+        texto: t(
+          "Máquinas que cortan la caña en trozos y la limpian antes de llevarla al ingenio.",
+          "Machines cut the cane into pieces and clean it before it goes to the mill.",
+        ),
       },
-      { nombre: "Investigación de variedades" },
+      { nombre: t("Investigación de variedades", "Variety research") },
     ],
-    enlace: { href: "/como-trabajamos", texto: "Del campo al ingenio, paso a paso" },
+    enlace: {
+      href: "/como-trabajamos",
+      texto: t("Del campo al ingenio, paso a paso", "From field to mill, step by step"),
+    },
   },
   {
     clave: "administracion",
-    nombre: "Administración",
-    etiqueta: "Soporte",
-    texto:
+    nombre: t("Administración", "Administration"),
+    etiqueta: t("Soporte", "Support"),
+    texto: t(
       "La plataforma de soporte de toda la organización. Reclutamos al personal idóneo, administramos los recursos de la empresa y cuidamos la relación con proveedores, organizaciones e instituciones públicas.",
+      "The support platform for the whole organization. We recruit the right people, manage the company's resources and look after relationships with suppliers, organizations and public institutions.",
+    ),
     fotos: [fotos.administracion, fotos.rotulo, fotos.equipo],
     cifras: [
-      { valor: "450+", detalle: "colaboradores permanentes" },
-      { valor: "1.000+", detalle: "personas más en cada zafra" },
-    ],
-    secciones: [
-      { nombre: "Reclutamiento y talento", texto: "Busca y acompaña a quienes forman el equipo." },
-      { nombre: "Administración de recursos" },
+      { valor: "450+", detalle: t("colaboradores permanentes", "permanent employees") },
       {
-        nombre: "Proveedores e instituciones",
-        texto: "La relación con proveedores, organizaciones e instituciones públicas.",
+        valor: t("1.000+", "1,000+"),
+        detalle: t("personas más en cada zafra", "more people every harvest season"),
       },
     ],
-    enlace: { href: "/puestos", texto: "Vea los puestos disponibles" },
+    secciones: [
+      {
+        nombre: t("Reclutamiento y talento", "Recruitment and talent"),
+        texto: t(
+          "Busca y acompaña a quienes forman el equipo.",
+          "Finds and supports the people who make up the team.",
+        ),
+      },
+      { nombre: t("Administración de recursos", "Resource management") },
+      {
+        nombre: t("Proveedores e instituciones", "Suppliers and institutions"),
+        texto: t(
+          "La relación con proveedores, organizaciones e instituciones públicas.",
+          "Relationships with suppliers, organizations and public institutions.",
+        ),
+      },
+    ],
+    enlace: { href: "/puestos", texto: t("Vea los puestos disponibles", "See job openings (in Spanish)") },
   },
   {
     clave: "taller",
-    nombre: "Taller y Mantenimiento",
-    etiqueta: "Soporte técnico",
-    texto:
+    nombre: t("Taller y Mantenimiento", "Workshop and Maintenance"),
+    etiqueta: t("Soporte técnico", "Technical support"),
+    texto: t(
       "Mantenimiento preventivo y correctivo de la maquinaria agrícola, las cosechadoras, la maquinaria industrial, el equipo de riego y los vehículos. Al terminar la zafra, cada equipo recibe mantenimiento total.",
+      "Preventive and corrective maintenance of farm machinery, harvesters, industrial machinery, irrigation equipment and vehicles. When the harvest season ends, every machine gets a full overhaul.",
+    ),
     fotos: [fotos.taller, fotos.tallerInstalaciones, fotos.soldadura],
     cifras: [
-      { valor: "4", detalle: "secciones en el taller" },
-      { valor: "5", detalle: "tipos de equipo a su cargo" },
+      { valor: "4", detalle: t("secciones en el taller", "workshop sections") },
+      { valor: "5", detalle: t("tipos de equipo a su cargo", "types of equipment in its care") },
     ],
     secciones: [
-      { nombre: "Mecánica" },
-      { nombre: "Soldadura" },
-      { nombre: "Mantenimiento" },
-      { nombre: "Administrativa" },
+      { nombre: t("Mecánica", "Mechanics") },
+      { nombre: t("Soldadura", "Welding") },
+      { nombre: t("Mantenimiento", "Maintenance") },
+      { nombre: t("Administrativa", "Administrative") },
     ],
-    enlace: { href: "/contacto", texto: "Contáctenos" },
+    enlace: { href: "/contacto", texto: t("Contáctenos", "Contact us") },
   },
 ];
 
@@ -123,19 +166,17 @@ const numero = (i: number) => String(i + 1).padStart(2, "0");
 /**
  * Nuestras áreas como cuatro capítulos que se leen al bajar: fotos de cada
  * área y sus secciones, cifras y qué hace cada sección. Arriba, un índice que
- * salta a cada uno. Sin pestañas: todo queda visible y sin JavaScript.
+ * salta a cada uno y acompaña la lectura. Sin pestañas: todo queda visible.
  */
-export function CapitulosAreas() {
+export function CapitulosAreas({ idioma }: { idioma: Idioma }) {
+  const t = traductor(idioma);
+  const AREAS = areas(t);
   return (
     <>
-      <nav className="ca-indice" aria-label="Áreas de CATSA" data-reveal>
-        {AREAS.map((a, i) => (
-          <a key={a.clave} href={`#area-${a.clave}`}>
-            <span className="n">{numero(i)}</span>
-            {a.nombre}
-          </a>
-        ))}
-      </nav>
+      <IndiceAreas
+        etiqueta={t("Áreas de CATSA", "CATSA areas")}
+        areas={AREAS.map((a, i) => ({ id: `area-${a.clave}`, numero: numero(i), nombre: a.nombre }))}
+      />
 
       <div className="ca-lista">
         {AREAS.map((a, i) => (
@@ -150,7 +191,7 @@ export function CapitulosAreas() {
                 <figure key={f.src} className={j === 0 ? "ca-foto principal" : "ca-foto"}>
                   <Image
                     src={f.src}
-                    alt={f.alt}
+                    alt={altDe(f, idioma)}
                     fill
                     sizes={j === 0 ? "(max-width: 900px) 100vw, 600px" : "(max-width: 900px) 50vw, 300px"}
                   />
@@ -188,7 +229,7 @@ export function CapitulosAreas() {
                 ))}
               </ul>
 
-              <Link href={a.enlace.href} className="ca-enlace" data-reveal>
+              <Link href={enlace(a.enlace.href, idioma)} className="ca-enlace" data-reveal>
                 {a.enlace.texto} <span aria-hidden>→</span>
               </Link>
             </div>

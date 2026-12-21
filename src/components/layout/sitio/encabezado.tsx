@@ -5,47 +5,57 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LogoCatsa } from "@/components/sitio/logo-catsa";
+import { enlace, enOtroIdioma, LANG, traductor, type Idioma } from "@/config/idioma";
 import { esGrupo, navegacionSitio, sitio } from "@/config/sitio";
 import { fotos, type Foto } from "@/features/sitio/imagenes";
 import { cn } from "@/lib/utils";
-import "./encabezado-pildora.css";
+import { medidasBarra, opacidadGota, opacidadMenu, trazoGota } from "./gota";
+import "./encabezado.css";
 
 /**
- * Barra flotante del boceto. En el inicio va en vidrio oscuro sobre la foto y
- * pasa a vidrio crema al bajar; en el resto de páginas es siempre crema. El
- * desplegable "Nosotros" abre con el puntero (CSS) o con clic, Enter o
- * espacio sobre su botón, y se pliega al llegar a la página elegida. Debajo de
- * 1040 px pasa a hamburguesa.
+ * Arriba no tiene fondo: letra clara sobre el video del inicio y verde en el
+ * resto de páginas. Al bajar se desprende una gota (gota.ts) que se abre en una
+ * píldora de vidrio casi transparente, y esa no se esconde. El desplegable "Nosotros" abre con
+ * el puntero (CSS) o con clic, Enter o espacio sobre su botón, y se pliega al
+ * llegar a la página elegida. Debajo de 1040 px pasa a hamburguesa.
  *
  * La ruta es dato de la petición en las páginas dinámicas (una noticia, un
  * puesto): ahí la versión estática sale sin enlace activo y se completa al
  * llegar la ruta.
  *
- * Forma de píldora centrada (encabezado-pildora.css): un resaltado se desliza
- * hasta el enlace señalado, y la barra se esconde al bajar y vuelve al subir.
+ * Un resaltado se desliza hasta el enlace señalado.
  */
-export function EncabezadoSitio() {
+export function EncabezadoSitio({ idioma }: { idioma: Idioma }) {
   return (
-    <Suspense fallback={<Barra ruta={null} />}>
-      <BarraConRuta />
+    <Suspense fallback={<Barra ruta={null} idioma={idioma} />}>
+      <BarraConRuta idioma={idioma} />
     </Suspense>
   );
 }
 
-function BarraConRuta() {
-  return <Barra ruta={usePathname()} />;
+function BarraConRuta({ idioma }: { idioma: Idioma }) {
+  return <Barra ruta={usePathname()} idioma={idioma} />;
 }
+
+/** Duración de la caída y del regreso, en milisegundos. */
+const CAIDA = 1350;
+const SUBIDA = 800;
 
 /** Foto de cada página de "Nosotros" en el desplegable. */
 const FOTO_DE: Record<string, Foto> = {
   "/sobre-nosotros": fotos.rotulo,
+  "/en/about": fotos.rotulo,
   "/como-trabajamos": fotos.campo,
+  "/en/how-we-work": fotos.campo,
 };
 
-function Barra({ ruta }: { ruta: string | null }) {
-  const esInicio = ruta === "/";
-  const [bajo, setBajo] = useState(false);
-  const [oculto, setOculto] = useState(false);
+function Barra({ ruta, idioma }: { ruta: string | null; idioma: Idioma }) {
+  const t = traductor(idioma);
+  const inicio = enlace("/", idioma);
+  const contacto = enlace("/contacto", idioma);
+  const esInicio = ruta === inicio;
+  const [compacta, setCompacta] = useState(false);
+  const [enVideo, setEnVideo] = useState(true);
   const [abierto, setAbierto] = useState(false);
   const idMenus = useId();
   // Desplegables de escritorio. El hover los abre por CSS; grupoAbierto es el
@@ -54,24 +64,79 @@ function Barra({ ruta }: { ruta: string | null }) {
   const [grupoAbierto, setGrupoAbierto] = useState<string | null>(null);
   const [grupoCerrado, setGrupoCerrado] = useState<string | null>(null);
   const barra = useRef<HTMLElement>(null);
+  const liquido = useRef<HTMLElement>(null);
+  const contorno = useRef<SVGPathElement>(null);
+  const avance = useRef<number | null>(null);
   const boton = useRef<HTMLButtonElement>(null);
   const enlaces = useRef<HTMLElement>(null);
 
-  // Al bajar: la barra cambia de forma (bajo) y se esconde si se sigue bajando
-  // (oculto); al subir vuelve.
+  // Al bajar, la barra suelta la gota; al volver arriba, la recoge. `avance` va
+  // de 0 (barra) a 1 (píldora) y puede devolverse a medio camino. El contenido
+  // cambia de medida a la mitad, cuando no se ve.
   useEffect(() => {
-    let ultimo = window.scrollY;
+    const nav = barra.current;
+    const menu = nav?.querySelector<HTMLElement>(".navbar");
+    if (!nav || !menu) return;
+    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const movil = window.matchMedia("(max-width: 1040px)");
+    let cuadro = 0;
+    let antes = 0;
+
+    const reposo = (p: number) => {
+      avance.current = p;
+      delete nav.dataset.cayendo;
+      menu.style.opacity = "";
+      setCompacta(p === 1);
+    };
+    const dibujar = (ahora: number) => {
+      const meta = window.scrollY > 40 ? 1 : 0;
+      const paso = Math.min(ahora - antes, 34) / (meta ? CAIDA : SUBIDA);
+      antes = ahora;
+      const p = Math.min(1, Math.max(0, (avance.current ?? meta) + (meta ? paso : -paso)));
+      if (p === meta) {
+        cuadro = 0;
+        return reposo(p);
+      }
+      avance.current = p;
+      const trazo = trazoGota(p, medidasBarra(nav.clientWidth, movil.matches));
+      if (liquido.current) {
+        liquido.current.style.clipPath = `path("${trazo}")`;
+        liquido.current.style.opacity = String(opacidadGota(p));
+      }
+      contorno.current?.setAttribute("d", trazo);
+      contorno.current?.setAttribute("opacity", String(opacidadGota(p)));
+      nav.dataset.cayendo = "";
+      menu.style.opacity = String(opacidadMenu(p));
+      setCompacta(p > 0.5);
+      cuadro = requestAnimationFrame(dibujar);
+    };
     const alMover = () => {
-      const y = window.scrollY;
-      setBajo(y > 40);
-      if (y <= 240 || y < ultimo - 4) setOculto(false);
-      else if (y > ultimo + 4) setOculto(true);
-      ultimo = y;
+      const meta = window.scrollY > 40 ? 1 : 0;
+      if (cuadro || avance.current === meta) return;
+      // Al cargar la página ya desplazada no hay nada que animar.
+      if (avance.current === null || quieto.matches) return reposo(meta);
+      antes = performance.now();
+      cuadro = requestAnimationFrame(dibujar);
     };
     alMover();
     window.addEventListener("scroll", alMover, { passive: true });
-    return () => window.removeEventListener("scroll", alMover);
+    return () => {
+      window.removeEventListener("scroll", alMover);
+      cancelAnimationFrame(cuadro);
+    };
   }, []);
+
+  // Mientras la barra va sobre el video del inicio, la letra es clara.
+  useEffect(() => {
+    if (!esInicio) return;
+    const medir = () => {
+      const video = document.querySelector(".hero");
+      setEnVideo(!!video && video.getBoundingClientRect().bottom > 50);
+    };
+    medir();
+    window.addEventListener("scroll", medir, { passive: true });
+    return () => window.removeEventListener("scroll", medir);
+  }, [esInicio]);
 
   // El menú móvil se cierra al navegar, al tocar fuera y con Escape (devolviendo
   // el foco al botón, que si no queda perdido en una lista que ya no se ve).
@@ -140,25 +205,31 @@ function Barra({ ruta }: { ruta: string | null }) {
     <header
       ref={barra}
       className={cn(
-        "nav-sitio pildora",
-        esInicio && !bajo ? "nav-hero" : "scrolled",
-        !esInicio && "solid",
-        !bajo && "arriba",
-        oculto && !abierto && "oculto",
+        "nav-sitio",
+        !compacta && !abierto && "arriba",
+        esInicio && enVideo && !abierto && "sobre-video",
+        compacta && "compacta",
         abierto && "open",
       )}
     >
+      <div className="nav-gota" aria-hidden>
+        <i className="techo" />
+        <i className="pastilla" />
+        <i ref={liquido} className="liquido" />
+        <svg className="contorno">
+          <path ref={contorno} />
+        </svg>
+      </div>
       <div className="navbar">
-        {/* Dos versiones del logo: la blanca solo sobre la portada oscura (sitio.css). */}
-        <Link href="/" className="brand" aria-label={`${sitio.nombre}, inicio`}>
-          <LogoCatsa alto={48} className="logo-color" />
-          <LogoCatsa tono="blanco" alto={48} className="logo-blanco" />
+        <Link href={inicio} className="brand" aria-label={`${sitio.nombre}, ${t("inicio", "home")}`}>
+          <LogoCatsa tono="color" alto={62} className="logo-color" />
+          <LogoCatsa tono="blanco" alto={62} className="logo-blanco" />
         </Link>
         <button
           ref={boton}
           type="button"
           className="nav-toggle"
-          aria-label="Menú"
+          aria-label={t("Menú", "Menu")}
           aria-expanded={abierto}
           aria-controls="navegacion-principal"
           onClick={() => setAbierto((a) => !a)}
@@ -171,7 +242,7 @@ function Barra({ ruta }: { ruta: string | null }) {
           ref={enlaces}
           id="navegacion-principal"
           className="navlinks"
-          aria-label="Principal"
+          aria-label={t("Principal", "Main")}
           onPointerOver={(e) => resaltar(e.target)}
           onPointerLeave={apagarResalte}
           onFocus={(e) => resaltar(e.target)}
@@ -180,7 +251,7 @@ function Barra({ ruta }: { ruta: string | null }) {
           }}
         >
           <span className="resalte" aria-hidden />
-          {navegacionSitio.map((entrada, i) =>
+          {navegacionSitio(idioma).map((entrada, i) =>
             esGrupo(entrada) ? (
               <div
                 key={entrada.titulo}
@@ -255,7 +326,7 @@ function Barra({ ruta }: { ruta: string | null }) {
                 className={cn(
                   "navlink",
                   activo(entrada.href) && "active",
-                  entrada.href === "/contacto" && "nav-contacto",
+                  entrada.href === contacto && "nav-contacto",
                 )}
               >
                 {entrada.titulo}
@@ -263,7 +334,36 @@ function Barra({ ruta }: { ruta: string | null }) {
             ),
           )}
         </nav>
+        <BotonIdioma ruta={ruta} idioma={idioma} />
       </div>
     </header>
+  );
+}
+
+/**
+ * ES / EN: lleva a la misma página en el otro idioma, sin perder el ancla ni la
+ * ficha de producto abierta. Es un <a> y no <Link> porque cada idioma tiene su
+ * propio documento (<html lang>) y la página se carga completa de todas formas.
+ */
+function BotonIdioma({ ruta, idioma }: { ruta: string | null; idioma: Idioma }) {
+  const otro: Idioma = idioma === "es" ? "en" : "es";
+  const { href, misma } = enOtroIdioma(ruta ?? "", idioma);
+  return (
+    <a
+      href={href}
+      hrefLang={LANG[otro]}
+      lang={LANG[otro]}
+      className="nav-idioma"
+      aria-label={otro === "en" ? "EN: view this site in English" : "ES: ver el sitio en español"}
+      onClick={(e) => {
+        if (misma) e.currentTarget.href = href + window.location.search + window.location.hash;
+      }}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z" />
+      </svg>
+      {otro.toUpperCase()}
+    </a>
   );
 }

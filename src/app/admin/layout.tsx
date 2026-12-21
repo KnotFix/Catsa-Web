@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Documento, metadatosRaiz } from "@/components/layout/documento";
 import { CLAVE_BARRA } from "@/components/layout/panel/barra-mini";
 import { ValidacionEnEspanol } from "@/components/shared/validacion-en-espanol";
 
 export const metadata: Metadata = {
+  ...metadatosRaiz("es"),
   title: { default: "Panel", template: "%s · Panel CATSA" },
   robots: { index: false, follow: false },
 };
@@ -14,10 +16,10 @@ const recordarBarra = `try{if(localStorage.getItem("${CLAVE_BARRA}")==="mini")do
 
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <>
+    <Documento>
       <script dangerouslySetInnerHTML={{ __html: recordarBarra }} />
       <ValidacionEnEspanol />
       {children}
-    </>
+    </Documento>
   );
 }

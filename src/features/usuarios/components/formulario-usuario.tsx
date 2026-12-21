@@ -2,6 +2,7 @@
 
 import { useId, useState, useTransition } from "react";
 import { toast } from "sonner";
+import { avisarFallo } from "@/components/shared/avisar-fallo";
 import { Campo, conError } from "@/components/shared/campo";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -34,7 +35,7 @@ export function FormularioUsuario({ usuario }: { usuario?: UsuarioPanel }) {
         : await invitarUsuario({ ...datos, email });
       if (!resultado.ok) {
         setErrores(resultado.campos ?? {});
-        return void toast.error(resultado.error);
+        return void avisarFallo(resultado);
       }
       setErrores({});
       toast.success("Cambios guardados. Aplican de inmediato.");

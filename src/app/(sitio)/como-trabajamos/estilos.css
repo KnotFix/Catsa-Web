@@ -12,7 +12,7 @@
   .cw-intro h2 {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: clamp(26px, 3vw, 36px);
+    font-size: clamp(28px, 3.24vw, 39px);
     color: var(--catsa-green);
     max-width: 30ch;
     margin: 14px auto 0;
@@ -51,7 +51,7 @@
     justify-content: flex-end;
     color: var(--catsa-muted);
     font-family: var(--font-poppins);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     transition: 0.25s;
   }
@@ -69,7 +69,8 @@
     width: 42px;
     opacity: 1;
   }
-  @media (max-width: 900px) {
+  /* Más angosto que esto, queda encima del texto de las fases. */
+  @media (max-width: 1240px) {
     .fase-idx {
       display: none;
     }
@@ -227,7 +228,7 @@
     transform: translate(-50%, -50%);
     font-family: var(--font-poppins);
     font-weight: 700;
-    font-size: clamp(180px, 26vw, 360px);
+    font-size: clamp(180px, 28.08vw, 360px);
     line-height: 1;
     color: color-mix(in srgb, var(--catsa-green) 6%, transparent);
     pointer-events: none;
@@ -285,7 +286,7 @@
   }
   .est-nombre {
     font-family: var(--font-poppins);
-    font-size: 17px;
+    font-size: 18.5px;
     font-weight: 600;
     fill: var(--catsa-muted);
     transition: fill 0.4s;
@@ -394,7 +395,7 @@
   .fase-step .st-num {
     font-family: var(--font-poppins);
     font-weight: 700;
-    font-size: 14px;
+    font-size: 16px;
     color: var(--catsa-amber-ink);
     margin-bottom: 14px;
     letter-spacing: 0.08em;
@@ -402,13 +403,13 @@
   .fase-step h3 {
     font-family: var(--font-poppins);
     font-weight: 700;
-    font-size: clamp(30px, 4vw, 50px);
+    font-size: clamp(32px, 4.32vw, 54px);
     color: var(--catsa-green);
     margin-bottom: 20px;
     line-height: 1.02;
   }
   .fase-step p {
-    font-size: 18px;
+    font-size: 19.5px;
     color: var(--catsa-muted);
     line-height: 1.75;
     max-width: 44ch;
@@ -475,10 +476,11 @@
       border: 2px solid var(--catsa-green);
     }
     .fase-step h3 {
-      font-size: 28px;
+      /* A 320 px, 30px no dejaba entrar "Crystallization". */
+      font-size: clamp(25px, 8vw, 30px);
     }
     .fase-step p {
-      font-size: 16.5px;
+      font-size: 18px;
     }
     .fase-badge svg {
       width: 34px;
@@ -496,7 +498,7 @@
     overflow-x: clip;
     border-top: 1px solid var(--catsa-line);
     padding: 96px 0;
-    scroll-margin-top: 80px;
+    scroll-margin-top: 110px;
   }
   .certs-ct .sec-top {
     max-width: 860px;
@@ -505,13 +507,13 @@
   .certs-ct .sec-top h2 {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: clamp(26px, 3.4vw, 40px);
+    font-size: clamp(28px, 3.67vw, 43px);
     color: var(--catsa-green);
     margin: 10px 0 14px;
     line-height: 1.15;
   }
   .certs-ct .sec-top p:not(.lead-lab) {
-    font-size: 17px;
+    font-size: 18.5px;
     color: var(--catsa-body);
     line-height: 1.7;
     max-width: 62ch;
@@ -614,7 +616,7 @@
   .crow .num {
     font-family: var(--font-poppins);
     font-weight: 700;
-    font-size: 12.5px;
+    font-size: 14.5px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--catsa-brown);
@@ -624,19 +626,19 @@
   .crow h3 {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: 26px;
+    font-size: 28px;
     color: var(--catsa-green);
     margin-bottom: 12px;
   }
   .crow p {
-    font-size: 16px;
+    font-size: 17.5px;
     color: var(--catsa-muted);
     line-height: 1.65;
     margin-bottom: 18px;
     max-width: 68ch;
   }
   .crow .alcance {
-    font-size: 14.5px;
+    font-size: 16.5px;
     color: var(--catsa-ink);
   }
   .crow .alcance b {
@@ -644,7 +646,7 @@
   }
   .cert-link {
     font-weight: 700;
-    font-size: 15px;
+    font-size: 17px;
     color: var(--catsa-green);
     display: inline-flex;
     align-items: center;
@@ -689,7 +691,7 @@
     padding: 88px 0;
   }
   .politica .lead-lab {
-    color: var(--catsa-sprout);
+    color: var(--catsa-cream);
   }
   .politica .wrap {
     max-width: 860px;
@@ -697,13 +699,13 @@
   .politica h2 {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: clamp(26px, 3.4vw, 40px);
+    font-size: clamp(28px, 3.67vw, 43px);
     color: var(--catsa-cream);
     margin: 10px 0 20px;
     line-height: 1.15;
   }
   .politica p:not(.lead-lab) {
-    font-size: 17px;
+    font-size: 18.5px;
     color: color-mix(in srgb, var(--catsa-cream) 85%, transparent);
     line-height: 1.75;
     margin-bottom: 14px;

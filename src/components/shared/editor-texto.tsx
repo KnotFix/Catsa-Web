@@ -45,7 +45,8 @@ export function EditorTexto({
     editorProps: {
       attributes: {
         id,
-        class: cn("prosa prosa-panel px-3 py-2 outline-none", minimo),
+        // wrap-anywhere!: una dirección larga se parte. Va con ! porque Tiptap inyecta su propia regla.
+        class: cn("prosa prosa-panel wrap-anywhere! px-3 py-2 outline-none", minimo),
         "aria-multiline": "true",
         ...(etiqueta ? { "aria-label": etiqueta } : { "aria-labelledby": idEtiqueta(id) }),
         role: "textbox",
@@ -146,7 +147,7 @@ function Boton({
       aria-pressed={activo}
       onClick={onClick}
       className={cn(
-        "rounded p-1.5 text-catsa-body transition-colors hover:bg-catsa-cream [&_svg]:size-4",
+        "rounded p-3.5 text-catsa-body transition-colors hover:bg-catsa-cream movil:p-1.5 [&_svg]:size-4",
         activo && "bg-catsa-cream-2 text-catsa-ink",
       )}
     >
