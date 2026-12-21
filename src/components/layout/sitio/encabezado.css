@@ -175,7 +175,7 @@
   border-radius: 8px;
   background: none;
   font-family: inherit;
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 600;
   color: inherit;
   white-space: nowrap;
@@ -194,7 +194,7 @@
   background: var(--catsa-sprout);
 }
 .nav-sitio .caret {
-  font-size: 12px;
+  font-size: 0.75rem;
   transition: transform 0.2s;
 }
 .nav-sitio .dropdown:hover > button .caret,
@@ -249,7 +249,7 @@
   padding: 0 4px;
   margin-left: -8px;
   border-radius: 8px;
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 700;
   color: inherit;
 }
@@ -270,14 +270,14 @@
   display: block;
   padding: 11px 14px;
   border-radius: 10px;
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 600;
   color: var(--catsa-ink);
 }
 .nav-sitio .dropdown-menu a small {
   display: block;
   margin-top: 2px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 400;
   color: var(--catsa-muted);
 }
@@ -469,7 +469,7 @@
   .nav-sitio .dropdown > button {
     width: 100%;
     min-height: 50px;
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .nav-sitio .navlink.active:not(.nav-contacto),
   .nav-sitio .dropdown > button.active {

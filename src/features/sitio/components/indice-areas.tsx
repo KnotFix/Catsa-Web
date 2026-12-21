@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Índice de las áreas. Se queda pegado bajo la barra mientras se leen los
- * capítulos, marca el que está en pantalla y se puede tocar las veces que haga
+ * Índice de las áreas. En escritorio se queda fijo a la izquierda mientras se leen
+ * los capítulos, marca el que está en pantalla y se puede tocar las veces que haga
  * falta, también el mismo. Sin JavaScript son enlaces normales.
  */
 export function IndiceAreas({

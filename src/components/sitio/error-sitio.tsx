@@ -21,7 +21,7 @@ export function ErrorSitio({ idioma, retry }: { idioma: Idioma; retry: () => voi
       <button type="button" className="btn btn-primary mt-8" onClick={retry}>
         {t("Reintentar", "Try again")}
       </button>
-      <p className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[17px] font-bold text-catsa-green">
+      <p className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[1.0625rem] font-bold text-catsa-green">
         <Link href={enlace("/", idioma)}>{t("Inicio", "Home")}</Link>
         {idioma === "es" ? (
           <>

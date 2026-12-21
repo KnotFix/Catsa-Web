@@ -173,7 +173,7 @@ export function PaginaInicio({ idioma }: { idioma: Idioma }) {
           </div>
           <Link
             href={enlace("/productos", idioma)}
-            className="area-toque text-[17px] font-bold text-catsa-green"
+            className="area-toque text-[1.0625rem] font-bold text-catsa-green"
           >
             {t("Ver todo el catálogo →", "See the full catalog →")}
           </Link>
@@ -217,7 +217,7 @@ export function PaginaInicio({ idioma }: { idioma: Idioma }) {
                   <p className="gq-texto">{texto}</p>
                   <Link
                     href={enlace("/sobre-nosotros", idioma)}
-                    className="area-toque text-[17px] font-bold text-catsa-green"
+                    className="area-toque text-[1.0625rem] font-bold text-catsa-green"
                   >
                     {t("Conozca nuestra historia →", "Discover our history →")}
                   </Link>

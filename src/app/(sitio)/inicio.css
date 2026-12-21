@@ -65,7 +65,7 @@
   .hero h1 {
     font-family: var(--font-poppins);
     font-weight: 700;
-    font-size: clamp(44px, 5.4vw, 72px);
+    font-size: clamp(2.75rem, 5.4vw, 4.5rem);
     line-height: 1.02;
     letter-spacing: -0.025em;
     color: var(--catsa-cream);
@@ -76,7 +76,7 @@
   .hero .lema {
     font-family: var(--font-poppins);
     font-weight: 500;
-    font-size: clamp(19px, 1.8vw, 24px);
+    font-size: clamp(1.1875rem, 1.8vw, 1.5rem);
     line-height: 1.35;
     color: var(--catsa-cream);
     margin: 18px 0 0;
@@ -86,7 +86,7 @@
     border-top: 1px solid color-mix(in srgb, var(--catsa-cream) 30%, transparent);
   }
   .hero p.sub {
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1.6;
     color: var(--catsa-cream);
     max-width: 38ch;
@@ -237,7 +237,7 @@
     writing-mode: vertical-rl;
     transform: translateX(-50%) rotate(180deg);
     font-family: var(--font-poppins);
-    font-size: 22px;
+    font-size: 1.375rem;
     font-weight: 600;
     white-space: nowrap;
     transition: opacity 0.35s var(--catsa-ease);
@@ -271,7 +271,7 @@
   }
   .panel-nombre {
     font-family: var(--font-poppins);
-    font-size: clamp(30px, 3.24vw, 43px);
+    font-size: clamp(1.875rem, 3.24vw, 2.6875rem);
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.02em;
@@ -280,7 +280,7 @@
     padding: 11px 20px;
     border-radius: 999px;
     background: var(--catsa-paper);
-    font-size: 17px;
+    font-size: 1.0625rem;
     font-weight: 700;
     color: var(--catsa-green-d);
   }
@@ -355,7 +355,7 @@
   .h2 {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: 32px;
+    font-size: 2rem;
     color: var(--catsa-ink);
     margin: 0 0 36px;
     max-width: 26ch;
@@ -452,7 +452,7 @@
   .rcol .n {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: 15px;
+    font-size: 0.9375rem;
     letter-spacing: 0.08em;
     color: var(--catsa-paper);
     margin-bottom: 22px;
@@ -460,7 +460,7 @@
   .rcol h3 {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: 22px;
+    font-size: 1.375rem;
     color: var(--catsa-paper);
     margin: 0 0 10px;
     line-height: 1.25;
@@ -468,7 +468,7 @@
   /* align-self evita que el chip se estire a todo el ancho de la tarjeta. */
   .rcol .tag {
     align-self: flex-start;
-    font-size: 13.5px;
+    font-size: 0.8438rem;
     letter-spacing: 0.02em;
     text-transform: uppercase;
     font-weight: 700;
@@ -480,7 +480,7 @@
   }
   .rcol p {
     max-width: 30ch;
-    font-size: 17px;
+    font-size: 1.0625rem;
     line-height: 1.6;
     color: var(--catsa-paper);
     margin: 0;
@@ -540,7 +540,7 @@
   }
   .certsec .head .lab {
     margin: 0;
-    font-size: 14px;
+    font-size: 0.875rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     font-weight: 700;
@@ -548,7 +548,7 @@
   }
   .certsec .head a {
     font-weight: 700;
-    font-size: 16px;
+    font-size: 1rem;
     color: var(--catsa-green);
   }
   /* Cinta de sellos a todo lo ancho, como la de knotfix.com: se pierde a los
@@ -615,11 +615,11 @@
   .sello-nombre {
     font-family: var(--font-poppins);
     font-weight: 600;
-    font-size: 17px;
+    font-size: 1.0625rem;
     color: var(--catsa-ink);
   }
   .sello-tema {
-    font-size: 15px;
+    font-size: 0.9375rem;
     color: var(--catsa-muted);
   }
   @media (max-width: 600px) {
@@ -657,7 +657,7 @@
   .gq-cabeza .h2 {
     max-width: 16ch;
     margin: 0;
-    font-size: clamp(30px, 3.46vw, 43px);
+    font-size: clamp(1.875rem, 3.46vw, 2.6875rem);
     line-height: 1.12;
   }
   /* Guanacastequidad: carrusel de fotos enteras (<CarruselFotos>). */
@@ -710,7 +710,7 @@
     flex: 1;
     min-width: 0;
     margin: 0;
-    font-size: 17px;
+    font-size: 1.0625rem;
     color: var(--catsa-muted);
   }
   .car-pie b {
@@ -756,7 +756,7 @@
     border: 1px solid var(--catsa-line);
     border-radius: 999px;
     background: var(--catsa-paper);
-    font-size: 19.5px;
+    font-size: 1.2188rem;
     color: var(--catsa-green);
     transition:
       background 0.25s var(--catsa-ease),
@@ -793,7 +793,7 @@
   .gq-texto {
     max-width: 56ch;
     margin: 0 0 18px;
-    font-size: 18.5px;
+    font-size: 1.1562rem;
     line-height: 1.7;
     color: var(--catsa-body);
   }
@@ -816,7 +816,7 @@
   .empleo-titulo {
     margin: 0 0 14px;
     font-family: var(--font-poppins);
-    font-size: clamp(30px, 3.24vw, 41px);
+    font-size: clamp(1.875rem, 3.24vw, 2.5625rem);
     font-weight: 700;
     line-height: 1.12;
     color: var(--catsa-ink);
@@ -824,7 +824,7 @@
   .empleo-intro {
     max-width: 48ch;
     margin: 0 0 28px;
-    font-size: 18.5px;
+    font-size: 1.1562rem;
     line-height: 1.7;
     color: var(--catsa-body);
   }
@@ -856,12 +856,12 @@
   }
   .eb-titulo {
     font-family: var(--font-poppins);
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: 600;
     color: var(--catsa-ink);
   }
   .eb-texto {
-    font-size: 16.5px;
+    font-size: 1.0312rem;
     line-height: 1.55;
     color: var(--catsa-muted);
   }
@@ -981,7 +981,7 @@
     gap: 6px;
   }
   .pflex-meta {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -992,7 +992,7 @@
   }
   .pflex-nombre {
     font-family: var(--font-poppins);
-    font-size: clamp(23px, 2.16vw, 27px);
+    font-size: clamp(1.4375rem, 2.16vw, 1.6875rem);
     font-weight: 600;
     line-height: 1.15;
     color: var(--catsa-ink);
@@ -1015,7 +1015,7 @@
     color: var(--catsa-green-d);
   }
   .pflex-dato {
-    font-size: 17px;
+    font-size: 1.0625rem;
     color: var(--catsa-body);
   }
   .pflex-dato b {

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useCallback, useEffect, useState, useTransition } from "react";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { avisarFallo } from "@/components/shared/avisar-fallo";
+import { AvisoAlSalir } from "@/components/shared/aviso-al-salir";
 import { Etiqueta } from "@/components/shared/etiqueta";
 import { Confirmar } from "@/components/shared/confirmar";
 import { Button } from "@/components/ui/button";
@@ -41,8 +42,21 @@ export function GestorEtiquetas({
   guardar: (id: number | null, datos: Cambios) => Promise<Resultado<unknown>>;
   eliminar: (id: number) => Promise<Resultado>;
 }) {
+  // Filas con cambios sin guardar: mientras haya alguna, salir de la página pide confirmar.
+  const [sucias, setSucias] = useState<ReadonlySet<string>>(new Set());
+  const marcar = useCallback((fila: string, sucia: boolean) => {
+    setSucias((actuales) => {
+      if (actuales.has(fila) === sucia) return actuales;
+      const nuevas = new Set(actuales);
+      if (sucia) nuevas.add(fila);
+      else nuevas.delete(fila);
+      return nuevas;
+    });
+  }, []);
+
   return (
     <div className="grid max-w-3xl gap-3">
+      <AvisoAlSalir activo={sucias.size > 0} />
       {/* Títulos de las columnas; en el celular cada campo se apila y su nombre va en el aria-label. */}
       <div
         className="hidden gap-3 px-3 text-xs font-semibold text-catsa-muted tablet:grid tablet:grid-cols-[1fr_9rem_5rem_5.5rem_7rem]"
@@ -53,7 +67,14 @@ export function GestorEtiquetas({
         <span>Orden</span>
       </div>
       {items.map((item) => (
-        <Fila key={item.id} item={item} conVisible={conVisible} guardar={guardar} eliminar={eliminar} />
+        <Fila
+          key={item.id}
+          item={item}
+          conVisible={conVisible}
+          guardar={guardar}
+          eliminar={eliminar}
+          marcar={marcar}
+        />
       ))}
       <Fila
         key={`nueva-${items.length}`}
@@ -62,6 +83,7 @@ export function GestorEtiquetas({
         nombreSingular={nombreSingular}
         conVisible={conVisible}
         guardar={guardar}
+        marcar={marcar}
       />
     </div>
   );
@@ -74,6 +96,7 @@ function Fila({
   conVisible,
   guardar,
   eliminar,
+  marcar,
 }: {
   item: EtiquetaEditable;
   nueva?: boolean;
@@ -81,12 +104,20 @@ function Fila({
   conVisible?: boolean;
   guardar: (id: number | null, datos: Cambios) => Promise<Resultado<unknown>>;
   eliminar?: (id: number) => Promise<Resultado>;
+  marcar: (fila: string, sucia: boolean) => void;
 }) {
   const [datos, setDatos] = useState<Cambios>(item);
   const [error, setError] = useState<string>();
   const [ocupado, iniciar] = useTransition();
   const cambiado = (["nombre", "color", "orden", "visible"] as const).some((c) => datos[c] !== item[c]);
   const prefijo = nueva ? "nueva" : `item-${item.id}`;
+  // Una fila nueva cuenta como cambio solo cuando ya tiene nombre.
+  const sucia = nueva ? datos.nombre.trim() !== "" : cambiado;
+
+  useEffect(() => {
+    marcar(prefijo, sucia);
+    return () => marcar(prefijo, false);
+  }, [marcar, prefijo, sucia]);
 
   function enviar() {
     iniciar(async () => {

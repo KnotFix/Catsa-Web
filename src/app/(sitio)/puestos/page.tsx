@@ -71,7 +71,7 @@ async function Listado({ searchParams }: Pick<PageProps<"/puestos">, "searchPara
   return (
     <>
       {results.length > 0 && (
-        <p className="mb-8 rounded-2xl bg-catsa-cream-2 px-6 py-5 text-[18px] leading-relaxed text-catsa-ink">
+        <p className="mb-8 rounded-2xl bg-catsa-cream-2 px-6 py-5 text-[1.125rem] leading-relaxed text-catsa-ink">
           ¿Quiere formar parte del equipo? Envíe su currículum en formato digital a{" "}
           <a
             href={enlaceCorreoEmpleo}

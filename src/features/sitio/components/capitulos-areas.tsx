@@ -165,14 +165,15 @@ const numero = (i: number) => String(i + 1).padStart(2, "0");
 
 /**
  * Nuestras áreas como cuatro capítulos que se leen al bajar: fotos de cada
- * área y sus secciones, cifras y qué hace cada sección. Arriba, un índice que
- * salta a cada uno y acompaña la lectura. Sin pestañas: todo queda visible.
+ * área y sus secciones, cifras y qué hace cada sección. En escritorio, un índice
+ * a la izquierda que salta a cada uno y acompaña la lectura; en pantallas más
+ * angostas va arriba y no se queda fijo, para no sumar otra barra bajo la del menú.
  */
 export function CapitulosAreas({ idioma }: { idioma: Idioma }) {
   const t = traductor(idioma);
   const AREAS = areas(t);
   return (
-    <>
+    <div className="ca-cuerpo">
       <IndiceAreas
         etiqueta={t("Áreas de CATSA", "CATSA areas")}
         areas={AREAS.map((a, i) => ({ id: `area-${a.clave}`, numero: numero(i), nombre: a.nombre }))}
@@ -236,6 +237,6 @@ export function CapitulosAreas({ idioma }: { idioma: Idioma }) {
           </article>
         ))}
       </div>
-    </>
+    </div>
   );
 }

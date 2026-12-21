@@ -2,8 +2,7 @@ import { CargandoListado, CargandoTabla } from "@/components/shared/cargando";
 import { CampoBusqueda } from "@/components/shared/campo-busqueda";
 import { Suspense } from "react";
 import type { Metadata, Route } from "next";
-import Link from "next/link";
-import { EnlaceCargando } from "@/components/shared/enlace-cargando";
+import { FiltroEnlaces } from "@/components/shared/filtro-enlaces";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { EstadoVacio } from "@/components/shared/estado-vacio";
 import { leerPagina, Paginacion } from "@/components/shared/paginacion";
@@ -58,22 +57,14 @@ async function Registro({ searchParams }: Pick<PageProps<"/admin/usuarios/acceso
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <nav aria-label="Tipo de evento" className="flex max-w-full flex-wrap gap-1 rounded-lg bg-card p-1">
-          {[undefined, ...EVENTOS].map((e) => (
-            <Link
-              key={e ?? "todos"}
-              href={enlace({ evento: e, pagina: undefined })}
-              aria-current={evento === e ? "page" : undefined}
-              className={cn(
-                "relative rounded-md px-3 py-3 text-sm font-semibold whitespace-nowrap movil:py-1.5",
-                evento === e ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
-              )}
-            >
-              {e ? eventosAcceso[e] : "Todos"}
-              <EnlaceCargando />
-            </Link>
-          ))}
-        </nav>
+        <FiltroEnlaces
+          etiqueta="Tipo de evento"
+          opciones={[undefined, ...EVENTOS].map((e) => ({
+            titulo: e ? eventosAcceso[e] : "Todos",
+            href: enlace({ evento: e, pagina: undefined }),
+            activa: evento === e,
+          }))}
+        />
         <form action="/admin/usuarios/accesos" className="w-full movil:w-72">
           {evento && <input type="hidden" name="evento" value={evento} />}
           <CampoBusqueda

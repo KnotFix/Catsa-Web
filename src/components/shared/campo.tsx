@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Etiqueta, ayuda, contador de caracteres y error de un campo del panel. El
- * control va como hijo y debe tener `id={id}`; el error se le asocia con
- * aria-describedby desde aquí con `idError(id)`.
+ * control va como hijo y debe tener `id={id}`; la ayuda y el error se le asocian
+ * con `{...conError(id, error)}`, para que un lector de pantalla los lea al llegar al campo.
  */
 export function Campo({
   id,
@@ -42,7 +42,11 @@ export function Campo({
         )}
       </div>
       {children}
-      {ayuda && !error && <p className="text-xs text-catsa-muted">{ayuda}</p>}
+      {ayuda && !error && (
+        <p id={idAyuda(id)} className="text-xs text-catsa-muted">
+          {ayuda}
+        </p>
+      )}
       {error && (
         <p id={idError(id)} className="text-sm text-catsa-danger">
           {error}
@@ -53,10 +57,16 @@ export function Campo({
 }
 
 export const idError = (id: string) => `${id}-error`;
+export const idAyuda = (id: string) => `${id}-ayuda`;
 /** Para controles que no son <input> (editor de texto, selector de archivos): se nombran con aria-labelledby. */
 export const idEtiqueta = (id: string) => `${id}-etiqueta`;
 
-/** Props de accesibilidad para el control de un <Campo> con error. */
+/**
+ * Props de accesibilidad para el control de un <Campo>: lo liga a su error o, si no
+ * hay error, a su ayuda. Si el campo no tiene ayuda, el navegador ignora la referencia.
+ */
 export function conError(id: string, error?: string) {
-  return error ? { "aria-invalid": true, "aria-describedby": idError(id) } : {};
+  return error
+    ? { "aria-invalid": true, "aria-describedby": idError(id) }
+    : { "aria-describedby": idAyuda(id) };
 }

@@ -3,6 +3,7 @@
 import { useId, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { avisarFallo } from "@/components/shared/avisar-fallo";
+import { AvisoAlSalir } from "@/components/shared/aviso-al-salir";
 import { Campo, conError } from "@/components/shared/campo";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -21,6 +22,12 @@ export function FormularioUsuario({ usuario }: { usuario?: UsuarioPanel }) {
   const [modulos, setModulos] = useState<Modulo[]>(usuario?.modulos ?? []);
   const [errores, setErrores] = useState<Record<string, string>>({});
   const [ocupado, iniciar] = useTransition();
+  const sucio = usuario
+    ? nombre !== usuario.first_name ||
+      apellidos !== usuario.last_name ||
+      departamento !== (usuario.departamento ?? "") ||
+      [...modulos].sort().join() !== [...usuario.modulos].sort().join()
+    : Boolean(email || nombre || apellidos || departamento || modulos.length);
 
   function alternar(modulo: Modulo, marcado: boolean) {
     setModulos((actuales) => (marcado ? [...actuales, modulo] : actuales.filter((m) => m !== modulo)));
@@ -50,6 +57,7 @@ export function FormularioUsuario({ usuario }: { usuario?: UsuarioPanel }) {
         enviar();
       }}
     >
+      <AvisoAlSalir activo={sucio && !ocupado} />
       {!usuario && (
         <Campo
           id={`${id}-email`}
@@ -99,6 +107,7 @@ export function FormularioUsuario({ usuario }: { usuario?: UsuarioPanel }) {
           value={departamento}
           maxLength={80}
           onChange={(e) => setDepartamento(e.target.value)}
+          {...conError(`${id}-depto`, errores.departamento)}
         />
       </Campo>
 

@@ -26,7 +26,7 @@ export function ProductosInicio({ idioma }: { idioma: Idioma }) {
     <ul className="pflex" aria-label={t("Productos principales", "Main products")}>
       {principales.map((p, i) => (
         <li key={p.slug} className="pflex-item" data-lado={["izq", "centro", "der"][i]}>
-          <Link className="pflex-card" href={enlace(`/productos#${p.slug}`, idioma)}>
+          <Link className="pflex-card" href={enlace(`/productos#producto-${p.slug}`, idioma)}>
             <span className="pflex-foto">
               <Image
                 src={p.foto.src}

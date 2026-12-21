@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { Plus, Tags } from "lucide-react";
-import { EnlaceCargando } from "@/components/shared/enlace-cargando";
+import { FiltroEnlaces } from "@/components/shared/filtro-enlaces";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { EstadoVacio } from "@/components/shared/estado-vacio";
 import { leerPagina, Paginacion } from "@/components/shared/paginacion";
@@ -15,7 +15,6 @@ import { exigirModulo } from "@/features/auth/server/dal";
 import { listarPuestosPanel } from "@/features/puestos/server/panel";
 import { estadosPuesto, filtrosPuesto, type FiltroPuesto } from "@/features/puestos/types";
 import { formatearFecha } from "@/lib/formato";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Puestos" };
 
@@ -70,22 +69,14 @@ async function Listado({ searchParams }: Pick<PageProps<"/admin/puestos">, "sear
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <nav aria-label="Estado" className="flex max-w-full flex-wrap gap-1 rounded-lg bg-card p-1">
-          {[undefined, ...ESTADOS].map((e) => (
-            <Link
-              key={e ?? "todos"}
-              href={enlace({ estado: e, pagina: undefined })}
-              aria-current={estado === e ? "page" : undefined}
-              className={cn(
-                "relative rounded-md px-3 py-3 text-sm font-semibold whitespace-nowrap movil:py-1.5",
-                estado === e ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
-              )}
-            >
-              {e ? filtrosPuesto[e] : "Todos"}
-              <EnlaceCargando />
-            </Link>
-          ))}
-        </nav>
+        <FiltroEnlaces
+          etiqueta="Estado"
+          opciones={[undefined, ...ESTADOS].map((e) => ({
+            titulo: e ? filtrosPuesto[e] : "Todos",
+            href: enlace({ estado: e, pagina: undefined }),
+            activa: estado === e,
+          }))}
+        />
         <form action="/admin/puestos" className="w-full movil:w-72">
           {estado && <input type="hidden" name="estado" value={estado} />}
           <CampoBusqueda

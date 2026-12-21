@@ -94,6 +94,7 @@
   --catsa-muted: #5c564d;
   --catsa-muted-2: #6f695d;
   --catsa-line: #e4dfd5;
+  --catsa-line-2: #cfc9bb;
   --catsa-field: #f5f4f0;
   --catsa-brown: #8a5a2b;
   --catsa-brown-bg: #efe2cf;
@@ -102,6 +103,7 @@
   --catsa-amber-ink: #8a5a11;
   --catsa-danger: #b3392f;
   --catsa-danger-bg: #fbebea;
+  --catsa-danger-ink: #8f2d24;
   --catsa-foot: #0a3a1f;
 
   /* Tokens de shadcn apuntando a la paleta CATSA. */

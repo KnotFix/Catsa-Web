@@ -429,6 +429,7 @@ export function EditorNoticia({
               value={autor}
               maxLength={80}
               onChange={(e) => marcar(setAutor)(e.target.value)}
+              {...conError(`${id}-autor`, errores.autor)}
             />
           </Campo>
           {noticia.publicada_en && (

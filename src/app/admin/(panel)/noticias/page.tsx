@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { Plus, Tags } from "lucide-react";
-import { EnlaceCargando } from "@/components/shared/enlace-cargando";
+import { FiltroEnlaces } from "@/components/shared/filtro-enlaces";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { EstadoVacio } from "@/components/shared/estado-vacio";
 import { leerPagina, Paginacion } from "@/components/shared/paginacion";
@@ -15,7 +15,6 @@ import { exigirModulo } from "@/features/auth/server/dal";
 import { listarNoticiasPanel } from "@/features/noticias/server/panel";
 import { estadosNoticia, filtrosNoticia, type EstadoNoticia } from "@/features/noticias/types";
 import { formatearFecha } from "@/lib/formato";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Noticias" };
 
@@ -70,22 +69,14 @@ async function Listado({ searchParams }: Pick<PageProps<"/admin/noticias">, "sea
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <nav aria-label="Estado" className="flex max-w-full flex-wrap gap-1 rounded-lg bg-card p-1">
-          {[undefined, ...ESTADOS].map((e) => (
-            <Link
-              key={e ?? "todas"}
-              href={enlace({ estado: e, pagina: undefined })}
-              aria-current={estado === e ? "page" : undefined}
-              className={cn(
-                "relative rounded-md px-3 py-3 text-sm font-semibold whitespace-nowrap movil:py-1.5",
-                estado === e ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
-              )}
-            >
-              {e ? filtrosNoticia[e] : "Todas"}
-              <EnlaceCargando />
-            </Link>
-          ))}
-        </nav>
+        <FiltroEnlaces
+          etiqueta="Estado"
+          opciones={[undefined, ...ESTADOS].map((e) => ({
+            titulo: e ? filtrosNoticia[e] : "Todas",
+            href: enlace({ estado: e, pagina: undefined }),
+            activa: estado === e,
+          }))}
+        />
         <form action="/admin/noticias" className="w-full movil:w-72">
           {estado && <input type="hidden" name="estado" value={estado} />}
           <CampoBusqueda

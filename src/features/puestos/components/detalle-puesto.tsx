@@ -204,7 +204,7 @@ function Ficha({ puesto, enPanel }: { puesto: Puesto; enPanel: boolean }) {
         {puesto.recibe_postulaciones ? (
           <>
             <h2 className="text-lg font-semibold text-catsa-green-d">Cómo aplicar</h2>
-            <p className="mt-1.5 text-[17px] leading-relaxed text-catsa-body">
+            <p className="mt-1.5 text-[1.0625rem] leading-relaxed text-catsa-body">
               Envíe su currículum a <strong className="break-all">{puesto.correo_contacto}</strong> indicando
               el nombre del puesto.
             </p>
@@ -229,7 +229,7 @@ function Ficha({ puesto, enPanel }: { puesto: Puesto; enPanel: boolean }) {
           </>
         ) : (
           <>
-            <p className="text-[17px] leading-relaxed text-catsa-body">
+            <p className="text-[1.0625rem] leading-relaxed text-catsa-body">
               Este puesto ya cerró. Revise las vacantes que siguen abiertas.
             </p>
             <Link href="/puestos" className="btn btn-primary mt-4 w-full">
@@ -262,7 +262,7 @@ function Fila({ icono, titulo, children }: { icono: ReactNode; titulo: string; c
         </span>
         {titulo}
       </dt>
-      <dd className="font-heading text-[17px] font-semibold text-catsa-ink">{children}</dd>
+      <dd className="font-heading text-[1.0625rem] font-semibold text-catsa-ink">{children}</dd>
     </div>
   );
 }

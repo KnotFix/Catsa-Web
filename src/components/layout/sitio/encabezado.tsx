@@ -247,7 +247,12 @@ function Barra({ ruta, idioma }: { ruta: string | null; idioma: Idioma }) {
           onPointerLeave={apagarResalte}
           onFocus={(e) => resaltar(e.target)}
           onBlur={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget)) apagarResalte();
+            const destino = e.relatedTarget;
+            if (e.currentTarget.contains(destino)) return;
+            apagarResalte();
+            // Con el teclado, al pasar del último enlace el menú del celular se cierra
+            // para no tapar lo que recibe el foco. Volver al botón del menú no lo cierra.
+            if (abierto && destino instanceof Node && !boton.current?.contains(destino)) setAbierto(false);
           }}
         >
           <span className="resalte" aria-hidden />

@@ -2,8 +2,7 @@ import { CargandoGaleria } from "@/components/shared/cargando";
 import { CampoBusqueda } from "@/components/shared/campo-busqueda";
 import { Suspense } from "react";
 import type { Metadata, Route } from "next";
-import Link from "next/link";
-import { EnlaceCargando } from "@/components/shared/enlace-cargando";
+import { FiltroEnlaces } from "@/components/shared/filtro-enlaces";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { EstadoVacio } from "@/components/shared/estado-vacio";
 import { leerPagina, Paginacion } from "@/components/shared/paginacion";
@@ -12,7 +11,6 @@ import { BotonSubir } from "@/features/medios/components/boton-subir";
 import { GaleriaMedios } from "@/features/medios/components/galeria-medios";
 import { listarMedios } from "@/features/medios/server/api";
 import type { TipoMedio } from "@/features/medios/types";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Biblioteca de medios" };
 
@@ -54,22 +52,14 @@ async function Biblioteca({ searchParams }: Pick<PageProps<"/admin/medios">, "se
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <nav aria-label="Tipo de archivo" className="flex gap-1 rounded-lg bg-card p-1">
-          {TIPOS.map((t) => (
-            <Link
-              key={t.titulo}
-              href={enlace({ tipo: t.valor, pagina: undefined })}
-              aria-current={tipo === t.valor ? "page" : undefined}
-              className={cn(
-                "relative rounded-md px-3 py-3 text-sm font-semibold movil:py-1.5",
-                tipo === t.valor ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
-              )}
-            >
-              {t.titulo}
-              <EnlaceCargando />
-            </Link>
-          ))}
-        </nav>
+        <FiltroEnlaces
+          etiqueta="Tipo de archivo"
+          opciones={TIPOS.map((t) => ({
+            titulo: t.titulo,
+            href: enlace({ tipo: t.valor, pagina: undefined }),
+            activa: tipo === t.valor,
+          }))}
+        />
         <form action="/admin/medios" className="w-full movil:w-72">
           {tipo && <input type="hidden" name="tipo" value={tipo} />}
           <CampoBusqueda

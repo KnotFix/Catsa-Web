@@ -38,7 +38,8 @@ const secciones = (t: Traductor): { nombre: Categoria; texto: string }[] => [
  * su ficha técnica en un panel lateral (<PanelFichas>), sin salir del catálogo.
  * Las secciones tienen el ancla de su categoría (/productos#azucares), a donde
  * apuntan los enlaces del pie, y cada tarjeta la de su producto
- * (/productos#miel), a donde lleva el inicio.
+ * (/productos#producto-miel), a donde lleva el inicio. Llevan prefijo porque la
+ * categoría Miel y su producto se llaman igual.
  */
 export function CatalogoProductos({ idioma }: { idioma: Idioma }) {
   const t = traductor(idioma);
@@ -81,7 +82,7 @@ export function CatalogoProductos({ idioma }: { idioma: Idioma }) {
                   idioma,
                 );
                 return (
-                  <li key={p.slug} id={p.slug} data-reveal>
+                  <li key={p.slug} id={`producto-${p.slug}`} data-reveal>
                     <Link
                       href={destino}
                       className="pcard"

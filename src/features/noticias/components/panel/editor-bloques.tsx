@@ -11,7 +11,7 @@ import {
   Trash2,
   Type,
 } from "lucide-react";
-import { Campo } from "@/components/shared/campo";
+import { Campo, conError } from "@/components/shared/campo";
 import { EditorTexto } from "@/components/shared/editor-texto";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -236,6 +236,7 @@ function ContenidoBloque({
                     maxLength={20}
                     value={cifra.valor}
                     onChange={(e) => cambiar({ valor: e.target.value })}
+                    {...conError(`${id}-valor-${i}`)}
                   />
                 </Campo>
                 <Campo
@@ -249,6 +250,7 @@ function ContenidoBloque({
                     maxLength={60}
                     value={cifra.etiqueta}
                     onChange={(e) => cambiar({ etiqueta: e.target.value })}
+                    {...conError(`${id}-etiqueta-${i}`)}
                   />
                 </Campo>
                 <Button

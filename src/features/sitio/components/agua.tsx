@@ -94,7 +94,9 @@ export function Agua({ idioma }: { idioma: Idioma }) {
                     src={e.foto.src}
                     alt={altDe(e.foto, idioma)}
                     fill
-                    sizes="(max-aspect-ratio: 16/9) 180vh, 100vw"
+                    // En el celular la foto cubre una pantalla alta y solo se ve una franja: con 80vh basta
+                    // y no baja la versión de 3840 px. En pantallas anchas y bajas cubre por la altura.
+                    sizes="(max-width: 900px) 80vh, (max-aspect-ratio: 16/9) 180vh, 100vw"
                     style={{ objectPosition: e.encuadre }}
                   />
                 ) : (

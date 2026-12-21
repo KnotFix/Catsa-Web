@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { CargandoSelector } from "@/components/shared/cargando";
-import { idEtiqueta } from "@/components/shared/campo";
+import { idAyuda, idError, idEtiqueta } from "@/components/shared/campo";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -70,6 +70,7 @@ export function SelectorMedio({
                 size="sm"
                 // "Imagen destacada Elegir de la biblioteca": el campo y la acción.
                 aria-labelledby={`${idEtiqueta(id)} ${id}`}
+                aria-describedby={invalido ? idError(id) : idAyuda(id)}
               >
                 {valor ? "Cambiar" : "Elegir de la biblioteca"}
               </Button>

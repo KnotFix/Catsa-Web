@@ -26,7 +26,7 @@ export async function DetallePuestoPanel({ slug }: { slug: string }) {
         <Etiqueta color={puesto.area.color}>{puesto.area.nombre}</Etiqueta>
         <h2
           id="puesto-elegido"
-          className="mt-3 text-[28px] leading-tight font-semibold text-balance text-catsa-ink"
+          className="mt-3 text-[1.75rem] leading-tight font-semibold text-balance text-catsa-ink"
         >
           <Link href={pagina} className="hover:text-catsa-green hover:underline hover:underline-offset-4">
             {puesto.titulo}
@@ -72,14 +72,14 @@ export async function DetallePuestoPanel({ slug }: { slug: string }) {
           )}
           <Link
             href={pagina}
-            className="inline-flex min-h-11 items-center gap-1.5 px-2 text-[17px] font-semibold text-catsa-green underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 px-2 text-[1.0625rem] font-semibold text-catsa-green underline-offset-4 hover:underline"
           >
             Ver página del puesto
             <ArrowUpRight className="size-4" aria-hidden />
           </Link>
         </div>
         {puesto.recibe_postulaciones && (
-          <p className="mt-3 text-[15.5px] text-catsa-muted">
+          <p className="mt-3 text-[0.9688rem] text-catsa-muted">
             O escriba a <span className="font-semibold text-catsa-ink">{puesto.correo_contacto}</span> con el
             nombre del puesto en el asunto.
           </p>
@@ -93,7 +93,9 @@ export async function DetallePuestoPanel({ slug }: { slug: string }) {
         aria-label={`Detalle de ${puesto.titulo}`}
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-7 py-7 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
-        {puesto.resumen && <p className="text-[18.5px] leading-relaxed text-catsa-ink">{puesto.resumen}</p>}
+        {puesto.resumen && (
+          <p className="text-[1.1562rem] leading-relaxed text-catsa-ink">{puesto.resumen}</p>
+        )}
         {/* HTML limpio en Django (nh3) antes de guardarse. */}
         {puesto.descripcion && (
           <section className="mt-7 first:mt-0">

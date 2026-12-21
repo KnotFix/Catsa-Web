@@ -3,7 +3,7 @@ import { CampoBusqueda } from "@/components/shared/campo-busqueda";
 import { Suspense } from "react";
 import type { Metadata, Route } from "next";
 import Link from "next/link";
-import { EnlaceCargando } from "@/components/shared/enlace-cargando";
+import { FiltroEnlaces } from "@/components/shared/filtro-enlaces";
 import { EncabezadoPagina } from "@/components/shared/encabezado-pagina";
 import { EstadoVacio } from "@/components/shared/estado-vacio";
 import { leerPagina, Paginacion } from "@/components/shared/paginacion";
@@ -73,22 +73,14 @@ async function Historial({ searchParams }: Pick<PageProps<"/admin/usuarios/cambi
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <nav aria-label="Módulo" className="flex max-w-full flex-wrap gap-1 rounded-lg bg-card p-1">
-          {[undefined, ...MODULOS].map((m) => (
-            <Link
-              key={m ?? "todos"}
-              href={enlace({ modulo: m, pagina: undefined })}
-              aria-current={modulo === m ? "page" : undefined}
-              className={cn(
-                "relative shrink-0 rounded-md px-3 py-3 text-sm font-semibold movil:py-1.5",
-                modulo === m ? "bg-catsa-ink text-white" : "text-catsa-body hover:bg-catsa-cream",
-              )}
-            >
-              {m ? descripcionModulos[m].titulo : "Todos"}
-              <EnlaceCargando />
-            </Link>
-          ))}
-        </nav>
+        <FiltroEnlaces
+          etiqueta="Módulo"
+          opciones={[undefined, ...MODULOS].map((m) => ({
+            titulo: m ? descripcionModulos[m].titulo : "Todos",
+            href: enlace({ modulo: m, pagina: undefined }),
+            activa: modulo === m,
+          }))}
+        />
         <form action="/admin/usuarios/cambios" className="w-full movil:w-72">
           {modulo && <input type="hidden" name="modulo" value={modulo} />}
           <CampoBusqueda
