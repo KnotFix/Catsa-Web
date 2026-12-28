@@ -1,7 +1,7 @@
 import "server-only";
-import { headers } from "next/headers";
 import { ApiError } from "@/lib/api/errores";
 import { apiFetch } from "@/lib/api/http";
+import { datosDelVisitante } from "@/lib/api/visitante";
 
 // Cliente "app" de django-allauth headless: la sesión se identifica con un
 // token (X-Session-Token) en lugar de la cookie de Django.
@@ -30,22 +30,6 @@ function interpretar(r: RespuestaAllauth, tokenPrevio?: string): ResultadoAcceso
 
 function pide(r: RespuestaAllauth, flujo: string) {
   return r.data?.flows?.some((f) => f.id === flujo && (f.is_pending ?? true)) ?? false;
-}
-
-/**
- * Quién hace la petición de verdad. Django la recibe desde este servidor, así
- * que sin esto el registro de accesos y el bloqueo por intentos fallidos
- * (django-axes, por correo + IP) verían siempre la IP y el navegador de Next.
- *
- * La IP es la que anota el proxy (Traefik): X-Real-IP o el último valor de
- * X-Forwarded-For. El primero lo puede escribir el visitante, y con una IP
- * inventada en cada intento nunca quedaría bloqueado.
- */
-async function datosDelVisitante(): Promise<Record<string, string>> {
-  const entrante = await headers();
-  const ip = entrante.get("x-real-ip")?.trim() || entrante.get("x-forwarded-for")?.split(",").at(-1)?.trim();
-  const agente = entrante.get("user-agent");
-  return { ...(ip && { "X-Forwarded-For": ip }), ...(agente && { "User-Agent": agente }) };
 }
 
 async function llamar(ruta: string, opciones: Parameters<typeof apiFetch>[1] = {}) {

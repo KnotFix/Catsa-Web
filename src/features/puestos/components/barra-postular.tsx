@@ -37,6 +37,7 @@ export function BarraPostular({ titulo, href }: { titulo: string; href: string }
       <p className="min-w-0 flex-1 truncate text-sm font-semibold text-catsa-cream">{titulo}</p>
       <a
         href={href}
+        data-postular
         className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-catsa-sprout px-4 py-2.5 text-sm font-bold text-catsa-green-d"
       >
         <Mail className="size-4" aria-hidden />

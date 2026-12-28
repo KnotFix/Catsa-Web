@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
+import { avisarActividad } from "../actividad";
 
 /** Desde aquí hay dos columnas (punto de corte `tablet:`). */
 const DOS_COLUMNAS = "(min-width: 900px)";
@@ -50,6 +51,8 @@ export function ListaSeleccionable({
     const slug = (e.target as HTMLElement).closest<HTMLElement>("[data-puesto]")?.dataset.puesto;
     if (!slug) return;
     e.preventDefault();
+    // También el que ya venía abierto: tocarlo es elegirlo.
+    avisarActividad(slug, "visita");
     if (slug === marcado) return;
     setMarcado(slug);
     const consulta = new URLSearchParams(window.location.search);

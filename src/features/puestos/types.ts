@@ -14,7 +14,9 @@ export type FiltrosElegidos = { area?: string; ubicacion?: string };
 
 export type EstadoPuesto = Esquemas["EstadoPuesto"];
 export type TipoContrato = Esquemas["TipoContratoEnum"];
-export type PuestoPanel = Esquemas["PuestoPanel"];
+/** En el listado, cada puesto trae además su total de visitas. */
+export type PuestoPanel = Esquemas["PuestoListadoPanel"];
+export type ActividadPuesto = Esquemas["ActividadPuesto"];
 export type PuestoDetallePanel = Esquemas["PuestoDetallePanel"];
 export type AreaPanel = Esquemas["Area"];
 export type PuestoEntrada = {

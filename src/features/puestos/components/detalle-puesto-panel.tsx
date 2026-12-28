@@ -6,6 +6,7 @@ import { formatearFecha } from "@/lib/formato";
 import { obtenerPuesto } from "../api";
 import { enlacePostulacion } from "../postular";
 import { AvisoCierre } from "./aviso-cierre";
+import { ContarActividad } from "./contar-actividad";
 
 /**
  * El puesto elegido en la columna derecha de /puestos, como en una bolsa de
@@ -13,15 +14,17 @@ import { AvisoCierre } from "./aviso-cierre";
  * se lee), abajo la descripción, los requisitos y lo que se ofrece.
  *
  * Solo en escritorio; en el celular cada tarjeta lleva a /puestos/<slug>.
+ * `visita`: si la persona lo eligió, y no es solo el primero de la lista.
  * Cuenta los días para el cierre: quien la usa debe estar en una petición.
  */
-export async function DetallePuestoPanel({ slug }: { slug: string }) {
+export async function DetallePuestoPanel({ slug, visita }: { slug: string; visita: boolean }) {
   const puesto = await obtenerPuesto(slug);
   if (!puesto) return null;
   const pagina = `/puestos/${puesto.slug}` as Route;
 
   return (
     <article aria-labelledby="puesto-elegido" className="flex max-h-full flex-col">
+      <ContarActividad slug={puesto.slug} visita={visita} soloDosColumnas />
       <header className="border-b border-catsa-line px-7 pt-7 pb-6">
         <Etiqueta color={puesto.area.color}>{puesto.area.nombre}</Etiqueta>
         <h2
@@ -52,7 +55,7 @@ export async function DetallePuestoPanel({ slug }: { slug: string }) {
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           {puesto.recibe_postulaciones ? (
-            <a className="btn btn-primary" href={enlacePostulacion(puesto)}>
+            <a className="btn btn-primary" data-postular href={enlacePostulacion(puesto)}>
               <Mail aria-hidden />
               Enviar currículum
             </a>

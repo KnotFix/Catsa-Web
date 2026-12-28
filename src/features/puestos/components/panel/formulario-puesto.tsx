@@ -56,11 +56,14 @@ export function FormularioPuesto({
   areas,
   ubicaciones,
   puedeSubir,
+  actividad,
 }: {
   puesto?: PuestoDetallePanel;
   areas: AreaPanel[];
   ubicaciones: string[];
   puedeSubir: boolean;
+  /** Las visitas del puesto. Llega armado del servidor; un borrador no tiene. */
+  actividad?: React.ReactNode;
 }) {
   const id = useId();
   const [puesto, setPuesto] = useState(inicial);
@@ -251,6 +254,8 @@ export function FormularioPuesto({
           Este puesto está publicado: los cambios se ven en el sitio al guardarlos.
         </p>
       )}
+
+      {actividad}
 
       <div className="grid gap-8 nav:grid-cols-[1fr_20rem]">
         <div className="grid content-start gap-6">

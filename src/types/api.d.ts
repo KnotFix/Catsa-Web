@@ -386,6 +386,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/panel/puestos/{id}/actividad/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["panel_puestos_actividad_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/panel/puestos/{id}/cerrar/": {
         parameters: {
             query?: never;
@@ -596,6 +612,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/puestos/{slug}/actividad/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description La única escritura sin sesión: suma uno y no devuelve ni guarda nada de quien visita. */
+        post: operations["puestos_actividad_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/puestos/filtros/": {
         parameters: {
             query?: never;
@@ -666,6 +699,30 @@ export interface components {
          * @enum {string}
          */
         AccionCambio: "crear" | "editar" | "publicar" | "archivar" | "abrir" | "cerrar" | "eliminar" | "subir" | "invitar" | "desactivar" | "activar" | "restablecer_2fa";
+        ActividadDia: {
+            /** Format: date */
+            dia: string;
+            visitas: number;
+            postulaciones: number;
+        };
+        ActividadEntradaRequest: {
+            tipo: components["schemas"]["ActividadEntradaTipoEnum"];
+        };
+        /**
+         * @description * `visita` - Visita
+         *     * `postulacion` - Toque en el botón para postularse
+         * @enum {string}
+         */
+        ActividadEntradaTipoEnum: "visita" | "postulacion";
+        ActividadPuesto: {
+            visitas: number;
+            postulaciones: number;
+            /** @description Últimos 30 días, contando hoy. */
+            visitas_recientes: number;
+            /** @description Últimos 30 días, contando hoy. */
+            postulaciones_recientes: number;
+            dias: components["schemas"]["ActividadDia"][];
+        };
         /** @description Para editar: `imagen_compartir` es el id del medio; `vista_imagen`, la imagen resuelta. */
         AjustesPanel: {
             /** Teléfono */
@@ -1136,7 +1193,7 @@ export interface components {
              */
             editado_desde?: string | null;
         };
-        PuestoPanel: {
+        PuestoListadoPanel: {
             readonly id: number;
             /** Título */
             readonly titulo: string;
@@ -1155,6 +1212,8 @@ export interface components {
             readonly publicado_en: string | null;
             /** Format: date-time */
             readonly actualizado_en: string;
+            /** @description Desde siempre. Lo calcula `listar_puestos`. */
+            visitas: number;
         };
         PuestoPublico: {
             readonly slug: string;
@@ -2005,7 +2064,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PuestoPanel"][];
+                    "application/json": components["schemas"]["PuestoListadoPanel"][];
                 };
             };
         };
@@ -2120,6 +2179,27 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PuestoDetallePanel"];
+                };
+            };
+        };
+    };
+    panel_puestos_actividad_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActividadPuesto"];
                 };
             };
         };
@@ -2497,6 +2577,32 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["PuestoPublico"];
                 };
+            };
+        };
+    };
+    puestos_actividad_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActividadEntradaRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ActividadEntradaRequest"];
+                "multipart/form-data": components["schemas"]["ActividadEntradaRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

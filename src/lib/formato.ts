@@ -29,7 +29,19 @@ function aFecha(iso: string) {
   return new Date(iso.length === 10 ? `${iso}T12:00:00-06:00` : iso);
 }
 
+const numero = new Intl.NumberFormat("es-CR");
+
+/** 12345 → "12 345". */
+export function formatearNumero(n: number) {
+  return numero.format(n);
+}
+
 const hoyEnCostaRica = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Costa_Rica" });
+
+/** El día de hoy en Costa Rica: "2026-12-05". */
+export function hoy() {
+  return hoyEnCostaRica.format(new Date());
+}
 
 /**
  * Días que faltan para una fecha sin hora ("2026-12-05"), contados en Costa

@@ -1,7 +1,14 @@
 import "server-only";
 import { apiPanel } from "@/features/auth/server/panel";
 import type { Pagina } from "@/lib/api/tipos";
-import type { AreaPanel, FiltroPuesto, Puesto, PuestoDetallePanel, PuestoPanel } from "../types";
+import type {
+  ActividadPuesto,
+  AreaPanel,
+  FiltroPuesto,
+  Puesto,
+  PuestoDetallePanel,
+  PuestoPanel,
+} from "../types";
 
 // Lecturas del panel: por usuario y siempre frescas (sin "use cache").
 
@@ -24,6 +31,11 @@ export function obtenerPuestoPanel(id: number) {
 
 export function vistaPreviaPuesto(id: number) {
   return apiPanel<Puesto>(`/api/panel/puestos/${id}/vista-previa/`);
+}
+
+/** Visitas y toques en el botón para postularse: totales y últimos 30 días. */
+export function actividadPuesto(id: number) {
+  return apiPanel<ActividadPuesto>(`/api/panel/puestos/${id}/actividad/`);
 }
 
 export function listarAreasPanel() {

@@ -14,7 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { exigirModulo } from "@/features/auth/server/dal";
 import { listarPuestosPanel } from "@/features/puestos/server/panel";
 import { estadosPuesto, filtrosPuesto, type FiltroPuesto } from "@/features/puestos/types";
-import { formatearFecha } from "@/lib/formato";
+import { formatearFecha, formatearNumero } from "@/lib/formato";
 
 export const metadata: Metadata = { title: "Puestos" };
 
@@ -123,6 +123,7 @@ async function Resultados({
                 <TableHead>Puesto</TableHead>
                 <TableHead className="hidden tablet:table-cell">Área</TableHead>
                 <TableHead>Estado</TableHead>
+                <TableHead className="text-right tablet:pr-8">Visitas</TableHead>
                 <TableHead className="hidden tablet:table-cell">Cierra</TableHead>
                 <TableHead className="hidden nav:table-cell">Última edición</TableHead>
               </TableRow>
@@ -146,6 +147,9 @@ async function Resultados({
                         ? "Vencido"
                         : estadosPuesto[p.estado]}
                     </Badge>
+                  </TableCell>
+                  <TableCell className="text-right tabular-nums tablet:pr-8">
+                    {p.estado === "borrador" ? "—" : formatearNumero(p.visitas)}
                   </TableCell>
                   <TableCell className="hidden tablet:table-cell">
                     {p.cierra_el ? formatearFecha(p.cierra_el) : "—"}

@@ -128,6 +128,9 @@ muestra y el pie avisa "(in Spanish)".
 - Los tipos de las respuestas salen de `src/types/api.d.ts`. Si cambia un serializer en Django, se corre
   `npm run api:tipos` y `npm run typecheck` señala lo que hay que ajustar.
 - Puestos tiene caché de minutos y no de horas: uno sale solo del listado al vencer su fecha de cierre, sin aviso.
+- Visitas de los puestos: `<ContarActividad>` avisa a `POST /api/puestos/actividad` una vez al día por navegador y puesto
+  (lo ya avisado queda en `localStorage`). No cuentan los bots, quien tiene abierto el panel ni la vista previa. Todo enlace
+  para postularse lleva `data-postular`. El total y la gráfica se ven en el panel, dentro de cada puesto.
 
 ### Acceso al panel (BFF)
 

@@ -209,7 +209,7 @@ function Ficha({ puesto, enPanel }: { puesto: Puesto; enPanel: boolean }) {
               el nombre del puesto.
             </p>
             <div className="mt-5 grid gap-2.5">
-              <a className="btn btn-primary w-full" href={enlacePostulacion(puesto)}>
+              <a className="btn btn-primary w-full" data-postular href={enlacePostulacion(puesto)}>
                 <Mail aria-hidden />
                 Enviar currículum
               </a>

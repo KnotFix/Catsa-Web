@@ -8,6 +8,7 @@ import { openGraphSitio } from "@/features/contenido/ajustes";
 import { obtenerPuesto } from "@/features/puestos/api";
 import { BarraPostular } from "@/features/puestos/components/barra-postular";
 import { BeneficiosResumen } from "@/features/puestos/components/beneficios-puestos";
+import { ContarActividad } from "@/features/puestos/components/contar-actividad";
 import { DetallePuesto } from "@/features/puestos/components/detalle-puesto";
 import { OtrosPuestos } from "@/features/puestos/components/otros-puestos";
 import { enlacePostulacion } from "@/features/puestos/postular";
@@ -55,6 +56,7 @@ async function Detalle({ params }: Pick<PageProps<"/puestos/[slug]">, "params">)
 
   return (
     <>
+      <ContarActividad slug={puesto.slug} />
       <DetallePuesto puesto={puesto} />
       <BeneficiosResumen />
       <OtrosPuestos actual={puesto.slug} area={puesto.area.slug} />

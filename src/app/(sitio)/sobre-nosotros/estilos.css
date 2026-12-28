@@ -566,6 +566,19 @@
     line-height: 1.35;
     color: var(--catsa-muted);
   }
+  /* Con el índice al lado la columna es más angosta: las cifras se achican para
+     seguir en una sola fila. */
+  @media (min-width: 1040px) {
+    .ca-cifras {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .ca-cifras dd {
+      font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+      white-space: nowrap;
+    }
+  }
 
   .ca-secciones {
     display: grid;

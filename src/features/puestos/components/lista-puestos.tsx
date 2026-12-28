@@ -49,7 +49,7 @@ export async function ListaPuestos({ filtros = {}, puesto }: { filtros?: Filtros
         {elegido && (
           <div className="sticky top-28 hidden h-[calc(100dvh-8.5rem)] overflow-hidden rounded-2xl border border-catsa-line bg-catsa-paper shadow-lg shadow-catsa-green/5 tablet:block">
             <Suspense key={elegido} fallback={<CargandoDetalle />}>
-              <DetallePuestoPanel slug={elegido} />
+              <DetallePuestoPanel slug={elegido} visita={elegido === puesto} />
             </Suspense>
           </div>
         )}
