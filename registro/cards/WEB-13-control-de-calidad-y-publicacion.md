@@ -6,7 +6,7 @@
 | Repo        | Catsa-Web                        |
 | Entregable  | Control de calidad y publicación |
 | Responsable | KnotFix                          |
-| Actualizada | 2026-12-21                       |
+| Actualizada | 2026-12-27                       |
 | Depende de  | WEB-10, WEB-11, WEB-12           |
 
 ## Qué es
@@ -56,6 +56,16 @@ Verificación de salida: todas las páginas, panel, accesibilidad, rendimiento, 
 - 2026-12-21 · QA completo del 2026-12-17: 16 hallazgos (Q1 a Q16) y prueba responsive en 21 anchos de 320 a 2560 px: 8 hallazgos (R1 a R8). Informes en `Documentación de Proyecto/Informe_QA_2026-12-17_INTERNO.md` e `Informe_Responsive_2026-12-17_INTERNO.md` (fuera del repo). Corregidos en `8d5afdd`: Q1, Q2, Q3, Q7 y R1 a R8 (ventanas del panel que no cabían en el teléfono, dirección larga en el editor, Contacto y How we work a 320 px, nombres de áreas cortados, filtros de Noticias, zonas de toque).
 - 2026-12-21 · Verificado en el sitio de pruebas: 17 páginas a 320 y 1280 px sin errores, imágenes rotas ni scroll horizontal; en el panel, un borrador de noticia se guardó dos veces y se eliminó.
 - 2026-12-21 · Pendiente: hallazgos Q4 a Q6 y Q8 a Q16; probar en Safari, Firefox y teléfonos reales; reactivar la 2FA antes de publicar (API-11).
+- 2026-12-21 · Arreglos de la lista de pendientes del QA (`b731446`, ya en `dev`, CI en verde):
+  - El panel avisa al salir sin guardar en Usuarios, Categorías y Áreas (Q4). Usuarios muestra un aviso cuando la lista o la búsqueda no trae resultados.
+  - La sección del agua pide imágenes más pequeñas en el celular (Q5).
+  - El menú del celular se cierra cuando el foco del teclado sale de él (Q6).
+  - La pestaña inactiva tiene más contraste (Q9).
+  - El enlace a un producto ya no cae en la categoría del mismo nombre: las tarjetas usan `#producto-<slug>` (Q12).
+  - El texto del sitio pasó de px a rem y respeta el tamaño de letra del navegador (Q16).
+  - La ayuda y el error de cada campo del panel quedan asociados a su control para el lector de pantalla.
+  - Los filtros de los listados del panel pasaron a un componente común (`filtro-enlaces.tsx`); colores sueltos de Contacto pasaron a tokens; se actualizó `package-lock.json`.
+- 2026-12-21 · Comprobado en el sitio de pruebas tras desplegar `b731446`: 14 páginas a 375, 1040 y 1440 px sin errores ni desbordes.
 
 ## Artefactos
 
@@ -64,6 +74,7 @@ Verificación de salida: todas las páginas, panel, accesibilidad, rendimiento, 
 - Commits `dadc141`, `05f3a3c`, `8f11f33` y `3d6de98` (2026-12-14, ya en `dev`) y `8d5afdd` (2026-12-21, QA del 2026-12-17). Archivos de `8d5afdd` no informados en el parte.
 - Correcciones del QA externo (2026-12-14, en `dadc141`): `src/proxy.ts`, `src/lib/api/existe.ts` (nuevo), `src/app/(sitio)/not-found.tsx` (nuevo), `src/components/sitio/no-encontrada.tsx` (nuevo), `src/components/shared/pestana-nueva.tsx` (nuevo), `src/features/contenido/ajustes.ts` (`metadatosPagina()`), `src/app/(sitio)/sitio.css`, `next.config.ts`, `public/sitio/video/atardecer-1600.av1.mp4`, `atardecer-1600.mp4`, `atardecer-960.mp4` (nuevos), `public/favicon.ico` (nuevo). Resto de archivos no informado en el parte.
 - Revisión del panel (2026-12-14, en `05f3a3c`): `src/features/usuarios/types.ts`, `src/app/admin/(panel)/usuarios/accesos/page.tsx`, `src/features/puestos/types.ts`, `src/features/puestos/server/panel.ts`, `src/app/admin/(panel)/puestos/page.tsx`, `src/lib/aviso-al-salir.ts` (nuevo), `src/components/shared/gestor-etiquetas.tsx`, `src/types/api.d.ts` (regenerado). Los formularios de noticias, puestos, Contenido del sitio y Ajustes usan `useAvisoAlSalir`; sus archivos no se informan en el parte.
+- Commit `b731446`: `src/components/shared/filtro-enlaces.tsx` (nuevo), `campo.tsx`, `gestor-etiquetas.tsx`, `src/features/usuarios/components/formulario-usuario.tsx`, `src/app/admin/(panel)/usuarios/page.tsx`, `src/features/sitio/components/agua.tsx`, `catalogo-productos.tsx`, `src/components/layout/sitio/encabezado.tsx`, `src/components/ui/tabs.tsx`, `src/app/globals.css`, hojas de estilo del sitio, `package-lock.json`.
 
 ## Notas
 
@@ -76,3 +87,4 @@ Verificación de salida: todas las páginas, panel, accesibilidad, rendimiento, 
 - 2026-12-14: El 404 de noticias y puestos depende de que `src/proxy.ts` consulte el slug en la API; si la API no responde, la página pasa y no hay 404 real.
 
 - Va de la mano con API-11 y API-12 en Catsa-Api.
+- 2026-12-27: Sigue sin arreglar Q13: sin JavaScript, los listados que llegan por streaming no se ven (se quedan en el esqueleto).

@@ -6,7 +6,7 @@
 | Repo        | Catsa-Web                         |
 | Entregable  | Rediseño de las páginas del sitio |
 | Responsable | KnotFix                           |
-| Actualizada | 2026-12-21                        |
+| Actualizada | 2026-12-27                        |
 | Depende de  | —                                 |
 
 ## Qué es
@@ -89,6 +89,8 @@ Revisión completa del diseño del sitio y del panel, anunciada para después de
   - Sección del agua en Cómo trabajamos.
   - Botones del sitio unificados en `components/sitio/botones.css` y confirmaciones del panel en `components/shared/confirmar.tsx`.
   - Los paneles de áreas del inicio responden bien al volver a tocarlos.
+- 2026-12-21 · Sobre nosotros (`b731446`, ya en `dev`, CI en verde): el índice de áreas pasó a una columna fija a la izquierda desde 1040 px (antes parecía una segunda barra de navegación arriba; en pantallas angostas va arriba y no se queda fijo) y misión y visión van sobre una foto desenfocada en vez del fondo verde. Comprobado en el sitio de pruebas tras desplegar: 14 páginas a 375, 1040 y 1440 px sin errores ni desbordes.
+- 2026-12-27 · Sobre nosotros: las cifras de cada área van en una sola fila desde 1040 px; al mover el índice, la tercera bajaba de fila (`3c4b1b5`, ya en `dev`, CI en verde; falta desplegarlo).
 
 ## Artefactos
 
@@ -105,6 +107,8 @@ Revisión completa del diseño del sitio y del panel, anunciada para después de
 - Commit `f229db4` (panel y accesibilidad): `src/components/shared/campo-busqueda.tsx` y `src/components/shared/validacion-en-espanol.tsx` (nuevos), `src/app/(sitio)/sitio.css`. Resto de archivos no informado en el parte.
 - Commit `1566caa` (2026-12-15), video de la portada. Archivos no informados en el parte.
 - Commit `8d5afdd` (2026-12-21): `src/components/sitio/botones.css` y `src/components/shared/confirmar.tsx`. Resto de archivos no informado en el parte.
+- Commit `b731446`: `src/app/(sitio)/sobre-nosotros/estilos.css`, `src/features/sitio/components/capitulos-areas.tsx`, `indice-areas.tsx`.
+- Commit `3c4b1b5`: `src/app/(sitio)/sobre-nosotros/estilos.css`.
 
 ## Notas
 
